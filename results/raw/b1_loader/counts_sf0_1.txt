@@ -1,0 +1,8 @@
+﻿tpch_s2_sf0_1: loaded in 18.8 s
+  customer  duckdb    15,000  mongodb    15,000  OK
+  orders    duckdb   150,000  mongodb   150,000  OK
+  lineitem  duckdb   600,572  mongodb   600,572  OK
+tpch_s3_sf0_1: loaded in 14.9 s
+  customer  duckdb    15,000  mongodb    15,000  OK
+  orders    duckdb   150,000  mongodb   150,000  OK
+  lineitem  duckdb   600,572  mongodb   600,572  OK
