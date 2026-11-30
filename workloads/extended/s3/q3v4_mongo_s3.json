@@ -1,0 +1,89 @@
+{
+  "aggregate": "s3-ext-q3v4-orders-lineitem",
+  "collection": "orders-lineitem",
+  "pipeline": [
+    {
+      "$match": {
+        "o_orderstatus": "P",
+        "o_orderdate": {
+          "$lt": {
+            "$date": "1995-03-15T00:00:00Z"
+          }
+        },
+        "o_lineitems.l_shipdate": {
+          "$gt": {
+            "$date": "1995-03-15T00:00:00Z"
+          }
+        }
+      }
+    },
+    {
+      "$lookup": {
+        "from": "customer",
+        "localField": "o_custkey",
+        "foreignField": "_id",
+        "as": "customer"
+      }
+    },
+    {
+      "$match": {
+        "customer.c_mktsegment": "BUILDING"
+      }
+    },
+    {
+      "$unwind": "$o_lineitems"
+    },
+    {
+      "$match": {
+        "o_lineitems.l_shipdate": {
+          "$gt": {
+            "$date": "1995-03-15T00:00:00Z"
+          }
+        }
+      }
+    },
+    {
+      "$group": {
+        "_id": {
+          "l_orderkey": "$_id",
+          "o_orderdate": "$o_orderdate",
+          "o_shippriority": "$o_shippriority"
+        },
+        "revenue": {
+          "$sum": {
+            "$multiply": [
+              "$o_lineitems.l_extendedprice",
+              {
+                "$subtract": [
+                  1,
+                  "$o_lineitems.l_discount"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$sort": {
+        "revenue": -1,
+        "_id.o_orderdate": 1
+      }
+    },
+    {
+      "$limit": 10
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "l_orderkey": "$_id.l_orderkey",
+        "revenue": 1,
+        "o_orderdate": "$_id.o_orderdate",
+        "o_shippriority": "$_id.o_shippriority"
+      }
+    }
+  ],
+  "allowDiskUse": true,
+  "maxTimeMS": 0,
+  "cursor": {}
+}
