@@ -1,0 +1,15 @@
+pipeline,collection,status,rows,seconds
+q10_mongo_s2.json,orders,ok,20,0.67
+q10v2_mongo_s2.json,lineitem,ok,20,0.75
+q12v2_mongo_s2.json,lineitem,ok,2,0.433
+q18_mongo_s2.json,lineitem,ok,5,0.549
+q18v2_mongo_s2.json,orders,ok,100,0.064
+q1v2_mongo_s2.json,lineitem,ok,4,0.737
+q1v3_mongo_s2.json,lineitem,ok,7,0.325
+q22v2_mongo_s2.json,customer,ok,7,0.45
+q3v4_mongo_s2.json,orders,ok,10,0.068
+q3v5_mongo_s2.json,customer,ok,10,0.212
+q4v2_mongo_s2.json,orders,ok,2,0.094
+q4v3_mongo_s2.json,orders,ok,5,0.05
+q4v4_mongo_s2.json,lineitem,ok,5,0.511
+q6_mongo_s2.json,lineitem,ok,1,0.257

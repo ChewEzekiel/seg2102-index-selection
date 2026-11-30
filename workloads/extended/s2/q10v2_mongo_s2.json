@@ -1,0 +1,82 @@
+{
+  "aggregate": "s2-ext-q10v2-lineitem",
+  "collection": "lineitem",
+  "pipeline": [
+    {
+      "$match": {
+        "l_returnflag": "R",
+        "l_receiptdate": {
+          "$gte": {
+            "$date": "1993-10-01T00:00:00Z"
+          },
+          "$lt": {
+            "$date": "1994-01-01T00:00:00Z"
+          }
+        }
+      }
+    },
+    {
+      "$lookup": {
+        "from": "orders",
+        "localField": "_id.l_orderkey",
+        "foreignField": "_id",
+        "as": "order"
+      }
+    },
+    {
+      "$unwind": "$order"
+    },
+    {
+      "$group": {
+        "_id": "$order.o_custkey",
+        "revenue": {
+          "$sum": {
+            "$multiply": [
+              "$l_extendedprice",
+              {
+                "$subtract": [
+                  1,
+                  "$l_discount"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$sort": {
+        "revenue": -1
+      }
+    },
+    {
+      "$limit": 20
+    },
+    {
+      "$lookup": {
+        "from": "customer",
+        "localField": "_id",
+        "foreignField": "_id",
+        "as": "customer"
+      }
+    },
+    {
+      "$unwind": "$customer"
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "c_custkey": "$_id",
+        "c_name": "$customer.c_name",
+        "revenue": 1,
+        "c_acctbal": "$customer.c_acctbal",
+        "c_address": "$customer.c_address",
+        "c_phone": "$customer.c_phone",
+        "c_comment": "$customer.c_comment"
+      }
+    }
+  ],
+  "allowDiskUse": true,
+  "maxTimeMS": 0,
+  "cursor": {}
+}

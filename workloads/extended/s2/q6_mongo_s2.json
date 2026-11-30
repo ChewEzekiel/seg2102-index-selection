@@ -1,0 +1,47 @@
+{
+  "aggregate": "s2-ext-q6-lineitem",
+  "collection": "lineitem",
+  "pipeline": [
+    {
+      "$match": {
+        "l_shipdate": {
+          "$gte": {
+            "$date": "1994-01-01T00:00:00Z"
+          },
+          "$lt": {
+            "$date": "1995-01-01T00:00:00Z"
+          }
+        },
+        "l_discount": {
+          "$gte": 0.05,
+          "$lte": 0.07
+        },
+        "l_quantity": {
+          "$lt": 24
+        }
+      }
+    },
+    {
+      "$group": {
+        "_id": null,
+        "revenue": {
+          "$sum": {
+            "$multiply": [
+              "$l_extendedprice",
+              "$l_discount"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "revenue": 1
+      }
+    }
+  ],
+  "allowDiskUse": true,
+  "maxTimeMS": 0,
+  "cursor": {}
+}
