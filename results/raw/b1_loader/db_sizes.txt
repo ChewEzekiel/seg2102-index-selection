@@ -1,0 +1,6 @@
+﻿tpch_s2_sf0_1 data 244.4 MB, storage 73.2 MB, indexes 10.5 MB
+tpch_s2_sf0_3 data 732.5 MB, storage 218.8 MB, indexes 32.6 MB
+tpch_s2_sf1 data 2442.0 MB, storage 730.4 MB, indexes 109.6 MB
+tpch_s3_sf0_1 data 233.8 MB, storage 88.3 MB, indexes 2.0 MB
+tpch_s3_sf0_3 data 700.8 MB, storage 256.9 MB, indexes 5.5 MB
+tpch_s3_sf1 data 2336.1 MB, storage 839.4 MB, indexes 19.2 MB

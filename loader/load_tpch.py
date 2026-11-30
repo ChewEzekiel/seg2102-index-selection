@@ -23,6 +23,8 @@ def tpch_connection(sf, data_dir):
     """Open the cached TPC-H DuckDB file for this scale factor, generating it on first use."""
     path = data_dir / f"tpch_sf{sf:g}.duckdb"
     if not path.exists():
+        # DuckDB does not create missing folders
+        data_dir.mkdir(parents=True, exist_ok=True)
         tmp = path.with_suffix(
             ".tmp"
         )  # renamed only after dbgen finishes, so no half-built cache
@@ -50,8 +52,10 @@ def s3_orders(con):
     lines = rows(con, "SELECT * FROM lineitem ORDER BY l_orderkey, l_linenumber")
     groups = groupby(lines, key=lambda r: r["l_orderkey"])
     for order in orders:
-        _, items = next(groups)
-        yield order_doc_s3(order, items)  # raises ValueError if the keys drift apart
+        group = next(groups, None)
+        if group is None:
+            raise ValueError(f"order {order['o_orderkey']} has no line items")
+        yield order_doc_s3(order, group[1])  # raises ValueError if the keys drift apart
     if next(groups, None) is not None:
         raise ValueError("line items left over without an order")
 
