@@ -1,0 +1,16 @@
+configuration,docs,median_s,mean_s,sd_s,docs_per_s
+base,7557,0.083684,0.086600,0.008068,90304
+combine_match_l_linestatus_l_shipdate_idx,7557,0.104619,0.105517,0.004579,72233
+combine_match_l_receiptdate_l_commitdate_idx,7557,0.112441,0.111331,0.009129,67209
+combine_match_l_returnflag_l_receiptdate_idx,7557,0.102372,0.103311,0.002872,73819
+combine_match_l_shipdate_l_discount_l_quantity_idx,7557,0.105186,0.106622,0.004623,71844
+combine_match_l_shipdate_idx,7557,0.102469,0.107216,0.007066,73749
+combine_match_l_shipmode_l_receiptdate_l_commitdate_l_shipdate_idx,7557,0.116176,0.118327,0.010239,65048
+combine_match_o_clerk_idx,7557,0.090152,0.094322,0.007678,83825
+combine_match_o_orderdate_idx,7557,0.086791,0.087617,0.002838,87072
+combine_match_o_orderpriority_o_orderdate_idx,7557,0.091880,0.099183,0.016056,82248
+combine_sort_match_o_orderpriority_o_totalprice_o_orderdate_idx,7557,0.087045,0.090507,0.006260,86817
+combine_match_o_orderpriority_idx,7557,0.099277,0.095232,0.010013,76121
+combine_match_o_orderstatus_o_orderdate_idx,7557,0.089793,0.097099,0.016082,84160
+combine_sort_o_totalprice_o_orderdate_idx,7557,0.093426,0.093468,0.006045,80888
+base_repeat,7557,0.099159,0.093827,0.011503,76211
