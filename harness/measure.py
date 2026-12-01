@@ -52,6 +52,7 @@ def load_candidates(design):
     with path.open(newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     for r in rows:
+        r["key_json"] = r["key"]  # as written in the file, for output
         r["key"] = list(json.loads(r["key"]).items())
     return rows
 
