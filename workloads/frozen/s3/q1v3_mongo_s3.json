@@ -1,0 +1,106 @@
+{
+  "aggregate": "s3-ext-q1v3-orders-lineitem",
+  "collection": "orders-lineitem",
+  "pipeline": [
+    {
+      "$match": {
+        "o_lineitems.l_linestatus": "O",
+        "o_lineitems.l_shipdate": {
+          "$lte": {
+            "$date": "1995-09-17T00:00:00Z"
+          }
+        }
+      }
+    },
+    {
+      "$unwind": "$o_lineitems"
+    },
+    {
+      "$match": {
+        "o_lineitems.l_linestatus": "O",
+        "o_lineitems.l_shipdate": {
+          "$lte": {
+            "$date": "1995-09-17T00:00:00Z"
+          }
+        }
+      }
+    },
+    {
+      "$group": {
+        "_id": "$o_lineitems.l_shipmode",
+        "sum_qty": {
+          "$sum": "$o_lineitems.l_quantity"
+        },
+        "sum_base_price": {
+          "$sum": "$o_lineitems.l_extendedprice"
+        },
+        "sum_disc_price": {
+          "$sum": {
+            "$multiply": [
+              "$o_lineitems.l_extendedprice",
+              {
+                "$subtract": [
+                  1,
+                  "$o_lineitems.l_discount"
+                ]
+              }
+            ]
+          }
+        },
+        "sum_charge": {
+          "$sum": {
+            "$multiply": [
+              "$o_lineitems.l_extendedprice",
+              {
+                "$subtract": [
+                  1,
+                  "$o_lineitems.l_discount"
+                ]
+              },
+              {
+                "$add": [
+                  1,
+                  "$o_lineitems.l_tax"
+                ]
+              }
+            ]
+          }
+        },
+        "avg_qty": {
+          "$avg": "$o_lineitems.l_quantity"
+        },
+        "avg_price": {
+          "$avg": "$o_lineitems.l_extendedprice"
+        },
+        "avg_disc": {
+          "$avg": "$o_lineitems.l_discount"
+        },
+        "count_order": {
+          "$sum": 1
+        }
+      }
+    },
+    {
+      "$sort": {
+        "_id": 1
+      }
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "l_shipmode": "$_id",
+        "sum_qty": 1,
+        "sum_base_price": 1,
+        "sum_disc_price": 1,
+        "sum_charge": 1,
+        "avg_qty": 1,
+        "avg_price": 1,
+        "avg_disc": 1,
+        "count_order": 1
+      }
+    }
+  ],
+  "allowDiskUse": true,
+  "maxTimeMS": 0,
+  "cursor": {}
+}

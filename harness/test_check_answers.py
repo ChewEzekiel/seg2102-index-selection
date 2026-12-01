@@ -22,3 +22,17 @@ def test_differences_are_reported():
     assert "row counts" in diff(SQL[:1], SQL)
     assert "columns" in diff([{"k": "a"}], SQL[:1])
     assert "row 0 differs" in diff([{**SQL[0], "n": 10.69}], SQL[:1])
+    assert "row 0 differs" in diff(
+        [{"s": 5.6e9 + 5}], [{"s": 5.6e9}]
+    )  # no relative slack
+    assert "columns" in diff([{"a": 1}, {"a": 2, "b": 3}], [{"a": 1}, {"a": 2}])
+
+
+def test_missing_field_is_null_and_float_noise_does_not_misalign_rows():
+    assert (
+        diff([{"a": 1, "b": 2}, {"a": 2}], [{"a": 1, "b": 2}, {"a": 2, "b": None}])
+        == ""
+    )
+    mongo = [{"avg": 0.12500001, "k": "b"}, {"avg": 0.13, "k": "a"}]
+    sql = [{"avg": Decimal("0.125"), "k": "b"}, {"avg": Decimal("0.13"), "k": "a"}]
+    assert diff(mongo, sql) == ""

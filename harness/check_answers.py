@@ -37,16 +37,22 @@ def norm(v):
 
 def table(rows):
     """Rows (dicts) -> (column names, row tuples), both sorted so two sources line up."""
-    cols = sorted(rows[0]) if rows else []
-    body = [tuple(norm(r[c]) for c in cols) for r in rows]
+    cols = sorted(set().union(*rows))  # a missing field is None, like a SQL NULL
+    body = [tuple(norm(r.get(c)) for c in cols) for r in rows]
+    # Text, dates and None decide the order first; numbers only break ties, so float noise
+    # cannot pair a row with the wrong partner unless the rows differ in numbers alone.
     return cols, sorted(
-        body, key=lambda r: [f"{v:.2f}" if isinstance(v, float) else str(v) for v in r]
+        body,
+        key=lambda r: (
+            [str(v) for v in r if not isinstance(v, float)],
+            [v for v in r if isinstance(v, float)],
+        ),
     )
 
 
 def same(a, b):
     if isinstance(a, float) and isinstance(b, float):
-        return math.isclose(a, b, abs_tol=0.005)
+        return math.isclose(a, b, rel_tol=0, abs_tol=0.005)
     return a == b
 
 
@@ -86,13 +92,20 @@ def main():
     con = duckdb.connect(
         str(args.data_dir / f"tpch_sf{args.sf:g}.duckdb"), read_only=True
     )
+    paths = sorted(args.dir.glob("*.json"))
+    if not paths:
+        sys.exit(f"no *.json pipelines in {args.dir}")
     failed = 0
-    for path in sorted(args.dir.glob("*.json")):
+    for path in paths:
         spec = json_util.loads(path.read_text(encoding="utf-8-sig"))
+        sql = (args.sql_dir or args.dir) / (path.name.split("_mongo_")[0] + ".sql")
+        if not sql.exists():
+            failed += 1
+            print(f"{path.name:<24}            DIFF: no {sql.name}")
+            continue
         mongo_rows = list(
             db[spec["collection"]].aggregate(spec["pipeline"], allowDiskUse=True)
         )
-        sql = (args.sql_dir or args.dir) / (path.name.split("_mongo_")[0] + ".sql")
         cur = con.execute(sql.read_text(encoding="utf-8"))
         cols = [d[0] for d in cur.description]
         problem = diff(

@@ -50,8 +50,10 @@ Espona's S2 `q3v3` is left out (section 6).
 ## 3. New queries
 
 Parameter values are the TPC-H validation values unless a change is listed. "Share" is the part of the
-start collection that the first `$match` keeps (S2: counted in DuckDB and in MongoDB, equal; S3:
-orders that have line items satisfying each condition, counted the same two ways). "Candidates" is the
+start collection that the first `$match` keeps. S2: line items, orders or customers that satisfy it.
+S3: orders for which every single bound is met by some line item, not necessarily the same one (so
+the two ends of a date window count separately; see section 7). The stored counts are MongoDB's
+(`first_filter_*.csv`); the same counts were obtained in DuckDB while drafting. "Candidates" is the
 generator's output for that one file with `minimize=false`; base indexes are not repeated here.
 
 ### q1v2: Q1 with the TPC-H parameter
@@ -188,7 +190,10 @@ Generator run on one folder per design (Espona's 7 files plus the 14 new ones).
 | S2 | 19 | 2 | **17** | 15 |
 | S3 | 19 | 1 | **18** | 15 |
 
-`minimize=true` now differs from build-all: it drops indexes that are a prefix of a longer one.
+`minimize=true` now differs from build-all. It drops an index that is a prefix of a longer one, and,
+within one pipeline, the separate match and sort indexes once it has merged them into a match + sort
+index (this is why S2 loses `{o_totalprice, o_orderdate}` from q18v2; S3 keeps it because q18 also
+produces it on its own).
 
 S2 selectable (17); `*` = dropped by `minimize=true`:
 
@@ -250,9 +255,9 @@ Notes on the lists:
 | 2 | At least 3 overlap pairs per design | Met, see below |
 | 3 | Some first filters keep under 5%, at least two keep over 50% | Met. S2: 13 under 5%; over 50% are q1v2 (98.55%) and q22 (90.64%), plus q12, q13, q18 with no first filter. S3: 8 under 5%; over 50% are q1v2 (99.55%) and q22 (90.64%), plus q1, q12, q13 with no first filter |
 | 4 | Candidates on every collection, clearly different sizes | Met: in S2 customer (15,000 documents) 4, orders (150,000) 7, lineitem (600,572) 6; one to four fields per key |
-| 5 | Small final result | Met: every pipeline ends in `$group` or `$limit` (plus `$sort`/`$project`); largest result 100 rows |
+| 5 | Small final result | Met: every pipeline reduces its result with `$group` or `$limit` (q10, q10v2, q18 and q18v2 then add customer fields to those rows); largest result 100 rows |
 | 6 | 10 s or less per pipeline at SF 0.1 with base indexes | Met after leaving out S2 q3v3: slowest S2 q12 3.41 s, slowest S3 q13 2.79 s (one run each) |
-| 7 | Every `$lookup` uses `_id` or a base-index field | Met: customer._id, orders._id, lineitem._id.l_orderkey, orders.o_custkey, orders-lineitem.o_custkey; no new base index |
+| 7 | Every `$lookup` uses `_id` or a base-index field | Met: customer._id, orders._id, lineitem._id.l_orderkey, orders.o_custkey, orders-lineitem.o_custkey; no new base index. q22 and q22v2 also have one `$lookup` with a sub-pipeline and no foreignField, which reads customer once |
 
 Overlap pairs (two candidates that can serve the same query). S2:
 
@@ -309,7 +314,8 @@ a different pipeline from Espona's, and Espona's pipelines are used as they are.
   before `$unwind`. So each S3 pipeline that filters line items starts with such a `$match` and repeats
   the exact condition after `$unwind` (or inside `$filter`).
 - The first `$match` is only a pre-filter. On an array, `{"o_lineitems.a": x, "o_lineitems.b": y}` is
-  true when some line item matches `a` and some line item, maybe another one, matches `b`. It never
+  true when some line item matches `a` and some line item, maybe another one, matches `b`. The same
+  holds for the two ends of a range on one field: `>= x` and `< y` may be met by different line items. It never
   drops a correct order, but it keeps more orders than the exact condition (q12v2: 12.42% of orders
   against 0.53% of line items in S2).
 - `$elemMatch` would be exact, but the generator does not parse it: a test pipeline with
@@ -336,11 +342,14 @@ a different pipeline from Espona's, and Espona's pipelines are used as they are.
 Two mixes per design, in `workloads/frozen/weights_<design>.csv` (columns `pipeline, even, skewed`):
 
 - **even**: every pipeline has weight 1.
-- **skewed**: `weight = 1 / rank`, where rank 1 is the pipeline whose first filter keeps the smallest
-  share of its start collection at SF 0.1, ties broken by file name. Selective look-ups run often,
-  full scans rarely.
+- **skewed**: `weight = 1 / rank`, where rank 1 is the query whose first filter keeps the smallest
+  share of its start collection in **S2** at SF 0.1, ties broken by file name. Selective look-ups run
+  often, full scans rarely.
 
-The weights are fixed at SF 0.1 and reused at SF 0.3 and 1.
+Both designs get the same weight for the same query, so S2 and S3 are compared on one mix. The S2
+shares are used because there the first filter is the exact condition; in S3 it is only a pre-filter,
+and q18 would rank first although no index can serve its filter. The weights are fixed at SF 0.1 and
+reused at SF 0.3 and 1.
 
 ## 10. Where the files go
 
@@ -351,5 +360,7 @@ The weights are fixed at SF 0.1 and reused at SF 0.3 and 1.
 | Frozen sets (Espona's 7 + 14 new per design) | `workloads/frozen/s2`, `workloads/frozen/s3` |
 | Candidate lists, first-filter shares, run times | `results/raw/b2_workload/` |
 
-The numbers in this document were taken from draft files; the same numbers are regenerated into
-`results/raw/b2_workload/` when the files are frozen.
+The numbers in this document were taken from draft files. The frozen files give the same counts and
+shares in `results/raw/b2_workload/` (`candidates_*.csv`, `first_filter_*.csv`). Run times there
+(`pipelines_frozen_*.csv`) come from a later single run and are lower than in the table above because
+the data was already in memory; neither set is a benchmark timing.

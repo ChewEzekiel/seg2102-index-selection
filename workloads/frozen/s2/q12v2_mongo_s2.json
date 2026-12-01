@@ -1,0 +1,106 @@
+{
+  "aggregate": "s2-ext-q12v2-lineitem",
+  "collection": "lineitem",
+  "pipeline": [
+    {
+      "$match": {
+        "l_shipmode": {
+          "$in": [
+            "MAIL",
+            "SHIP"
+          ]
+        },
+        "l_receiptdate": {
+          "$gte": {
+            "$date": "1994-01-01T00:00:00Z"
+          },
+          "$lt": {
+            "$date": "1995-01-01T00:00:00Z"
+          }
+        },
+        "$expr": {
+          "$and": [
+            {
+              "$lt": [
+                "$l_commitdate",
+                "$l_receiptdate"
+              ]
+            },
+            {
+              "$lt": [
+                "$l_shipdate",
+                "$l_commitdate"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "$lookup": {
+        "from": "orders",
+        "localField": "_id.l_orderkey",
+        "foreignField": "_id",
+        "as": "order"
+      }
+    },
+    {
+      "$unwind": "$order"
+    },
+    {
+      "$group": {
+        "_id": "$l_shipmode",
+        "high_line_count": {
+          "$sum": {
+            "$cond": [
+              {
+                "$in": [
+                  "$order.o_orderpriority",
+                  [
+                    "1-URGENT",
+                    "2-HIGH"
+                  ]
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "low_line_count": {
+          "$sum": {
+            "$cond": [
+              {
+                "$in": [
+                  "$order.o_orderpriority",
+                  [
+                    "1-URGENT",
+                    "2-HIGH"
+                  ]
+                ]
+              },
+              0,
+              1
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$sort": {
+        "_id": 1
+      }
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "l_shipmode": "$_id",
+        "high_line_count": 1,
+        "low_line_count": 1
+      }
+    }
+  ],
+  "allowDiskUse": true,
+  "maxTimeMS": 0,
+  "cursor": {}
+}
