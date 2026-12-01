@@ -1,0 +1,17 @@
+configuration,docs,median_s,mean_s,sd_s,docs_per_s
+base,1500,0.038552,0.039807,0.002989,38908
+combine_match_o_clerk_idx,1500,0.043480,0.047687,0.006569,34499
+combine_match_o_lineitems.l_linestatus_o_lineitems.l_shipdate_idx,1500,0.058568,0.062255,0.008674,25611
+combine_match_o_lineitems.l_receiptdate_idx,1500,0.056935,0.057624,0.003072,26346
+combine_match_o_lineitems.l_returnflag_o_lineitems.l_receiptdate_idx,1500,0.058948,0.062327,0.007491,25446
+combine_match_o_lineitems.l_shipdate_o_lineitems.l_discount_o_lineitems.l_quantity_idx,1500,0.060372,0.060404,0.000335,24846
+combine_match_o_lineitems.l_shipdate_idx,1500,0.058847,0.061591,0.008267,25490
+combine_match_o_lineitems.l_shipmode_o_lineitems.l_receiptdate_idx,1500,0.060206,0.060693,0.001558,24915
+combine_match_o_orderdate_o_lineitems.l_returnflag_idx,1500,0.046204,0.049412,0.007625,32465
+combine_match_o_orderdate_idx,1500,0.042197,0.044861,0.006011,35547
+combine_match_o_orderpriority_o_orderdate_idx,1500,0.042807,0.042821,0.000833,35041
+combine_sort_match_o_orderpriority_o_totalprice_o_orderdate_idx,1500,0.046542,0.047292,0.002139,32229
+combine_match_o_orderpriority_idx,1500,0.039401,0.039473,0.000543,38070
+combine_match_o_orderstatus_o_orderdate_o_lineitems.l_shipdate_idx,1500,0.057218,0.057354,0.002933,26216
+combine_sort_o_totalprice_o_orderdate_idx,1500,0.041746,0.043231,0.003067,35932
+base_repeat,1500,0.037125,0.037450,0.000650,40403
