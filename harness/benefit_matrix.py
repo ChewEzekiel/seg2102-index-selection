@@ -29,6 +29,7 @@ from measure import (
     load_baseline_rows,
     load_candidates,
     load_workload,
+    log_wall,
     out_dir,
     sf_tag,
     stats,
@@ -225,6 +226,11 @@ def main():
             folder / "explain_bounds.csv",
             bounds or [{"query": "", "index": "", "multikey": "", "bounds": ""}],
         )
+    log_wall(
+        folder,
+        "benefit_matrix_repeat" if args.repeat else "benefit_matrix",
+        time.perf_counter() - start,
+    )
     print(f"wall time {time.perf_counter() - start:.0f} s")
     bad = [
         (r["query"], r["index"])

@@ -215,6 +215,21 @@ def write_csv(path, rows):
         out.writerows(rows)
 
 
+def upsert_csv(path, key, row):
+    """Add `row` to a CSV file, replacing an older row with the same value in column `key`."""
+    old = []
+    if path.exists():
+        with path.open(newline="", encoding="utf-8") as f:
+            old = [r for r in csv.DictReader(f) if r[key] != str(row[key])]
+    write_csv(path, [*old, row])
+
+
+def log_wall(folder, step, seconds):
+    """Record how long a whole tool run took (wall_time.csv), for the time projections."""
+    row = {"step": step, "seconds": f"{seconds:.0f}", "source": "tool"}
+    upsert_csv(folder / "wall_time.csv", "step", row)
+
+
 def load_baseline_rows(folder):
     path = folder / "baseline_rows.json"
     return json_util.loads(path.read_text(encoding="utf-8"))
@@ -277,6 +292,7 @@ def main():
     p.add_argument("--uri", default="mongodb://localhost:27017")
     args = p.parse_args()
 
+    start = time.perf_counter()
     db = MongoClient(args.uri)[f"tpch_{args.design}_{sf_tag(args.sf)}"]
     db.command("ping")
     folder = out_dir(args.design, args.sf)
@@ -294,6 +310,11 @@ def main():
             json_util.dumps(rows, indent=1), encoding="utf-8"
         )
     write_csv(folder / ("baseline.csv" if first else f"{args.label}.csv"), results)
+    log_wall(
+        folder,
+        "baseline" if first else f"baseline_{args.label}",
+        time.perf_counter() - start,
+    )
     total = sum(float(r["median_s"]) for r in results)
     print(f"{args.design} {sf_tag(args.sf)} {args.label}: sum of medians {total:.3f} s")
     if failed(results):
