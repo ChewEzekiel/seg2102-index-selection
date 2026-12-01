@@ -1,0 +1,69 @@
+{
+  "aggregate": "s3-ext-q6-orders-lineitem",
+  "collection": "orders-lineitem",
+  "pipeline": [
+    {
+      "$match": {
+        "o_lineitems.l_shipdate": {
+          "$gte": {
+            "$date": "1994-01-01T00:00:00Z"
+          },
+          "$lt": {
+            "$date": "1995-01-01T00:00:00Z"
+          }
+        },
+        "o_lineitems.l_discount": {
+          "$gte": 0.05,
+          "$lte": 0.07
+        },
+        "o_lineitems.l_quantity": {
+          "$lt": 24
+        }
+      }
+    },
+    {
+      "$unwind": "$o_lineitems"
+    },
+    {
+      "$match": {
+        "o_lineitems.l_shipdate": {
+          "$gte": {
+            "$date": "1994-01-01T00:00:00Z"
+          },
+          "$lt": {
+            "$date": "1995-01-01T00:00:00Z"
+          }
+        },
+        "o_lineitems.l_discount": {
+          "$gte": 0.05,
+          "$lte": 0.07
+        },
+        "o_lineitems.l_quantity": {
+          "$lt": 24
+        }
+      }
+    },
+    {
+      "$group": {
+        "_id": null,
+        "revenue": {
+          "$sum": {
+            "$multiply": [
+              "$o_lineitems.l_extendedprice",
+              "$o_lineitems.l_discount"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "revenue": 1
+      }
+    }
+  ],
+  "allowDiskUse": true,
+  "maxTimeMS": 0,
+  "cursor": {}
+}

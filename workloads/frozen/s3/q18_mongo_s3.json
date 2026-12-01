@@ -1,0 +1,54 @@
+{
+  "aggregate": "s3-ext-q18-orders-lineitem",
+  "collection": "orders-lineitem",
+  "pipeline": [
+    {
+      "$match": {
+        "$expr": {
+          "$gt": [
+            {
+              "$sum": "$o_lineitems.l_quantity"
+            },
+            300
+          ]
+        }
+      }
+    },
+    {
+      "$sort": {
+        "o_totalprice": -1,
+        "o_orderdate": 1
+      }
+    },
+    {
+      "$limit": 100
+    },
+    {
+      "$lookup": {
+        "from": "customer",
+        "localField": "o_custkey",
+        "foreignField": "_id",
+        "as": "customer"
+      }
+    },
+    {
+      "$unwind": "$customer"
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "c_name": "$customer.c_name",
+        "c_custkey": "$o_custkey",
+        "o_orderkey": "$_id",
+        "o_orderdate": 1,
+        "o_totalprice": 1,
+        "sum_qty": {
+          "$sum": "$o_lineitems.l_quantity"
+        }
+      }
+    }
+  ],
+  "allowDiskUse": true,
+  "maxTimeMS": 0,
+  "cursor": {}
+}

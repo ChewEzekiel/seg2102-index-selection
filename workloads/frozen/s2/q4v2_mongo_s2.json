@@ -1,0 +1,79 @@
+{
+  "aggregate": "s2-ext-q4v2-orders",
+  "collection": "orders",
+  "pipeline": [
+    {
+      "$match": {
+        "o_orderpriority": {
+          "$in": [
+            "1-URGENT",
+            "2-HIGH"
+          ]
+        },
+        "o_orderdate": {
+          "$gte": {
+            "$date": "1993-07-01T00:00:00Z"
+          },
+          "$lt": {
+            "$date": "1993-10-01T00:00:00Z"
+          }
+        }
+      }
+    },
+    {
+      "$lookup": {
+        "from": "lineitem",
+        "localField": "_id",
+        "foreignField": "_id.l_orderkey",
+        "as": "lineitems"
+      }
+    },
+    {
+      "$project": {
+        "o_orderpriority": 1,
+        "late": {
+          "$filter": {
+            "input": "$lineitems",
+            "as": "l",
+            "cond": {
+              "$lt": [
+                "$$l.l_commitdate",
+                "$$l.l_receiptdate"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "$match": {
+        "late": {
+          "$ne": []
+        }
+      }
+    },
+    {
+      "$group": {
+        "_id": "$o_orderpriority",
+        "order_count": {
+          "$sum": 1
+        }
+      }
+    },
+    {
+      "$sort": {
+        "_id": 1
+      }
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "o_orderpriority": "$_id",
+        "order_count": 1
+      }
+    }
+  ],
+  "allowDiskUse": true,
+  "maxTimeMS": 0,
+  "cursor": {}
+}

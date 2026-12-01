@@ -1,0 +1,128 @@
+{
+  "aggregate": "s2-ext-q22v2-customer",
+  "collection": "customer",
+  "pipeline": [
+    {
+      "$match": {
+        "c_nationkey": {
+          "$in": [
+            20,
+            7,
+            15,
+            0,
+            12,
+            5,
+            11
+          ]
+        },
+        "c_acctbal": {
+          "$gt": 0
+        }
+      }
+    },
+    {
+      "$group": {
+        "_id": null,
+        "c_acctbal_avg": {
+          "$avg": "$c_acctbal"
+        }
+      }
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "c_acctbal_avg": 1
+      }
+    },
+    {
+      "$lookup": {
+        "from": "customer",
+        "as": "c_acctbals",
+        "pipeline": [
+          {
+            "$lookup": {
+              "from": "orders",
+              "localField": "_id",
+              "foreignField": "o_custkey",
+              "as": "c_orders"
+            }
+          },
+          {
+            "$match": {
+              "c_nationkey": {
+                "$in": [
+                  20,
+                  7,
+                  15,
+                  0,
+                  12,
+                  5,
+                  11
+                ]
+              },
+              "c_acctbal": {
+                "$gt": 0
+              },
+              "c_orders": {
+                "$eq": []
+              }
+            }
+          },
+          {
+            "$project": {
+              "_id": 0,
+              "c_acctbal": 1,
+              "cntrycode": {
+                "$substr": [
+                  "$c_phone",
+                  0,
+                  2
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "$unwind": "$c_acctbals"
+    },
+    {
+      "$match": {
+        "$expr": {
+          "$gt": [
+            "$c_acctbals.c_acctbal",
+            "$c_acctbal_avg"
+          ]
+        }
+      }
+    },
+    {
+      "$group": {
+        "_id": "$c_acctbals.cntrycode",
+        "numcust": {
+          "$sum": 1
+        },
+        "totacctbal": {
+          "$sum": "$c_acctbals.c_acctbal"
+        }
+      }
+    },
+    {
+      "$sort": {
+        "_id": 1
+      }
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "cntrycode": "$_id",
+        "numcust": 1,
+        "totacctbal": 1
+      }
+    }
+  ],
+  "allowDiskUse": true,
+  "maxTimeMS": 0,
+  "cursor": {}
+}
