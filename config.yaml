@@ -1,0 +1,5 @@
+# Measurement parameters (harness/measure.py and the steps built on it).
+runs: 5            # timed runs per pipeline
+warmup: 1          # untimed runs before them
+batch_share: 0.01  # share of orders in the insert batch (write cost)
+output_root: results/raw/measurement
