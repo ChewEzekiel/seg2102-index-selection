@@ -1,0 +1,10 @@
+step,seconds,source
+configuration:base,72,tool
+configuration:all,81,tool
+configuration:minimize,85,tool
+configuration:base_after,97,tool
+baseline,105,"runs.csv sum of timed runs x 6/5 (warm-up included, tie checks not)"
+baseline_repeat,109,"runs.csv sum of timed runs x 6/5 (warm-up included, tie checks not)"
+benefit_matrix,336,printed by the tool when it ran (before log_wall existed)
+benefit_matrix_repeat,335,printed by the tool when it ran (before log_wall existed)
+write_cost,34,printed by the tool when it ran (before log_wall existed)

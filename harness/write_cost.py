@@ -25,6 +25,7 @@ from measure import (
     create_index,
     drop_index,
     load_candidates,
+    log_wall,
     out_dir,
     sf_tag,
     stats,
@@ -173,6 +174,7 @@ def main():
     print(f"counts before {before}  after {after}")
     write_csv(folder / "write_cost.csv", summary)
     write_csv(folder / "candidates.csv", list(cand_rows.values()))
+    log_wall(folder, "write_cost", time.perf_counter() - start)
     print(f"wall time {time.perf_counter() - start:.0f} s")
     if after != before:
         raise SystemExit("document counts changed")
