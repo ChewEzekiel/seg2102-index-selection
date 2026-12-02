@@ -9,6 +9,7 @@ w_s = median with the index - median with base only. An index on `customer` is n
 batch, so it gets 0 without a measurement. Writes to results/raw/measurement/<design>_sf<sf>/:
   write_cost.csv   configuration, docs, median_s, mean_s, sd_s, docs_per_s  (base, base_repeat, each index)
   candidates.csv   + w_s, w_sd, docs_per_s
+  write_counts.csv collection, before, after  (document counts around the whole run)
   runs.csv         + the timed inserts, configuration = "write:<name>", query = "insert_batch"
 """
 
@@ -157,6 +158,8 @@ def main():
         ):  # e.g. customer: the batch never writes there
             row.update(w_s="0", w_sd="0")
             continue
+        if row["build_s"].startswith("error"):  # could not be built (benefit_matrix.py)
+            continue
         create_index(db, cand)
         try:
             measure(cand["name"])
@@ -173,6 +176,10 @@ def main():
     after = counts(db)
     print(f"counts before {before}  after {after}")
     write_csv(folder / "write_cost.csv", summary)
+    write_csv(
+        folder / "write_counts.csv",
+        [{"collection": c, "before": before[c], "after": after.get(c)} for c in before],
+    )
     write_csv(folder / "candidates.csv", list(cand_rows.values()))
     log_wall(folder, "write_cost", time.perf_counter() - start)
     print(f"wall time {time.perf_counter() - start:.0f} s")

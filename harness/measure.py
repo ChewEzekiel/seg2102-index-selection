@@ -189,7 +189,8 @@ def tie_at_limit(db, spec):
     rows = [flat(r) for r in db[spec["collection"]].aggregate(cut, allowDiskUse=True)]
     if len(rows) <= n:
         return "no"
-    return "yes" if all(rows[n - 1].get(f) == rows[n].get(f) for f in fields) else "no"
+    # rows[...][f], not .get: a sort field missing from the rows must fail loudly, not look tied
+    return "yes" if all(rows[n - 1][f] == rows[n][f] for f in fields) else "no"
 
 
 # ---- output -------------------------------------------------------------------------------
@@ -210,7 +211,10 @@ def write_runs(path, configuration, rows):
 
 def write_csv(path, rows):
     with path.open("w", newline="", encoding="utf-8") as f:
-        out = csv.DictWriter(f, fieldnames=list(rows[0]))
+        # columns of every row, in first-seen order: rows may differ (upsert_csv, added columns)
+        out = csv.DictWriter(
+            f, fieldnames=list(dict.fromkeys(k for r in rows for k in r))
+        )
         out.writeheader()
         out.writerows(rows)
 

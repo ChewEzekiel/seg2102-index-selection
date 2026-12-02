@@ -47,7 +47,7 @@ def pick(cands, chosen_set, names):
     unknown = [n for n in names if n not in by_name]
     if unknown:
         raise SystemExit(f"not a selectable candidate: {unknown}")
-    return [by_name[n] for n in names]
+    return [by_name[n] for n in dict.fromkeys(names)]  # a name given twice counts once
 
 
 def weighted_totals(results, weights):
@@ -67,8 +67,9 @@ def main():
     p.add_argument(
         "--label", required=True, help="name of this configuration in the output"
     )
-    p.add_argument("--set", choices=["all", "minimize"], dest="chosen_set")
-    p.add_argument("--indexes", nargs="*", default=[], help="candidate names")
+    which = p.add_mutually_exclusive_group()
+    which.add_argument("--set", choices=["all", "minimize"], dest="chosen_set")
+    which.add_argument("--indexes", nargs="*", default=[], help="candidate names")
     p.add_argument("--uri", default="mongodb://localhost:27017")
     args = p.parse_args()
 

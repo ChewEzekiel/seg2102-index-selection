@@ -209,18 +209,27 @@ def main():
             continue
         out["size_bytes"] = index_size(db, cand)
         print(f"{cand['name']}: {out['size_bytes']} bytes, built in {out['build_s']} s")
-        m, b, runs = measure_candidate(db, cand, workload, baseline, baseline_rows)
+        try:
+            m, b, runs = measure_candidate(db, cand, workload, baseline, baseline_rows)
+        finally:
+            drop_index(db, cand)
         matrix += m
         bounds += b
         write_runs(
             folder / "runs.csv", cand["name"] + ("#repeat" if args.repeat else ""), runs
         )
-        drop_index(db, cand)
 
     if args.repeat:
         write_csv(folder / "benefit_matrix_repeat.csv", matrix)
     else:
-        write_csv(folder / "candidates.csv", cand_rows)
+        old = {}  # keep columns another tool added (write cost) when this pass is re-run
+        if (folder / "candidates.csv").exists():
+            with (folder / "candidates.csv").open(newline="", encoding="utf-8") as f:
+                old = {r["name"]: r for r in csv.DictReader(f)}
+        write_csv(
+            folder / "candidates.csv",
+            [{**old.get(r["name"], {}), **r} for r in cand_rows],
+        )
         write_csv(folder / "benefit_matrix.csv", matrix)
         write_csv(
             folder / "explain_bounds.csv",
