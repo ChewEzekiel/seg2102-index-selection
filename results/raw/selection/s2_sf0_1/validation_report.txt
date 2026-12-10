@@ -1,0 +1,74 @@
+=== queries: all ===
+
+[even] A/A savings: 0.044742, 0.167180, -0.148277 s; largest absolute 0.167180 s
+[even] all: saving 0.949788 s (SD 0.036488), real yes
+[even] minimize: saving 0.984639 s (SD 0.110341), real yes
+[even] selected sets with a real saving: 18 of 21 (14 faster than base, 4 slower)
+[even] best selected set: set09, saving 1.277483 s (SD 0.175518), real yes, minus build-all 0.327695 s, minus minimize 0.292843 s, retention 1.3450
+[even] selected sets above all by more than the largest A/A saving: 2 of 21
+[even] selected sets above minimize by more than the largest A/A saving: 1 of 21
+[even] optimistic: mean |predicted - measured| 0.903945 s, largest 1.511945 s, over 23 sets
+[even] harm_aware: mean |predicted - measured| 0.418858 s, largest 1.012895 s, over 23 sets
+[even] measured saving of each selection (mean of 3, s):
+  optimistic 25%: naive_greedy set06 -0.384 (real); greedy set05 +0.200 (real); exact set05 +0.200 (real)
+  optimistic 50%: naive_greedy set10 +0.824 (real); greedy set13 +0.682 (real); exact set15 +0.722 (real)
+  optimistic 75%: naive_greedy set18 +0.608 (real); greedy set20 +0.996 (real); exact set21 +0.824 (real)
+  harm_aware 25%: naive_greedy set03 +1.065 (real); greedy set03 +1.065 (real); exact set03 +1.065 (real)
+  harm_aware 50%: naive_greedy set08 +1.082 (real); greedy set08 +1.082 (real); exact set09 +1.277 (real)
+  harm_aware 75%: naive_greedy set17 +1.142 (real); greedy set17 +1.142 (real); exact set17 +1.142 (real)
+
+[skewed] A/A savings: -0.011077, 0.009494, -0.040915 s; largest absolute 0.040915 s
+[skewed] all: saving 0.466392 s (SD 0.030533), real yes
+[skewed] minimize: saving 0.452641 s (SD 0.001987), real yes
+[skewed] selected sets with a real saving: 21 of 21 (21 faster than base, 0 slower)
+[skewed] best selected set: set20, saving 0.459744 s (SD 0.020788), real yes, minus build-all -0.006648 s, minus minimize 0.007103 s, retention 0.9857
+[skewed] selected sets above all by more than the largest A/A saving: 0 of 21
+[skewed] selected sets above minimize by more than the largest A/A saving: 0 of 21
+[skewed] optimistic: mean |predicted - measured| 0.023137 s, largest 0.060140 s, over 23 sets
+[skewed] harm_aware: mean |predicted - measured| 0.081267 s, largest 0.151347 s, over 23 sets
+[skewed] measured saving of each selection (mean of 3, s):
+  optimistic 25%: naive_greedy set06 +0.227 (real); greedy set02 +0.275 (real); exact set07 +0.286 (real)
+  optimistic 50%: naive_greedy set14 +0.358 (real); greedy set13 +0.400 (real); exact set15 +0.404 (real)
+  optimistic 75%: naive_greedy set18 +0.397 (real); greedy set20 +0.460 (real); exact set21 +0.444 (real)
+  harm_aware 25%: naive_greedy set01 +0.278 (real); greedy set07 +0.286 (real); exact set04 +0.289 (real)
+  harm_aware 50%: naive_greedy set12 +0.362 (real); greedy set11 +0.398 (real); exact set11 +0.398 (real)
+  harm_aware 75%: naive_greedy set16 +0.415 (real); greedy set19 +0.444 (real); exact set19 +0.444 (real)
+
+=== queries: without q12 q13 q22 ===
+
+[even] A/A savings: -0.075997, 0.069150, -0.114206 s; largest absolute 0.114206 s
+[even] all: saving 1.395711 s (SD 0.055556), real yes
+[even] minimize: saving 1.363498 s (SD 0.039437), real yes
+[even] selected sets with a real saving: 20 of 21 (17 faster than base, 3 slower)
+[even] best selected set: set17, saving 1.568637 s (SD 0.052715), real yes, minus build-all 0.172926 s, minus minimize 0.205139 s, retention 1.1239
+[even] selected sets above all by more than the largest A/A saving: 1 of 21
+[even] selected sets above minimize by more than the largest A/A saving: 1 of 21
+[even] optimistic: mean |predicted - measured| 0.632381 s, largest 1.104402 s, over 23 sets
+[even] harm_aware: mean |predicted - measured| 0.741853 s, largest 1.305780 s, over 23 sets
+[even] measured saving of each selection (mean of 3, s):
+  optimistic 25%: naive_greedy set06 -0.254 (real); greedy set05 +0.357 (real); exact set05 +0.357 (real)
+  optimistic 50%: naive_greedy set10 +0.982 (real); greedy set13 +1.106 (real); exact set15 +1.189 (real)
+  optimistic 75%: naive_greedy set18 +1.096 (real); greedy set20 +1.379 (real); exact set21 +1.316 (real)
+  harm_aware 25%: naive_greedy set03 +1.197 (real); greedy set03 +1.197 (real); exact set03 +1.197 (real)
+  harm_aware 50%: naive_greedy set08 +1.400 (real); greedy set08 +1.400 (real); exact set09 +1.388 (real)
+  harm_aware 75%: naive_greedy set17 +1.569 (real); greedy set17 +1.569 (real); exact set17 +1.569 (real)
+
+[skewed] A/A savings: -0.017825, 0.004356, -0.039007 s; largest absolute 0.039007 s
+[skewed] all: saving 0.490670 s (SD 0.031162), real yes
+[skewed] minimize: saving 0.473102 s (SD 0.005968), real yes
+[skewed] selected sets with a real saving: 21 of 21 (21 faster than base, 0 slower)
+[skewed] best selected set: set20, saving 0.480650 s (SD 0.015888), real yes, minus build-all -0.010019 s, minus minimize 0.007549 s, retention 0.9796
+[skewed] selected sets above all by more than the largest A/A saving: 0 of 21
+[skewed] selected sets above minimize by more than the largest A/A saving: 0 of 21
+[skewed] optimistic: mean |predicted - measured| 0.030264 s, largest 0.056541 s, over 23 sets
+[skewed] harm_aware: mean |predicted - measured| 0.099091 s, largest 0.173591 s, over 23 sets
+[skewed] measured saving of each selection (mean of 3, s):
+  optimistic 25%: naive_greedy set06 +0.235 (real); greedy set02 +0.298 (real); exact set07 +0.302 (real)
+  optimistic 50%: naive_greedy set14 +0.384 (real); greedy set13 +0.423 (real); exact set15 +0.429 (real)
+  optimistic 75%: naive_greedy set18 +0.423 (real); greedy set20 +0.481 (real); exact set21 +0.471 (real)
+  harm_aware 25%: naive_greedy set01 +0.296 (real); greedy set07 +0.302 (real); exact set04 +0.298 (real)
+  harm_aware 50%: naive_greedy set12 +0.381 (real); greedy set11 +0.427 (real); exact set11 +0.427 (real)
+  harm_aware 75%: naive_greedy set16 +0.437 (real); greedy set19 +0.471 (real); exact set19 +0.471 (real)
+
+configuration runs: 72, 15145 s in total, 210 s per run
+result check failed in: none

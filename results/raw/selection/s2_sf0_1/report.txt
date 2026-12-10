@@ -65,9 +65,9 @@ indexes harm_aware never chooses (any method, share, weights): 5
   combine_match_o_orderpriority_idx
 
 time to select, ms (min / median / max over all selections):
-  naive_greedy: 0.320 / 0.756 / 1.303
-  greedy: 0.973 / 4.943 / 10.848
-  exact: 6.361 / 23.959 / 72.267
-  CP-SAT's own time: 3.912 / 21.198 / 57.249; status OPTIMAL in 44 of 44
+  naive_greedy: 0.277 / 0.433 / 0.949
+  greedy: 0.716 / 3.207 / 7.004
+  exact: 3.736 / 14.964 / 31.468
+  CP-SAT's own time: 2.519 / 13.491 / 29.551; status OPTIMAL in 44 of 44
 
-enumeration check: exact equals the best of 131072 subsets in 12 of 12 cases
+enumeration check: exact equals the best of 131072 subsets in 44 of 44 cases
