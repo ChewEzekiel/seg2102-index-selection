@@ -1,0 +1,13 @@
+model,weights,share_pct,budget_bytes,subsets,exact_saving_s,enumerated_saving_s,equal,enumeration_s
+optimistic,even,25,16788480,131072,1.105651,1.105651,yes,5.2
+optimistic,even,50,33576960,131072,1.669505,1.669505,yes,5.2
+optimistic,even,75,50365440,131072,1.817255,1.817255,yes,5.2
+optimistic,skewed,25,16788480,131072,0.324391,0.324391,yes,5.3
+optimistic,skewed,50,33576960,131072,0.400821,0.400821,yes,5.3
+optimistic,skewed,75,50365440,131072,0.430371,0.430371,yes,5.3
+harm_aware,even,25,16788480,131072,0.845689,0.845689,yes,9.6
+harm_aware,even,50,33576960,131072,1.039997,1.039997,yes,9.6
+harm_aware,even,75,50365440,131072,1.165330,1.165330,yes,9.6
+harm_aware,skewed,25,16788480,131072,0.238800,0.238800,yes,11.1
+harm_aware,skewed,50,33576960,131072,0.312333,0.312333,yes,11.1
+harm_aware,skewed,75,50365440,131072,0.341883,0.341883,yes,11.1
