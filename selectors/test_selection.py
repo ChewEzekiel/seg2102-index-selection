@@ -1,0 +1,124 @@
+import random
+
+from selection import (
+    MODELS,
+    US,
+    W_SCALE,
+    evaluate,
+    exact,
+    exhaustive,
+    greedy,
+    load,
+    naive_greedy,
+    seconds,
+    size_of,
+)
+
+MB = 1_000_000
+
+
+def make(sizes_mb, savings_s):
+    """A problem from {index: MB} and {(query, collection): {index: seconds}}, all weights 1."""
+    return {
+        "size": {i: mb * MB for i, mb in sizes_mb.items()},
+        "delta": {
+            k: {i: round(s * US) for i, s in d.items()} for k, d in savings_s.items()
+        },
+        "weight": {q: {"even": W_SCALE, "skewed": W_SCALE} for q, _ in savings_s},
+    }
+
+
+def toy(a_saves):
+    """A is big and good; B and C are smaller, help different queries and together beat A."""
+    return make(
+        {"A": 80, "B": 50, "C": 50},
+        {("q1", "c"): {"A": a_saves}, ("q2", "c"): {"B": 35}, ("q3", "c"): {"C": 35}},
+    )
+
+
+def test_toy_case_greedy_takes_a_exact_takes_b_and_c():
+    # A: 60 s / 80 MB = 0.75 s per MB; B, C: 35 s / 50 MB = 0.70. Budget 100 MB.
+    inst = toy(60)
+    for model in MODELS:
+        assert greedy(inst, model, "even", 100 * MB) == ["A"]
+        assert naive_greedy(inst, model, "even", 100 * MB) == ["A"]
+        chosen, total, ms, status = exact(inst, model, "even", 100 * MB)
+        assert (chosen, seconds(total), status) == (["B", "C"], 70, "OPTIMAL")
+        assert ms > 0
+    # With A at 50 s (0.625 s per MB, below B and C) a per-MB greedy finds B and C by itself.
+    assert greedy(toy(50), "optimistic", "even", 100 * MB) == ["B", "C"]
+
+
+def test_index_that_hurts_more_than_it_helps():
+    inst = make({"M": 10}, {("q1", "c"): {"M": 1}, ("q2", "c"): {"M": -3}})
+    assert seconds(evaluate({"M"}, inst, "optimistic", "even")) == 1
+    assert seconds(evaluate({"M"}, inst, "harm_aware", "even")) == -2
+    for method in (naive_greedy, greedy):
+        assert method(inst, "optimistic", "even", 10 * MB) == ["M"]
+        assert method(inst, "harm_aware", "even", 10 * MB) == []
+    assert exact(inst, "optimistic", "even", 10 * MB)[0] == ["M"]
+    assert exact(inst, "harm_aware", "even", 10 * MB)[0] == []
+
+
+def test_model_takes_best_gain_and_worst_loss_per_collection():
+    # q1 reads two collections; on "c" two indexes help (only the best counts) and one hurts.
+    inst = make(
+        {"a": 1, "b": 1, "bad": 1, "d": 1},
+        {("q1", "c"): {"a": 2, "b": 5, "bad": -1}, ("q1", "other"): {"d": 3}},
+    )
+    everything = {"a", "b", "bad", "d"}
+    assert seconds(evaluate(everything, inst, "optimistic", "even")) == 5 + 3
+    assert seconds(evaluate(everything, inst, "harm_aware", "even")) == 5 - 1 + 3
+    assert evaluate(set(), inst, "harm_aware", "even") == 0
+
+
+def random_instance(rng):
+    names = [f"i{k}" for k in range(rng.randint(3, 8))]
+    queries = [f"q{k}" for k in range(rng.randint(3, 6))]
+    coll = {i: rng.choice("xyz") for i in names}
+    delta = {}
+    for q in queries:
+        for i in names:
+            if rng.random() < 0.4:
+                delta.setdefault((q, coll[i]), {})[i] = rng.randint(-2 * US, 2 * US)
+    return {
+        "size": {i: rng.randint(1, 20) * MB for i in names},
+        "delta": delta,
+        "weight": {
+            q: {"even": W_SCALE, "skewed": rng.randint(1, W_SCALE)} for q in queries
+        },
+    }
+
+
+def test_exact_equals_trying_every_subset():
+    rng = random.Random(2102)
+    for _ in range(15):
+        inst = random_instance(rng)
+        budget = int(rng.uniform(0.1, 0.9) * sum(inst["size"].values()))
+        for model in MODELS:
+            for mix in ("even", "skewed"):
+                chosen, total, _, status = exact(inst, model, mix, budget)
+                assert status == "OPTIMAL"
+                assert total == exhaustive(inst, model, mix, [budget])[budget]
+                assert total == evaluate(set(chosen), inst, model, mix)
+                assert size_of(chosen, inst) <= budget
+                for method in (naive_greedy, greedy):
+                    picked = method(inst, model, mix, budget)
+                    assert size_of(picked, inst) <= budget
+                    assert evaluate(set(picked), inst, model, mix) <= total
+
+
+def test_exact_carries_no_index_without_a_saving():
+    inst = make({"useful": 5, "idle": 1}, {("q1", "c"): {"useful": 2}})
+    assert exact(inst, "optimistic", "even", 10 * MB)[0] == ["useful"]
+
+
+def test_load_keeps_signed_savings_and_zeroes_noise():
+    inst = load("s2", 0.1)
+    mixed = "combine_match_l_shipdate_l_discount_l_quantity_idx"
+    assert len(inst["size"]) == 17 and sum(inst["size"].values()) == 67_153_920
+    assert inst["delta"][("q1", "lineitem")][mixed] > 0
+    assert inst["delta"][("q1v2", "lineitem")][mixed] == -1_346_207  # not clipped
+    assert mixed not in inst["delta"][("q1v3", "lineitem")]  # -0.28 s, inside the noise
+    assert inst["dropped"] == [("q1v3", mixed, -281_461)]
+    assert inst["weight"]["q3v1"] == {"even": W_SCALE, "skewed": W_SCALE}
