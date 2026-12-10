@@ -17,10 +17,13 @@ Writes to results/raw/measurement/<design>_sf<sf>/:
                        weights: base total, configuration total, saving, noise, outside_noise
   runs.csv             + the timed runs: "config:<label>" and "config:<label>#base"
 Total = sum of weight x median. Noise of a total = 2 * sqrt(sum of weight^2 x (sd0^2 + sd^2)).
+With --out FOLDER the files go to that folder instead (the stored baseline rows are still read
+from the measurement folder), so repeated runs do not mix with the measurement files.
 """
 
 import argparse
 import time
+from pathlib import Path
 
 from measure import (
     create_index,
@@ -89,17 +92,20 @@ def main():
     which.add_argument("--set", choices=["all", "minimize"], dest="chosen_set")
     which.add_argument("--indexes", nargs="*", default=[], help="candidate names")
     p.add_argument("--uri", default="mongodb://localhost:27017")
+    p.add_argument("--out", help="folder for the result files (default: measurement)")
     args = p.parse_args()
 
     start, power = time.perf_counter(), power_state()
     db = MongoClient(args.uri)[f"tpch_{args.design}_{sf_tag(args.sf)}"]
     db.command("ping")
-    folder = out_dir(args.design, args.sf)
+    measured = out_dir(args.design, args.sf)
+    folder = Path(args.out) if args.out else measured
+    folder.mkdir(parents=True, exist_ok=True)
     cands = load_candidates(args.design)
     chosen = pick(cands, args.chosen_set, args.indexes)
 
     to_base(db, cands)
-    anchor = load_baseline_rows(folder)
+    anchor = load_baseline_rows(measured)
     results, base_runs, cfg_runs = [], [], []
     try:
         build_s = sum(create_index(db, c) for c in chosen)

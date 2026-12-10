@@ -145,3 +145,61 @@ def test_selection_table_and_distinct_sets():
     # every deployed selection is covered by exactly one set, and no set appears twice
     assert len({r["indexes"] for r in sets}) == len(sets)
     assert sum(r["n_stands_for"] for r in sets) == 2 * 2 * 3 * 3 + 2
+
+
+def test_real_rule_and_retention():
+    from validate import judge, retention
+
+    mean, sd, limit, real = judge([0.5, 0.7, 0.6], aa=[0.1, -0.4, 0.2])
+    assert (round(mean, 6), round(sd, 6), limit, real) == (0.6, 0.1, 0.4, True)
+    assert judge([-0.5, -0.7, -0.6], aa=[0.1, -0.4, 0.2])[3]  # a real loss counts too
+    assert not judge([0.3, 0.5, 0.4], aa=[0.1, -0.4, 0.2])[3]  # mean equal to the limit
+    assert retention(0.3, 0.6, True) == "0.5000"
+    assert retention(0.3, 0.6, False).startswith("undefined")
+    assert retention(0.3, -0.6, True).startswith("undefined")
+
+
+def test_validation_summary_from_run_files(tmp_path):
+    from run_selection import write_csv
+    from selection import REPO, read
+    from validate import ROUNDS, report, summarise
+
+    sets = read(REPO / "results/raw/selection/s3_sf0_1/deployed_sets.csv")
+    queries = list(load("s3", 0.1)["weight"])
+    for label in ["aa", *(s["label"] for s in sets)]:
+        for n in ROUNDS:
+            gain = (
+                0.0 if label == "aa" else 0.1 * n
+            )  # every query 0.1, 0.2, 0.3 s faster
+            write_csv(
+                tmp_path / f"config_{label}_r{n}.csv",
+                [
+                    {
+                        "query": q,
+                        "t0_median": "1.0",
+                        "t_median": 1 - gain,
+                        "check": "ok",
+                    }
+                    for q in queries
+                ],
+            )
+    write_csv(tmp_path / "wall_time.csv", [{"step": "configuration:x", "seconds": 5}])
+    rows = summarise("s3", 0.1, tmp_path, sets)
+    assert len(rows) == 2 * 2 * (1 + len(sets))  # scopes x mixes x (A/A + sets)
+    first = next(r for r in rows if r["label"] == "set01" and r["weights"] == "even")
+    assert first["queries"] == "all" and first["base_total_mean_s"] == "21.000000"
+    assert (first["saving_mean_s"], first["real"]) == ("4.200000", "yes")  # 21 x 0.2
+    assert first["minus_all_s"] == "0.000000" and first["retention"] == "1.0000"
+    without = next(
+        r
+        for r in rows
+        if r["label"] == "all" and r["weights"] == "even" and r["queries"] != "all"
+    )
+    assert without["saving_mean_s"] == "3.600000"  # 18 queries x 0.2
+    assert float(without["predicted_optimistic_s"]) >= float(
+        without["predicted_harm_aware_s"]
+    )
+    assert any(
+        "selected sets with a real saving: 6 of 6" in x
+        for x in report(tmp_path, sets, rows)
+    )
