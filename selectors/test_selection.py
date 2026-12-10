@@ -122,3 +122,26 @@ def test_load_keeps_signed_savings_and_zeroes_noise():
     assert mixed not in inst["delta"][("q1v3", "lineitem")]  # -0.28 s, inside the noise
     assert inst["dropped"] == [("q1v3", mixed, -281_461)]
     assert inst["weight"]["q3v1"] == {"even": W_SCALE, "skewed": W_SCALE}
+
+
+def test_selection_table_and_distinct_sets():
+    from run_selection import deployed_sets, names, select_all
+
+    inst = toy(60) | {"minimize": ["B"]}
+    rows = select_all(inst)
+    assert len(rows) == 2 * 2 * (
+        3 + 11 * 3
+    )  # models x mixes x (reference sets + shares)
+    assert names("") == [] and names("A;B") == ["A", "B"]
+    exact_rows = [r for r in rows if r["method"] == "exact"]
+    assert all(r["status"] == "OPTIMAL" and float(r["gap_s"]) == 0 for r in exact_rows)
+    assert all(
+        r["size_bytes"] <= r["budget_bytes"] for r in rows if r["budget_bytes"] != ""
+    )
+    sets = deployed_sets(inst, rows)
+    by_label = {r["label"]: r for r in sets}
+    assert by_label["all"]["indexes"] == "A;B;C"
+    assert by_label["minimize"]["stands_for"].startswith("minimize")  # B alone = 50 MB
+    # every deployed selection is covered by exactly one set, and no set appears twice
+    assert len({r["indexes"] for r in sets}) == len(sets)
+    assert sum(r["n_stands_for"] for r in sets) == 2 * 2 * 3 * 3 + 2
