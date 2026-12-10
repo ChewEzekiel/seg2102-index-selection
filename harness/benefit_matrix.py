@@ -2,16 +2,16 @@
 
 Usage: python harness/benefit_matrix.py --design s2 --sf 0.1      (needs baseline.csv from measure.py)
 For each candidate: build it (time, size), then for each query that reads its collection decide
-`used` from the index's $indexStats counter before and after one run. Used pairs are timed with
-the timing rule and checked against the baseline rows; every other pair keeps T0 and delta 0.
+`used` from the index's $indexStats counter before and after one run. Each used pair is timed in
+two blocks back to back: the index hidden (base block, gives T0), then visible (gives T); warm-up
++ timed runs each, rows of the two blocks compared. Every other pair keeps the T0 of baseline.csv
+and delta 0.
 Writes to results/raw/measurement/<design>_sf<sf>/:
   candidates.csv      name, collection, key, role, in_minimize_true, size_bytes, build_s
   benefit_matrix.csv  query, index, reads_collection, used, explain_used, t0_median, t0_sd,
-                      t_median, t_sd, delta_s (= T0 - T, signed), above_noise, check
+                      t_median, t_mean, t_sd, delta_s (= T0 - T, signed), above_noise, check
   explain_bounds.csv  query, index, multikey, bounds  (index scans seen by explain)
-  runs.csv            + the timed runs, configuration = index name
-With --repeat the whole pass is done again and written to benefit_matrix_repeat.csv (runs under
-"<index name>#repeat"), leaving the other files alone: two passes show which deltas are stable.
+  runs.csv            + the timed runs: "<index name>" and "<index name>#base"
 `explain_used` is filled only when the query starts on the index's collection (explain shows
 nothing for $lookup). `above_noise` = |delta| > 2 * sqrt(t0_sd^2 + t_sd^2).
 """
@@ -22,19 +22,17 @@ import json
 import time
 
 from measure import (
-    check,
     create_index,
     drop_index,
+    finish,
     index_size,
     load_baseline_rows,
     load_candidates,
     load_workload,
-    log_wall,
     out_dir,
+    paired_result,
+    power_state,
     sf_tag,
-    stats,
-    tie_at_limit,
-    time_pipeline,
     to_base,
     write_csv,
     write_runs,
@@ -96,6 +94,18 @@ def ixscans(node):
     return here + [s for v in node.values() for s in ixscans(v)]
 
 
+PAIRED = (  # columns of a used pair that come from measure.paired_result
+    "t0_median",
+    "t0_sd",
+    "t_median",
+    "t_mean",
+    "t_sd",
+    "delta_s",
+    "above_noise",
+    "check",
+)
+
+
 def explain_scans(db, spec, cand):
     """Scans of this candidate in the winning plan of the pipeline, per explain."""
     cmd = {"aggregate": spec["collection"], "pipeline": spec["pipeline"], "cursor": {}}
@@ -105,9 +115,9 @@ def explain_scans(db, spec, cand):
     return [s for s in ixscans(winning) if s[0] == cand["name"]]
 
 
-def measure_candidate(db, cand, workload, baseline, baseline_rows):
-    """Matrix rows, explain rows and runs for one candidate that is already built."""
-    matrix, bounds, runs = [], [], []
+def measure_candidate(db, cand, workload, baseline, anchor):
+    """Matrix rows, explain rows, base-block runs and runs for one candidate that is built."""
+    matrix, bounds, base_runs, runs = [], [], [], []
     for query, spec in workload.items():
         t0, sd0 = float(baseline[query]["median_s"]), float(baseline[query]["sd_s"])
         row = {
@@ -119,6 +129,7 @@ def measure_candidate(db, cand, workload, baseline, baseline_rows):
             "t0_median": f"{t0:.6f}",
             "t0_sd": f"{sd0:.6f}",
             "t_median": f"{t0:.6f}",
+            "t_mean": "",
             "t_sd": "",
             "delta_s": "0",
             "above_noise": "",
@@ -145,24 +156,15 @@ def measure_candidate(db, cand, workload, baseline, baseline_rows):
             ]
         if row["used"] == "no":
             continue
-        seconds, rows = time_pipeline(db, spec)
-        median, _, sd = stats(seconds)
-        problem = check(rows, baseline_rows[query])
-        if problem and tie_at_limit(db, spec) == "yes":
-            problem = "tie: " + problem
-        noise = 2 * (sd0**2 + sd**2) ** 0.5
-        row.update(
-            t_median=f"{median:.6f}",
-            t_sd=f"{sd:.6f}",
-            delta_s=f"{t0 - median:.6f}",
-            above_noise="yes" if abs(t0 - median) > noise else "no",
-            check=problem or "ok",
-        )
-        runs += [(query, i + 1, s) for i, s in enumerate(seconds)]
+        fields, base_s, cfg_s = paired_result(db, spec, [cand], anchor.get(query))
+        row.update({k: fields[k] for k in PAIRED})  # KeyError if a field is renamed
+        base_runs += [(query, i + 1, x) for i, x in enumerate(base_s)]
+        runs += [(query, i + 1, x) for i, x in enumerate(cfg_s)]
         print(
-            f"  {query:<6} T0 {t0:.3f}  T {median:.3f}  delta {t0 - median:+.3f}  {problem or 'ok'}"
+            f"  {query:<6} T0 {row['t0_median']}  T {row['t_median']}"
+            f"  delta {float(row['delta_s']):+.3f}  {row['above_noise']:<3} {row['check']}"
         )
-    return matrix, bounds, runs
+    return matrix, bounds, base_runs, runs
 
 
 def main():
@@ -172,20 +174,19 @@ def main():
     p.add_argument("--design", choices=["s2", "s3"], required=True)
     p.add_argument("--sf", type=float, required=True)
     p.add_argument("--uri", default="mongodb://localhost:27017")
-    p.add_argument("--repeat", action="store_true", help="second pass, own files")
     args = p.parse_args()
 
-    start = time.perf_counter()
+    start, power = time.perf_counter(), power_state()
     db = MongoClient(args.uri)[f"tpch_{args.design}_{sf_tag(args.sf)}"]
     db.command("ping")
     folder = out_dir(args.design, args.sf)
     with (folder / "baseline.csv").open(newline="", encoding="utf-8") as f:
         baseline = {r["query"]: r for r in csv.DictReader(f)}
-    baseline_rows = load_baseline_rows(folder)
     workload = load_workload(args.design)
     cands = load_candidates(args.design)
 
     to_base(db, cands)
+    anchor = load_baseline_rows(folder)
     cand_rows, matrix, bounds = [], [], []
     for cand in cands:
         out = {
@@ -210,37 +211,29 @@ def main():
         out["size_bytes"] = index_size(db, cand)
         print(f"{cand['name']}: {out['size_bytes']} bytes, built in {out['build_s']} s")
         try:
-            m, b, runs = measure_candidate(db, cand, workload, baseline, baseline_rows)
+            m, b, base_runs, runs = measure_candidate(
+                db, cand, workload, baseline, anchor
+            )
         finally:
             drop_index(db, cand)
         matrix += m
         bounds += b
-        write_runs(
-            folder / "runs.csv", cand["name"] + ("#repeat" if args.repeat else ""), runs
-        )
+        write_runs(folder / "runs.csv", cand["name"] + "#base", base_runs)
+        write_runs(folder / "runs.csv", cand["name"], runs)
 
-    if args.repeat:
-        write_csv(folder / "benefit_matrix_repeat.csv", matrix)
-    else:
-        old = {}  # keep columns another tool added (write cost) when this pass is re-run
-        if (folder / "candidates.csv").exists():
-            with (folder / "candidates.csv").open(newline="", encoding="utf-8") as f:
-                old = {r["name"]: r for r in csv.DictReader(f)}
-        write_csv(
-            folder / "candidates.csv",
-            [{**old.get(r["name"], {}), **r} for r in cand_rows],
-        )
-        write_csv(folder / "benefit_matrix.csv", matrix)
-        write_csv(
-            folder / "explain_bounds.csv",
-            bounds or [{"query": "", "index": "", "multikey": "", "bounds": ""}],
-        )
-    log_wall(
-        folder,
-        "benefit_matrix_repeat" if args.repeat else "benefit_matrix",
-        time.perf_counter() - start,
+    finish(folder, "benefit_matrix", start, power)
+    old = {}  # keep columns another tool added (write cost) when this is re-run
+    if (folder / "candidates.csv").exists():
+        with (folder / "candidates.csv").open(newline="", encoding="utf-8") as f:
+            old = {r["name"]: r for r in csv.DictReader(f)}
+    write_csv(
+        folder / "candidates.csv", [{**old.get(r["name"], {}), **r} for r in cand_rows]
     )
-    print(f"wall time {time.perf_counter() - start:.0f} s")
+    write_csv(folder / "benefit_matrix.csv", matrix)
+    write_csv(
+        folder / "explain_bounds.csv",
+        bounds or [{"query": "", "index": "", "multikey": "", "bounds": ""}],
+    )
     bad = [
         (r["query"], r["index"])
         for r in matrix

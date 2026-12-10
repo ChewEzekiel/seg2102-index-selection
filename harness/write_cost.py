@@ -25,9 +25,10 @@ from measure import (
     REPO,
     create_index,
     drop_index,
+    finish,
     load_candidates,
-    log_wall,
     out_dir,
+    power_state,
     sf_tag,
     stats,
     to_base,
@@ -110,7 +111,7 @@ def main():
     p.add_argument("--data-dir", type=Path, default=DEFAULT_DATA_DIR)
     args = p.parse_args()
 
-    start = time.perf_counter()
+    start, power = time.perf_counter(), power_state()
     db = MongoClient(args.uri)[f"tpch_{args.design}_{sf_tag(args.sf)}"]
     db.command("ping")
     folder = out_dir(args.design, args.sf)
@@ -175,14 +176,13 @@ def main():
 
     after = counts(db)
     print(f"counts before {before}  after {after}")
+    finish(folder, "write_cost", start, power)
     write_csv(folder / "write_cost.csv", summary)
     write_csv(
         folder / "write_counts.csv",
         [{"collection": c, "before": before[c], "after": after.get(c)} for c in before],
     )
     write_csv(folder / "candidates.csv", list(cand_rows.values()))
-    log_wall(folder, "write_cost", time.perf_counter() - start)
-    print(f"wall time {time.perf_counter() - start:.0f} s")
     if after != before:
         raise SystemExit("document counts changed")
 

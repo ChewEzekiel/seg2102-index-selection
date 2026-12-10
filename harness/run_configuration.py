@@ -1,18 +1,22 @@
-"""Run the whole workload under one index configuration: base plus the indexes you name.
+"""Run the whole workload under one index configuration, each query paired with its own base.
 
 Usage:
-  python harness/run_configuration.py --design s2 --sf 0.1 --label base
   python harness/run_configuration.py --design s2 --sf 0.1 --label all --set all
   python harness/run_configuration.py --design s2 --sf 0.1 --label minimize --set minimize
   python harness/run_configuration.py --design s2 --sf 0.1 --label greedy50 --indexes NAME [NAME ...]
-Builds exactly that configuration on top of base, runs every frozen pipeline with the timing rule,
-checks each result against the baseline rows, then returns the database to base. Sets: `all` =
-every selectable candidate, `minimize` = the selectable candidates with in_minimize_true = true.
+  python harness/run_configuration.py --design s2 --sf 0.1 --label base      (no index: base against base)
+Builds exactly that configuration on top of base. Then, per query, two blocks back to back:
+base block (the selectable indexes hidden) and configuration block (visible), each `warmup` +
+`runs` runs. Saving = base-block median - configuration-block median. The rows of the two
+blocks are compared (result check). Afterwards the database is returned to base. Sets: `all` =
+every selectable candidate, `minimize` = those with in_minimize_true = true.
 Writes to results/raw/measurement/<design>_sf<sf>/:
-  config_<label>.csv   query, rows, hash, median_s, mean_s, sd_s, tie_at_limit, check
-  configurations.csv   one row per label: indexes, size, build time, total time (even and
-                       skewed weights = sum of weight x median), failed checks
-  runs.csv             + the timed runs, configuration = "config:<label>"
+  config_<label>.csv   query, rows, hash, t0_median, t0_sd, t_median, t_mean, t_sd, delta_s,
+                       above_noise, tie_at_limit, check
+  configurations.csv   one row per label: indexes, size, build time; for the even and the skewed
+                       weights: base total, configuration total, saving, noise, outside_noise
+  runs.csv             + the timed runs: "config:<label>" and "config:<label>#base"
+Total = sum of weight x median. Noise of a total = 2 * sqrt(sum of weight^2 x (sd0^2 + sd^2)).
 """
 
 import argparse
@@ -21,17 +25,20 @@ import time
 from measure import (
     create_index,
     failed,
+    finish,
     index_size,
     load_baseline_rows,
     load_candidates,
     load_weights,
-    log_wall,
+    load_workload,
     out_dir,
-    run_workload,
+    paired_result,
+    power_state,
     sf_tag,
     to_base,
     upsert_csv,
     write_csv,
+    write_runs,
 )
 from pymongo import MongoClient
 
@@ -50,11 +57,22 @@ def pick(cands, chosen_set, names):
     return [by_name[n] for n in dict.fromkeys(names)]  # a name given twice counts once
 
 
-def weighted_totals(results, weights):
-    """{"even": s, "skewed": s}: sum over queries of weight x median."""
+def weighted_totals(results, weights, mix):
+    """Base total, configuration total, saving and noise of one weight mix ("even", "skewed")."""
+    w = [weights[r["query"]][mix] for r in results]
+    base = sum(x * float(r["t0_median"]) for x, r in zip(w, results, strict=True))
+    total = sum(x * float(r["t_median"]) for x, r in zip(w, results, strict=True))
+    variance = sum(
+        x**2 * (float(r["t0_sd"]) ** 2 + float(r["t_sd"]) ** 2)
+        for x, r in zip(w, results, strict=True)
+    )
+    noise = 2 * variance**0.5
     return {
-        mix: sum(weights[r["query"]][mix] * float(r["median_s"]) for r in results)
-        for mix in ("even", "skewed")
+        f"base_{mix}_s": f"{base:.6f}",
+        f"total_{mix}_s": f"{total:.6f}",
+        f"saving_{mix}_s": f"{base - total:.6f}",
+        f"noise_{mix}_s": f"{noise:.6f}",
+        f"outside_noise_{mix}": "yes" if abs(base - total) > noise else "no",
     }
 
 
@@ -73,7 +91,7 @@ def main():
     p.add_argument("--uri", default="mongodb://localhost:27017")
     args = p.parse_args()
 
-    start = time.perf_counter()
+    start, power = time.perf_counter(), power_state()
     db = MongoClient(args.uri)[f"tpch_{args.design}_{sf_tag(args.sf)}"]
     db.command("ping")
     folder = out_dir(args.design, args.sf)
@@ -81,38 +99,47 @@ def main():
     chosen = pick(cands, args.chosen_set, args.indexes)
 
     to_base(db, cands)
+    anchor = load_baseline_rows(folder)
+    results, base_runs, cfg_runs = [], [], []
     try:
         build_s = sum(create_index(db, c) for c in chosen)
         size = sum(index_size(db, c) for c in chosen)
-        results, _ = run_workload(
-            db, args.design, f"config:{args.label}", folder, load_baseline_rows(folder)
-        )
+        for query, spec in load_workload(args.design).items():
+            fields, base_s, cfg_s = paired_result(db, spec, chosen, anchor.get(query))
+            results.append({"query": query, **fields})
+            base_runs += [(query, i + 1, s) for i, s in enumerate(base_s)]
+            cfg_runs += [(query, i + 1, s) for i, s in enumerate(cfg_s)]
+            print(
+                f"{query:<6} base {fields['t0_median']}  with {fields['t_median']}"
+                f"  saving {float(fields['delta_s']):+.3f}  {fields['above_noise']:<3} {fields['check']}"
+            )
     finally:
         to_base(db, cands)
 
-    totals = weighted_totals(results, load_weights(args.design))
+    finish(folder, f"configuration:{args.label}", start, power)
+    write_runs(folder / "runs.csv", f"config:{args.label}#base", base_runs)
+    write_runs(folder / "runs.csv", f"config:{args.label}", cfg_runs)
     write_csv(folder / f"config_{args.label}.csv", results)
-    upsert_csv(
-        folder / "configurations.csv",
-        "label",
-        {
-            "label": args.label,
-            "n_indexes": len(chosen),
-            "size_bytes": size,
-            "build_s": f"{build_s:.3f}",
-            "total_even_s": f"{totals['even']:.6f}",
-            "total_skewed_s": f"{totals['skewed']:.6f}",
-            "failed_checks": ";".join(failed(results)),
-            "indexes": ";".join(c["name"] for c in chosen),
-        },
-    )
-    log_wall(folder, f"configuration:{args.label}", time.perf_counter() - start)
+    weights = load_weights(args.design)
+    bad = failed(results)
+    row = {
+        "label": args.label,
+        "n_indexes": len(chosen),
+        "size_bytes": size,
+        "build_s": f"{build_s:.3f}",
+        **weighted_totals(results, weights, "even"),
+        **weighted_totals(results, weights, "skewed"),
+        "failed_checks": ";".join(bad),
+        "indexes": ";".join(c["name"] for c in chosen),
+    }
+    upsert_csv(folder / "configurations.csv", "label", row)
     print(
-        f"{args.label}: {len(chosen)} indexes, {size / 1e6:.2f} MB, "
-        f"even {totals['even']:.3f} s, skewed {totals['skewed']:.3f} s"
+        f"{args.label}: {len(chosen)} indexes, {size / 1e6:.2f} MB; even: base {row['base_even_s']}"
+        f" with {row['total_even_s']} saving {row['saving_even_s']} noise {row['noise_even_s']}"
+        f" outside noise {row['outside_noise_even']}"
     )
-    if failed(results):
-        raise SystemExit(f"result check failed: {failed(results)}")
+    if bad:
+        raise SystemExit(f"result check failed: {bad}")
 
 
 if __name__ == "__main__":

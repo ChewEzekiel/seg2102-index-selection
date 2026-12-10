@@ -17,9 +17,11 @@ import csv
 import time
 
 from measure import (
+    finish,
     load_candidates,
     load_workload,
     out_dir,
+    power_state,
     sf_tag,
     time_pipeline,
     to_base,
@@ -37,6 +39,7 @@ def main():
     p.add_argument("--uri", default="mongodb://localhost:27017")
     args = p.parse_args()
 
+    start, power = time.perf_counter(), power_state()
     db = MongoClient(args.uri)[f"tpch_{args.design}_{sf_tag(args.sf)}"]
     to_base(db, load_candidates(args.design))
     workload = load_workload(args.design)
@@ -63,6 +66,7 @@ def main():
         passes(20, 1, "hot")
         time.sleep(180)
         passes(5, 21, "after_rest")
+    finish(path.parent, "noise_check", start, power)
 
 
 if __name__ == "__main__":

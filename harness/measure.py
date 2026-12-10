@@ -14,9 +14,11 @@ results/raw/measurement/<design>_sf<sf>/:
 import argparse
 import copy
 import csv
+import ctypes
 import hashlib
 import json
 import statistics
+import subprocess
 import time
 from pathlib import Path
 
@@ -110,6 +112,15 @@ def to_base(db, cands):
         create_index(db, c)
 
 
+def set_hidden(db, cands, hidden):
+    """Hide or unhide indexes (collMod). The planner ignores a hidden index but it stays built
+    and maintained, so "with" and "without" can alternate with no rebuild."""
+    for c in cands:
+        db.command(
+            "collMod", c["collection"], index={"name": c["name"], "hidden": hidden}
+        )
+
+
 # ---- timing -------------------------------------------------------------------------------
 
 
@@ -135,6 +146,48 @@ def stats(seconds):
     """(median, mean, sample SD)."""
     sd = statistics.stdev(seconds) if len(seconds) > 1 else 0.0
     return statistics.median(seconds), statistics.mean(seconds), sd
+
+
+def noise(sd_a, sd_b):
+    """The one rule for "larger than the noise": a difference of two medians counts when it is
+    above 2 * sqrt(sd_a^2 + sd_b^2), the SDs of the two blocks of timed runs."""
+    return 2 * (sd_a**2 + sd_b**2) ** 0.5
+
+
+def paired_result(db, spec, cands, anchor=None):
+    """Time one pipeline in two blocks back to back: `cands` hidden (base block), then visible
+    (configuration block); warm-up + timed runs each. Both blocks see the same machine state.
+    Returns (CSV fields, base seconds, configuration seconds). The result check compares the
+    rows of the two blocks and, when `anchor` (the stored baseline rows of the query) is given,
+    the base block with it, so changed data cannot pass unnoticed. A difference on a query tied
+    at its $limit is reported as a tie."""
+    set_hidden(db, cands, True)
+    try:
+        base_s, base_rows = time_pipeline(db, spec)
+    finally:
+        set_hidden(db, cands, False)
+    cfg_s, cfg_rows = time_pipeline(db, spec)
+    (t0, _, sd0), (t, mean, sd) = stats(base_s), stats(cfg_s)
+    tie = tie_at_limit(db, spec)
+    problem = check(cfg_rows, base_rows)
+    if not problem and anchor is not None and check(base_rows, anchor):
+        problem = "base block differs from baseline: " + check(base_rows, anchor)
+    if problem and tie == "yes":
+        problem = "tie: " + problem
+    fields = {
+        "rows": len(cfg_rows),
+        "hash": rows_hash(cfg_rows),
+        "t0_median": f"{t0:.6f}",
+        "t0_sd": f"{sd0:.6f}",
+        "t_median": f"{t:.6f}",
+        "t_mean": f"{mean:.6f}",
+        "t_sd": f"{sd:.6f}",
+        "delta_s": f"{t0 - t:.6f}",
+        "above_noise": "yes" if abs(t0 - t) > noise(sd0, sd) else "no",
+        "tie_at_limit": tie,
+        "check": problem or "ok",
+    }
+    return fields, base_s, cfg_s
 
 
 # ---- result check -------------------------------------------------------------------------
@@ -228,15 +281,50 @@ def upsert_csv(path, key, row):
     write_csv(path, [*old, row])
 
 
-def log_wall(folder, step, seconds):
-    """Record how long a whole tool run took (wall_time.csv), for the time projections."""
-    row = {"step": step, "seconds": f"{seconds:.0f}", "source": "tool"}
-    upsert_csv(folder / "wall_time.csv", "step", row)
+def power_state():
+    """Active Windows power scheme and whether the charger is in, as one string."""
+    scheme = subprocess.run(
+        ["powercfg", "/getactivescheme"], capture_output=True, text=True, check=True
+    ).stdout.strip()
+    status = (ctypes.c_ubyte * 12)()  # SYSTEM_POWER_STATUS; byte 0 = ACLineStatus
+    ctypes.windll.kernel32.GetSystemPowerStatus(status)
+    return f"{scheme.split(': ')[-1]} | charger {'in' if status[0] == 1 else 'out'}"
+
+
+def finish(folder, step, start, power_at_start):
+    """Record wall time (wall_time.csv) and power state at start and end (power_state.csv, one
+    row per run, never replaced) of a tool run. A run whose power state changed is marked
+    invalid and ends with an error; tools call this before they write their result files, so an
+    invalid run does not overwrite a valid one."""
+    power_at_end = power_state()
+    valid = power_at_start == power_at_end
+    seconds = f"{time.perf_counter() - start:.0f}"
+    upsert_csv(folder / "wall_time.csv", "step", {"step": step, "seconds": seconds})
+    row = [
+        step,
+        time.strftime("%Y-%m-%d %H:%M:%S"),
+        power_at_start,
+        power_at_end,
+        "yes" if valid else "no",
+    ]
+    path = folder / "power_state.csv"
+    new = not path.exists()
+    with path.open("a", newline="", encoding="utf-8") as f:
+        out = csv.writer(f)
+        if new:
+            out.writerow(["step", "finished", "at_start", "at_end", "valid"])
+        out.writerow(row)
+    print(f"{step}: wall time {seconds} s, power state {power_at_end}")
+    if not valid:
+        raise SystemExit(
+            f"INVALID RUN: power state changed ({power_at_start} -> {power_at_end})"
+        )
 
 
 def load_baseline_rows(folder):
+    """{query: rows} stored by the baseline run; {} when there is none (for example a pilot)."""
     path = folder / "baseline_rows.json"
-    return json_util.loads(path.read_text(encoding="utf-8"))
+    return json_util.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
 def run_workload(db, design, label, folder, baseline_rows=None):
@@ -296,7 +384,7 @@ def main():
     p.add_argument("--uri", default="mongodb://localhost:27017")
     args = p.parse_args()
 
-    start = time.perf_counter()
+    start, power = time.perf_counter(), power_state()
     db = MongoClient(args.uri)[f"tpch_{args.design}_{sf_tag(args.sf)}"]
     db.command("ping")
     folder = out_dir(args.design, args.sf)
@@ -309,16 +397,12 @@ def main():
         folder,
         None if first else load_baseline_rows(folder),
     )
+    finish(folder, "baseline" if first else f"baseline_{args.label}", start, power)
     if first:
         (folder / "baseline_rows.json").write_text(
             json_util.dumps(rows, indent=1), encoding="utf-8"
         )
     write_csv(folder / ("baseline.csv" if first else f"{args.label}.csv"), results)
-    log_wall(
-        folder,
-        "baseline" if first else f"baseline_{args.label}",
-        time.perf_counter() - start,
-    )
     total = sum(float(r["median_s"]) for r in results)
     print(f"{args.design} {sf_tag(args.sf)} {args.label}: sum of medians {total:.3f} s")
     if failed(results):
