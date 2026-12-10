@@ -25,7 +25,7 @@ import statistics
 import subprocess
 import sys
 
-from run_selection import names, write_csv
+from run_selection import DEPLOYED, METHODS, names, write_csv
 from selection import (
     MIXES,
     MODELS,
@@ -47,10 +47,25 @@ def keep_awake():
     ctypes.windll.kernel32.SetThreadExecutionState(0x80000001)
 
 
-def run_missing(design, sf, folder, sets):
-    done = set()
-    if (folder / "configurations.csv").exists():
-        done = {r["label"] for r in read(folder / "configurations.csv")}
+def stored_runs(folder, sets):
+    """Labels already run; stops if one was run with other indexes than its set has now."""
+    if not (folder / "configurations.csv").exists():
+        return set()
+    now = {s["label"]: sorted(names(s["indexes"])) for s in sets} | {"aa": []}
+    done = {
+        r["label"]: sorted(names(r["indexes"]))
+        for r in read(folder / "configurations.csv")
+    }
+    for label, indexes in done.items():
+        if now.get(label.rsplit("_r", 1)[0]) != indexes:
+            raise SystemExit(
+                f"{label}: the stored run does not match deployed_sets.csv;"
+                " move the old run files away and run again"
+            )
+    return set(done)
+
+
+def run_missing(design, sf, folder, sets, done):
     todo = [
         (f"{label}_r{n}", indexes)
         for n in ROUNDS
@@ -230,11 +245,13 @@ def report(folder, sets, rows):
                     f"[{mix}] {model}: mean |predicted - measured| {statistics.mean(errors):.6f} s,"
                     f" largest {max(errors):.6f} s, over {len(errors)} sets"
                 )
-            lines.append(f"[{mix}] measured saving of each selection (mean of 3, s):")
+            lines.append(
+                f"[{mix}] measured saving of each selection (mean of {len(ROUNDS)}, s):"
+            )
             for model in MODELS:
-                for share in (25, 50, 75):
+                for share in DEPLOYED:
                     cells = []
-                    for method in ("naive_greedy", "greedy", "exact"):
+                    for method in METHODS:
                         label = label_of[f"{model}/{mix}/{share}/{method}"]
                         r = at[label, mix, scope]
                         cells.append(
@@ -270,8 +287,9 @@ def main():
 
     folder = REPO / "results/raw/selection" / f"{args.design}_{sf_tag(args.sf)}"
     sets = read(folder / "deployed_sets.csv")
+    done = stored_runs(folder, sets)
     if not args.no_run:
-        run_missing(args.design, args.sf, folder, sets)
+        run_missing(args.design, args.sf, folder, sets, done)
     rows = summarise(args.design, args.sf, folder, sets)
     write_csv(folder / "validation.csv", rows)
     text = "\n".join(report(folder, sets, rows))

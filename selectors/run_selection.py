@@ -10,7 +10,7 @@ selectable candidates. Writes to results/raw/selection/<design>_sf<sf>/:
                          exact, time to select; also the empty set, build-all and minimize
   deployed_sets.csv      the distinct sets among the deployed shares plus build-all and
                          minimize: label, what each stands for, predicted savings
-  enumeration_check.csv  exact against the best of all 2^n subsets, deployed shares
+  enumeration_check.csv  exact against the best of all 2^n subsets, every share
   report.txt             the derived facts: noise filter, gaps, where methods and models differ
 Ends with an error if CP-SAT is below greedy, below the enumerated optimum or not OPTIMAL.
 """
@@ -55,14 +55,15 @@ def run_method(method, inst, model, mix, budget):
     start = time.perf_counter()
     if method == "exact":
         chosen, total, solver_ms, status = exact(inst, model, mix, budget)
-        if total != evaluate(set(chosen), inst, model, mix):
-            raise SystemExit(f"CP-SAT objective differs from evaluate: {model} {mix}")
     else:
         chosen = {"naive_greedy": naive_greedy, "greedy": greedy}[method](
             inst, model, mix, budget
         )
         solver_ms, status = "", ""
-    return chosen, (time.perf_counter() - start) * 1000, solver_ms, status
+    ms = (time.perf_counter() - start) * 1000  # the self-check below is not timed
+    if method == "exact" and total != evaluate(set(chosen), inst, model, mix):
+        raise SystemExit(f"CP-SAT objective differs from evaluate: {model} {mix}")
+    return chosen, ms, solver_ms, status
 
 
 def row(inst, model, mix, method, chosen, **more):
@@ -177,9 +178,9 @@ def deployed_sets(inst, rows):
 
 
 def enumeration_check(inst, rows):
-    """Exact against every subset, for the deployed shares."""
+    """Exact against every subset, for every share."""
     total_size = sum(inst["size"].values())
-    budgets = {total_size * share // 100: share for share in DEPLOYED}
+    budgets = {total_size * share // 100: share for share in SHARES}
     out = []
     for model in MODELS:
         for mix in MIXES:
@@ -261,10 +262,17 @@ def report(inst, rows, sets, check):
                     if len(g) > 1
                 ]
                 lines.append(f"  {model} {mix} {method}: {', '.join(same) or 'none'}")
+    distinct = len(
+        {
+            r["indexes"]
+            for r in rows
+            if r["deployed"] == "yes" and r["method"] in METHODS
+        }
+    )
     lines += [
         "",
         (
-            f"distinct sets among the deployed selections: {len(sets) - 2}"
+            f"distinct sets among the deployed selections: {distinct}"
             f" (of {len(MODELS) * len(MIXES) * len(DEPLOYED) * len(METHODS)} selections)"
         ),
         "",
@@ -301,7 +309,8 @@ def report(inst, rows, sets, check):
     solver = [float(r["solver_ms"]) for r in picked.values() if r["solver_ms"]]
     lines.append(
         f"  CP-SAT's own time: {min(solver):.3f} / {statistics.median(solver):.3f}"
-        f" / {max(solver):.3f}; status OPTIMAL in {len(solver)} of {len(solver)}"
+        f" / {max(solver):.3f}; status OPTIMAL in"
+        f" {sum(r['status'] == 'OPTIMAL' for r in picked.values())} of {len(solver)}"
     )
     ok = sum(r["equal"] == "yes" for r in check)
     lines += [
@@ -335,14 +344,14 @@ def main():
     rows = select_all(inst)
     sets = deployed_sets(inst, rows)
     check = enumeration_check(inst, rows)
+    if any(r["equal"] != "yes" for r in check):
+        raise SystemExit("enumeration check FAILED: exact is not the true optimum")
     write_csv(folder / "selections.csv", rows)
     write_csv(folder / "deployed_sets.csv", sets)
     write_csv(folder / "enumeration_check.csv", check)
     text = "\n".join(report(inst, rows, sets, check))
     (folder / "report.txt").write_text(text + "\n", encoding="utf-8")
     print(text)
-    if any(r["equal"] != "yes" for r in check):
-        raise SystemExit("enumeration check FAILED: exact is not the true optimum")
 
 
 if __name__ == "__main__":

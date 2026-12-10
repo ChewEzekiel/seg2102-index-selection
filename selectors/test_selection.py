@@ -1,5 +1,6 @@
 import random
 
+import pytest
 from selection import (
     MODELS,
     US,
@@ -125,12 +126,12 @@ def test_load_keeps_signed_savings_and_zeroes_noise():
 
 
 def test_selection_table_and_distinct_sets():
-    from run_selection import deployed_sets, names, select_all
+    from run_selection import SHARES, deployed_sets, names, select_all
 
     inst = toy(60) | {"minimize": ["B"]}
     rows = select_all(inst)
     assert len(rows) == 2 * 2 * (
-        3 + 11 * 3
+        3 + len(SHARES) * 3
     )  # models x mixes x (reference sets + shares)
     assert names("") == [] and names("A;B") == ["A", "B"]
     exact_rows = [r for r in rows if r["method"] == "exact"]
@@ -203,3 +204,16 @@ def test_validation_summary_from_run_files(tmp_path):
         "selected sets with a real saving: 6 of 6" in x
         for x in report(tmp_path, sets, rows)
     )
+
+
+def test_stored_run_with_other_indexes_stops(tmp_path):
+    from run_selection import write_csv
+    from validate import stored_runs
+
+    sets = [{"label": "set01", "indexes": "a;b"}]
+    assert stored_runs(tmp_path, sets) == set()
+    runs = [{"label": "aa_r1", "indexes": ""}, {"label": "set01_r1", "indexes": "b;a"}]
+    write_csv(tmp_path / "configurations.csv", runs)
+    assert stored_runs(tmp_path, sets) == {"aa_r1", "set01_r1"}
+    with pytest.raises(SystemExit):
+        stored_runs(tmp_path, [{"label": "set01", "indexes": "a;c"}])

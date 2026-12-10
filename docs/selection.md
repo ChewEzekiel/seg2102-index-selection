@@ -74,7 +74,7 @@ Inputs (not edited): `results/raw/measurement/<design>_sf<sf>/candidates.csv` an
   takes B and C); an index that helps one query and hurts another more (optimistic takes it,
   harm-aware refuses it); exact against all subsets on random instances; CP-SAT objective equal
   to `evaluate` of the returned set.
-- On the real data (`enumeration_check.csv`): for the deployed shares, both models, both
+- On the real data (`enumeration_check.csv`): for every share, both models, both
   weights, the exact saving is compared with the best of all 2^n subsets (n = 17 in S2, 18 in S3).
 - **Optimality gap** of a method = (exact saving - method saving) / exact saving, in the model.
 
@@ -92,8 +92,9 @@ Inputs (not edited): `results/raw/measurement/<design>_sf<sf>/candidates.csv` an
 - **Speed-up retention** = saving(set) / saving(build-all); defined only where the build-all
   saving is positive and real; otherwise "undefined" with the reason.
 - **Prediction error** of a model for a set = predicted saving - measured mean saving.
-- No query is dropped. Sensitivity rows: the same totals without q12, q13, q22 (queries that
-  change speed with no index involved).
+- No query is dropped. Sensitivity rows: the same totals without q12, q13, q22 (the queries
+  whose time moved in the measurement step for reasons other than an index they use; their
+  variants q12v2 and q22v2 stay in).
 - Result check: rows of the two blocks compared, and the base block with the stored baseline rows.
 
 ## 8. Visible-index overhead (diagnostic, not in the model)
@@ -111,7 +112,8 @@ Inputs (not edited): `results/raw/measurement/<design>_sf<sf>/candidates.csv` an
 - Savings come from single-index measurements; with several indexes present the planner may
   choose differently (savings are not additive: `additivity.csv` of the measurement step).
 - No write-cost term: the measured write cost `w_s` at SF 0.1 is inside the noise, so it cannot
-  rank indexes; the write cost of the chosen sets is measured separately.
+  rank indexes; the write cost of the chosen sets is not measured (`write_cost.py` times
+  single candidates only).
 - Visible-index overhead (section 8) is in neither model.
 - Savings inside the noise count as 0; a real but small effect can be lost, a large effect with
   a noisy block too (listed in `report.txt`).
