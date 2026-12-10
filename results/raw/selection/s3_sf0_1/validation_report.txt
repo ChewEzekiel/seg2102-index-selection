@@ -1,0 +1,74 @@
+=== queries: all ===
+
+[even] A/A savings: 0.194185, -0.081938, 0.118681 s; largest absolute 0.194185 s
+[even] all: saving -2.984134 s (SD 0.077921), real yes
+[even] minimize: saving -2.704576 s (SD 0.062592), real yes
+[even] selected sets with a real saving: 2 of 6 (1 faster than base, 1 slower)
+[even] best selected set: set02, saving 0.231077 s (SD 0.330662), real yes, minus build-all 3.215210 s, minus minimize 2.935653 s, retention undefined: build-all saving is negative
+[even] selected sets above all by more than the largest A/A saving: 6 of 6
+[even] selected sets above minimize by more than the largest A/A saving: 6 of 6
+[even] optimistic: mean |predicted - measured| 1.513032 s, largest 3.803762 s, over 8 sets
+[even] harm_aware: mean |predicted - measured| 0.492190 s, largest 0.737450 s, over 8 sets
+[even] measured saving of each selection (mean of 3, s):
+  optimistic 25%: naive_greedy set03 -0.242 (real); greedy set02 +0.231 (real); exact set02 +0.231 (real)
+  optimistic 50%: naive_greedy set06 -0.193 (not real); greedy set05 -0.124 (not real); exact set05 -0.124 (not real)
+  optimistic 75%: naive_greedy set06 -0.193 (not real); greedy set05 -0.124 (not real); exact set05 -0.124 (not real)
+  harm_aware 25%: naive_greedy set01 +0.075 (not real); greedy set02 +0.231 (real); exact set02 +0.231 (real)
+  harm_aware 50%: naive_greedy set04 +0.171 (not real); greedy set04 +0.171 (not real); exact set04 +0.171 (not real)
+  harm_aware 75%: naive_greedy set04 +0.171 (not real); greedy set04 +0.171 (not real); exact set04 +0.171 (not real)
+
+[skewed] A/A savings: 0.016234, -0.011722, 0.007804 s; largest absolute 0.016234 s
+[skewed] all: saving -0.100954 s (SD 0.026217), real yes
+[skewed] minimize: saving -0.098692 s (SD 0.024458), real yes
+[skewed] selected sets with a real saving: 6 of 6 (6 faster than base, 0 slower)
+[skewed] best selected set: set04, saving 0.181752 s (SD 0.004028), real yes, minus build-all 0.282706 s, minus minimize 0.280444 s, retention undefined: build-all saving is negative
+[skewed] selected sets above all by more than the largest A/A saving: 6 of 6
+[skewed] selected sets above minimize by more than the largest A/A saving: 6 of 6
+[skewed] optimistic: mean |predicted - measured| 0.128975 s, largest 0.327371 s, over 8 sets
+[skewed] harm_aware: mean |predicted - measured| 0.042895 s, largest 0.066591 s, over 8 sets
+[skewed] measured saving of each selection (mean of 3, s):
+  optimistic 25%: naive_greedy set02 +0.176 (real); greedy set02 +0.176 (real); exact set02 +0.176 (real)
+  optimistic 50%: naive_greedy set06 +0.153 (real); greedy set05 +0.159 (real); exact set05 +0.159 (real)
+  optimistic 75%: naive_greedy set06 +0.153 (real); greedy set05 +0.159 (real); exact set05 +0.159 (real)
+  harm_aware 25%: naive_greedy set02 +0.176 (real); greedy set02 +0.176 (real); exact set02 +0.176 (real)
+  harm_aware 50%: naive_greedy set04 +0.182 (real); greedy set04 +0.182 (real); exact set04 +0.182 (real)
+  harm_aware 75%: naive_greedy set04 +0.182 (real); greedy set04 +0.182 (real); exact set04 +0.182 (real)
+
+=== queries: without q12 q13 q22 ===
+
+[even] A/A savings: -0.009592, -0.000768, 0.058892 s; largest absolute 0.058892 s
+[even] all: saving -1.835498 s (SD 0.081464), real yes
+[even] minimize: saving -1.869120 s (SD 0.120162), real yes
+[even] selected sets with a real saving: 6 of 6 (6 faster than base, 0 slower)
+[even] best selected set: set04, saving 0.656085 s (SD 0.044103), real yes, minus build-all 2.491583 s, minus minimize 2.525206 s, retention undefined: build-all saving is negative
+[even] selected sets above all by more than the largest A/A saving: 6 of 6
+[even] selected sets above minimize by more than the largest A/A saving: 6 of 6
+[even] optimistic: mean |predicted - measured| 0.933479 s, largest 2.666967 s, over 8 sets
+[even] harm_aware: mean |predicted - measured| 0.255896 s, largest 0.411186 s, over 8 sets
+[even] measured saving of each selection (mean of 3, s):
+  optimistic 25%: naive_greedy set03 +0.236 (real); greedy set02 +0.558 (real); exact set02 +0.558 (real)
+  optimistic 50%: naive_greedy set06 +0.313 (real); greedy set05 +0.354 (real); exact set05 +0.354 (real)
+  optimistic 75%: naive_greedy set06 +0.313 (real); greedy set05 +0.354 (real); exact set05 +0.354 (real)
+  harm_aware 25%: naive_greedy set01 +0.453 (real); greedy set02 +0.558 (real); exact set02 +0.558 (real)
+  harm_aware 50%: naive_greedy set04 +0.656 (real); greedy set04 +0.656 (real); exact set04 +0.656 (real)
+  harm_aware 75%: naive_greedy set04 +0.656 (real); greedy set04 +0.656 (real); exact set04 +0.656 (real)
+
+[skewed] A/A savings: 0.004736, -0.007634, 0.005103 s; largest absolute 0.007634 s
+[skewed] all: saving -0.039665 s (SD 0.027497), real yes
+[skewed] minimize: saving -0.053652 s (SD 0.027180), real yes
+[skewed] selected sets with a real saving: 6 of 6 (6 faster than base, 0 slower)
+[skewed] best selected set: set04, saving 0.207612 s (SD 0.003070), real yes, minus build-all 0.247277 s, minus minimize 0.261264 s, retention undefined: build-all saving is negative
+[skewed] selected sets above all by more than the largest A/A saving: 6 of 6
+[skewed] selected sets above minimize by more than the largest A/A saving: 6 of 6
+[skewed] optimistic: mean |predicted - measured| 0.097816 s, largest 0.278255 s, over 8 sets
+[skewed] harm_aware: mean |predicted - measured| 0.038318 s, largest 0.089687 s, over 8 sets
+[skewed] measured saving of each selection (mean of 3, s):
+  optimistic 25%: naive_greedy set02 +0.194 (real); greedy set02 +0.194 (real); exact set02 +0.194 (real)
+  optimistic 50%: naive_greedy set06 +0.180 (real); greedy set05 +0.185 (real); exact set05 +0.185 (real)
+  optimistic 75%: naive_greedy set06 +0.180 (real); greedy set05 +0.185 (real); exact set05 +0.185 (real)
+  harm_aware 25%: naive_greedy set02 +0.194 (real); greedy set02 +0.194 (real); exact set02 +0.194 (real)
+  harm_aware 50%: naive_greedy set04 +0.208 (real); greedy set04 +0.208 (real); exact set04 +0.208 (real)
+  harm_aware 75%: naive_greedy set04 +0.208 (real); greedy set04 +0.208 (real); exact set04 +0.208 (real)
+
+configuration runs: 27, 4958 s in total, 184 s per run
+result check failed in: none
