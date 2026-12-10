@@ -154,11 +154,13 @@ def noise(sd_a, sd_b):
     return 2 * (sd_a**2 + sd_b**2) ** 0.5
 
 
-def paired_result(db, spec, cands):
+def paired_result(db, spec, cands, anchor=None):
     """Time one pipeline in two blocks back to back: `cands` hidden (base block), then visible
     (configuration block); warm-up + timed runs each. Both blocks see the same machine state.
     Returns (CSV fields, base seconds, configuration seconds). The result check compares the
-    rows of the two blocks; a difference on a query tied at its $limit is reported as a tie."""
+    rows of the two blocks and, when `anchor` (the stored baseline rows of the query) is given,
+    the base block with it, so changed data cannot pass unnoticed. A difference on a query tied
+    at its $limit is reported as a tie."""
     set_hidden(db, cands, True)
     try:
         base_s, base_rows = time_pipeline(db, spec)
@@ -168,6 +170,8 @@ def paired_result(db, spec, cands):
     (t0, _, sd0), (t, mean, sd) = stats(base_s), stats(cfg_s)
     tie = tie_at_limit(db, spec)
     problem = check(cfg_rows, base_rows)
+    if not problem and anchor is not None and check(base_rows, anchor):
+        problem = "base block differs from baseline: " + check(base_rows, anchor)
     if problem and tie == "yes":
         problem = "tie: " + problem
     fields = {
@@ -280,7 +284,7 @@ def upsert_csv(path, key, row):
 def power_state():
     """Active Windows power scheme and whether the charger is in, as one string."""
     scheme = subprocess.run(
-        ["powercfg", "/getactivescheme"], capture_output=True, text=True, check=False
+        ["powercfg", "/getactivescheme"], capture_output=True, text=True, check=True
     ).stdout.strip()
     status = (ctypes.c_ubyte * 12)()  # SYSTEM_POWER_STATUS; byte 0 = ACLineStatus
     ctypes.windll.kernel32.GetSystemPowerStatus(status)
@@ -288,23 +292,28 @@ def power_state():
 
 
 def finish(folder, step, start, power_at_start):
-    """Record wall time (wall_time.csv) and power state at start and end (power_state.csv) of a
-    tool run. A run whose power state changed is marked invalid and ends with an error."""
+    """Record wall time (wall_time.csv) and power state at start and end (power_state.csv, one
+    row per run, never replaced) of a tool run. A run whose power state changed is marked
+    invalid and ends with an error; tools call this before they write their result files, so an
+    invalid run does not overwrite a valid one."""
     power_at_end = power_state()
     valid = power_at_start == power_at_end
     seconds = f"{time.perf_counter() - start:.0f}"
     upsert_csv(folder / "wall_time.csv", "step", {"step": step, "seconds": seconds})
-    upsert_csv(
-        folder / "power_state.csv",
-        "step",
-        {
-            "step": step,
-            "finished": time.strftime("%Y-%m-%d %H:%M:%S"),
-            "at_start": power_at_start,
-            "at_end": power_at_end,
-            "valid": "yes" if valid else "no",
-        },
-    )
+    row = [
+        step,
+        time.strftime("%Y-%m-%d %H:%M:%S"),
+        power_at_start,
+        power_at_end,
+        "yes" if valid else "no",
+    ]
+    path = folder / "power_state.csv"
+    new = not path.exists()
+    with path.open("a", newline="", encoding="utf-8") as f:
+        out = csv.writer(f)
+        if new:
+            out.writerow(["step", "finished", "at_start", "at_end", "valid"])
+        out.writerow(row)
     print(f"{step}: wall time {seconds} s, power state {power_at_end}")
     if not valid:
         raise SystemExit(
@@ -313,8 +322,9 @@ def finish(folder, step, start, power_at_start):
 
 
 def load_baseline_rows(folder):
+    """{query: rows} stored by the baseline run; {} when there is none (for example a pilot)."""
     path = folder / "baseline_rows.json"
-    return json_util.loads(path.read_text(encoding="utf-8"))
+    return json_util.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
 def run_workload(db, design, label, folder, baseline_rows=None):
@@ -387,6 +397,7 @@ def main():
         folder,
         None if first else load_baseline_rows(folder),
     )
+    finish(folder, "baseline" if first else f"baseline_{args.label}", start, power)
     if first:
         (folder / "baseline_rows.json").write_text(
             json_util.dumps(rows, indent=1), encoding="utf-8"
@@ -396,7 +407,6 @@ def main():
     print(f"{args.design} {sf_tag(args.sf)} {args.label}: sum of medians {total:.3f} s")
     if failed(results):
         raise SystemExit(f"result check failed: {failed(results)}")
-    finish(folder, "baseline" if first else f"baseline_{args.label}", start, power)
 
 
 if __name__ == "__main__":

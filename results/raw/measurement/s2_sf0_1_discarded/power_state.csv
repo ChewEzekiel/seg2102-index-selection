@@ -1,0 +1,9 @@
+step,finished,at_start,at_end,valid
+hidden_check,2026-12-10 16:55:16,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,yes
+noise_check,2026-12-10 17:06:14,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,yes
+baseline,2026-12-10 17:07:37,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,yes
+benefit_matrix,2026-12-10 17:15:24,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,yes
+write_cost,2026-12-10 17:15:56,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,yes
+configuration:base,2026-12-10 17:18:56,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,yes
+configuration:all,2026-12-10 17:22:28,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,yes
+configuration:minimize,2026-12-10 17:25:58,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,yes

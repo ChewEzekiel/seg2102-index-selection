@@ -176,6 +176,7 @@ def main():
 
     after = counts(db)
     print(f"counts before {before}  after {after}")
+    finish(folder, "write_cost", start, power)
     write_csv(folder / "write_cost.csv", summary)
     write_csv(
         folder / "write_counts.csv",
@@ -184,7 +185,6 @@ def main():
     write_csv(folder / "candidates.csv", list(cand_rows.values()))
     if after != before:
         raise SystemExit("document counts changed")
-    finish(folder, "write_cost", start, power)
 
 
 if __name__ == "__main__":

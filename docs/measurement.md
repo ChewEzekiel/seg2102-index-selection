@@ -1,8 +1,8 @@
 # Measurement method (points, not finished text)
 
 Tools: `harness/measure.py`, `benefit_matrix.py`, `write_cost.py`, `run_configuration.py`,
-`additivity.py`. Parameters: `config.yaml`. Output: `results/raw/measurement/<design>_sf<sf>/`.
-All tools take `--design s2|s3` and `--sf`.
+`additivity.py`, `hidden_check.py`, `noise_check.py`. Parameters: `config.yaml`.
+Output: `results/raw/measurement/<design>_sf<sf>/`. All tools take `--design s2|s3` and `--sf`.
 
 ## 1. Configurations
 
@@ -15,31 +15,75 @@ All tools take `--design s2|s3` and `--sf`.
 
 ## 2. Timing rule
 
-- Per pipeline: 1 warm-up run (discarded), then 5 timed runs.
+- One *block* = 1 warm-up run (discarded), then 5 timed runs of one pipeline.
 - Timed span: wall clock (`time.perf_counter`) from sending `aggregate` until the cursor is
   drained. `allowDiskUse = true`.
 - Rows kept as `RawBSONDocument` during timing (no BSON-to-Python decoding inside the timed span;
   results are 1 to 100 rows). Decoding happens after the clock stops.
-- Reported: median, mean, sample SD of the 5 runs. Every single run is kept in `runs.csv`
-  (`configuration, query, run, seconds`).
-- Total workload time of a configuration = sum over queries of weight x median, for the even and
-  the skewed weights (`workloads/frozen/weights_<design>.csv`).
+- Reported per block: median, mean, sample SD of the 5 runs. Every single run is kept in
+  `runs.csv` (`configuration, query, run, seconds`), rounded to 6 decimals; the statistics use
+  the unrounded times, so a recomputation from `runs.csv` can differ in the last digit.
 
-## 3. Cache state
+## 3. Paired blocks with hidden indexes
+
+- Why: the same base workload ran at two speed levels about 30% apart in the first design
+  (section 11), so a configuration timed minutes after its baseline could not be compared with it.
+- **Hidden index** (`collMod` with `hidden: true`): the planner ignores the index, but it stays
+  built and maintained. "With" and "without" can alternate with no rebuild.
+- **Paired block**: for one query, a *base block* (the selectable indexes under test hidden),
+  then at once a *configuration block* (the same indexes visible). The base (lookup) indexes are
+  never hidden. Both blocks see the same machine state, seconds apart.
+- Used for: every used (query, index) pair of the benefit matrix (one index built, hidden, then
+  visible) and every query of a named configuration (the whole set built, hidden, then visible).
+- Saving per query = base-block median - configuration-block median. Total of a configuration =
+  sum over queries of weight x median, for the even and the skewed weights
+  (`workloads/frozen/weights_<design>.csv`), for both blocks.
+- Order inside a pair is fixed: base block first. The control for this is the configuration
+  `base` (no index built): both blocks are then the same thing (an *A/A* comparison) and the
+  saving should be 0.
+- Jargon: *A/A comparison* = comparing a thing with itself to see how large a difference the
+  method reports when there is none.
+
+## 4. Noise rule (one rule everywhere)
+
+- Per pair: `above_noise = yes` when `|T0 - T| > 2 * sqrt(sd0^2 + sd^2)`, the sample SDs of the
+  two blocks of 5 runs.
+- Per configuration total: `outside_noise_<mix> = yes` when
+  `|saving| > 2 * sqrt(sum over queries of w^2 * (sd0^2 + sd^2))` (`noise_<mix>_s` in
+  `configurations.csv`).
+- Limit of the rule: one outlier among 5 runs inflates the SD, and a query that switches between
+  two speeds between the blocks passes the rule without any index effect. Seen at SF 0.1 in S3:
+  q13 and q22 in the A/A control (section 11), and q12 under build-all (+0.35 s flagged, though
+  no candidate is used by q12).
+
+## 5. Power state
+
+- Laptop on the charger, one ASUS mode (Windows power scheme "Turbo") for all timing runs.
+- Every tool run reads the active power scheme (`powercfg /getactivescheme`) and the charger
+  state at its start and at its end and stores both in `power_state.csv` (`step, finished,
+  at_start, at_end, valid`; one row per run, rows are never replaced). A run whose state changed
+  is marked `valid = no`, ends with an error before it writes its result files, and is repeated.
+  Its single runs may already be in `runs.csv`; the repeat replaces them.
+- Wall time of every tool run: `wall_time.csv` (`step, seconds`).
+- What the record does not do: it shows the scheme and the charger only. In the S3 noise check
+  the pass total moved between 10.55 and 14.35 s while the recorded state stayed the same, so
+  the power scheme is not the (only) cause of the speed changes. The cause is still not known.
+
+## 6. Cache state
 
 - Standalone `mongod` 9.0.8, WiredTiger cache 4 GB, one client, no other database activity.
 - Warm cache: the warm-up run loads what the pipeline needs; data at SF 0.1 fits in the cache.
-- Plan cache: creating or dropping an index clears the collection's cached plans; the warm-up run
-  lets the planner choose again before the timed runs.
+- Plan cache: creating, dropping, hiding or unhiding an index clears the collection's cached
+  plans; the warm-up run lets the planner choose again before the timed runs.
 - Jargon: *warm cache* = data already in memory, so times show processing cost, not disk reads.
 
-## 4. Index size and build time
+## 7. Index size and build time
 
 - Size: `collStats` -> `indexSizes[<name>]`, bytes on disk (WiredTiger prefix compression
   included), read right after the build.
 - Build time: wall clock around `createIndex` on the loaded collection, one build per candidate.
 
-## 5. Index use (which query uses which index)
+## 8. Index use (which query uses which index)
 
 - A (query, index) pair is *eligible* when the query reads the index's collection: its start
   collection or the `from` of any `$lookup`.
@@ -49,31 +93,80 @@ All tools take `--design s2|s3` and `--sf`.
   plan only) must name the index. Both methods agree on every such pair (see `benefit_matrix.csv`,
   columns `used`, `explain_used`).
 - Index bounds of each scan are stored in `explain_bounds.csv` (shows multikey limits in S3).
-- Only used pairs are timed. Every other pair keeps `T0` and benefit 0.
+- Only used pairs are timed (as paired blocks). Every other pair keeps `T0` from `baseline.csv`
+  and benefit 0.
 
-## 6. Benefit
+## 9. Benefit
 
-- `delta_s = T0 - T` (medians), signed, never clipped: a negative value is an index that slows the
-  query.
-- `above_noise` = `|delta| > 2 * sqrt(sd0^2 + sd^2)`, from the SDs of the two blocks of 5 runs.
-- The matrix is measured twice (`benefit_matrix.csv`, `benefit_matrix_repeat.csv`). A delta is
-  called *stable* when both passes give the same sign and both are above noise.
-- Order per design: baseline -> matrix -> baseline again (`base_repeat.csv`), so the two baselines
-  bracket the drift of the session.
+- `delta_s = T0 - T` (medians of the pair's two blocks), signed, never clipped: a negative value
+  is an index that slows the query.
+- `above_noise` as in section 4, stored in `benefit_matrix.csv`.
+- One pass only. The earlier second pass (`benefit_matrix_repeat.csv`) and repeated baselines are
+  replaced by the paired blocks.
 
-## 7. Result check
+## 10. Result check
 
-- The result rows of every query under the base configuration are stored
-  (`baseline_rows.json`). Every later run of that query, under any index, is compared with them.
+- Benefit matrix and configurations: the rows of the configuration block are compared with the
+  rows of its own base block, and the base block with the rows stored by the baseline run
+  (`baseline_rows.json`) when that file exists (not at SF 1: no baseline run there). The second
+  comparison was added after the runs reported here; for them the stored hashes show the same
+  thing (every `hash` in `config_*.csv` at SF 0.1 equals the one in `baseline.csv`).
 - Comparison = `diff` from `harness/check_answers.py`: columns matched by name, rows as a set
   (order ignored), numbers equal to 2 decimals, dates by day. Nested `_id` fields are flattened.
-- SHA-256 of the normalised rows in `baseline.csv` (for a table in the paper). The comparison,
+- SHA-256 of the normalised rows in the CSV files (for a table in the paper). The comparison,
   not the hash, decides: a number on a rounding edge could change the hash only.
 - Ties at `$limit`: for each pipeline with `$sort` then `$limit n`, the pipeline is cut after the
   limit and run with `n + 1`; a tie = rows `n` and `n + 1` have equal sort keys. A result
-  difference on a tied query is reported as a tie, not as a failure.
+  difference on a tied query is reported as a tie, not as a failure. No tie at SF 0.1 or SF 1.
+- Against DuckDB (`check_answers.py`) at SF 1: the 14 pipelines written for this project, both
+  designs, all equal (`<design>_sf1/answer_check.txt`). At SF 0.1 that check belongs to the
+  workload step and was not repeated here. The 7 pipelines copied from Espona et al. have no SQL
+  answer key.
 
-## 8. Write cost
+## 11. Checks of the method itself
+
+### Hidden index = absent index (`hidden_check.py`, `hidden_check.csv`)
+
+- Three passes back to back: true base (no selectable index built), all selectable indexes built
+  and hidden, true base again.
+- While hidden: `explain` names no selectable index in any winning plan, and the `$indexStats`
+  counters of the selectable indexes do not move (rise 0), in both designs.
+- Totals (sum of 21 medians): S2 13.43 / 12.55 / 13.00 s; S3 13.79 / 12.81 / 13.54 s. The hidden
+  pass is not slower than a true base pass; it is 3 to 5% below the nearer one.
+- By the rule of section 4 (from `runs.csv`, `hidden_check:*`) hidden agrees with both true
+  passes: hidden - true = -0.88 and -0.45 s against noise 1.04 and 0.74 s (S2); -0.98 and
+  -0.73 s against 1.82 and 1.49 s (S3). The file itself stores medians only, no flag.
+
+### Noise check (`noise_check.py`, `noise_passes.csv`, `noise_cpu.csv`)
+
+- Warm pass, 20 base-workload passes back to back, 3-minute rest, 5 more passes.
+- S2: 11.93 to 13.29 s per pass (mean 12.39, SD 0.36); after the rest 11.42 to 12.93 s.
+- S3: 10.55 to 14.35 s per pass (mean 12.70, SD 1.21); after the rest 10.32 to 10.54 s.
+- CPU counters sampled beside it about every 4 s (`noise_cpu.csv`; sampler = PowerShell
+  `Get-Counter`, counter names in the docstring of `noise_check.py`): `% Processor Performance`
+  100 to 130%, so the CPU boost was active throughout.
+- A first S2 attempt started right after a restart of the laptop and showed 23 to 26 s per pass
+  falling to 12 to 13 s; all S2 files were measured again on the settled machine and the first
+  attempt was discarded (its base-against-build-all verdict was the same: inside the noise).
+  Kept as evidence in `s2_sf0_1_discarded/`: its noise passes, CPU samples, power state,
+  `configurations.csv` and `config_all.csv`. Not to be used for results.
+- Jargon: *CPU boost* (turbo) = the processor running above its nominal clock speed.
+
+### A/A control (`run_configuration.py --label base`, `config_base.csv`)
+
+- S2: saving -0.09 s, noise 0.85 s: inside the noise, as it should be.
+- S3: "saving" +2.08 s, noise 1.53 s: a false alarm. q13 (4.12 s then 2.87 s) and q22 (2.11 s
+  then 1.66 s) carry it. So the rule in section 4 can report a difference that is not there when
+  one long query changes speed between its two blocks.
+
+### Why the design changed (first design, 1 Dec)
+
+- First design: baseline, then the matrix, then configurations, each a separate pass; the matrix
+  measured twice. The base total moved from 11.52 s to 15.53 s inside one session (S2), and a
+  noise test sat at 15.8 s: two speed levels about 30% apart, cause not established.
+- Those files are replaced by the paired runs; they remain in the Git history (PRs #16 to #20).
+
+## 12. Write cost
 
 - Batch: every order with `o_orderkey % 100 = 0` (share from `config.yaml`) with all its line
   items, read from the DuckDB cache, built with `loader/builders.py`.
@@ -81,49 +174,33 @@ All tools take `--design s2|s3` and `--sf`.
 - S2: `insert_many` into `orders`, then `lineitem`. S3: `insert_many` into `orders-lineitem`.
   Ordered inserts, default write concern (acknowledged, no wait for the journal).
 - Timed: the inserts only. The delete (by the offset keys) is outside the clock.
-- 1 warm-up + 5 timed inserts for base and for each selectable candidate alone.
+- 1 warm-up + 5 timed inserts for base and for each selectable candidate alone. Not paired:
+  a hidden index is still maintained, so hiding cannot give a "without" block for writes.
 - `w_i` = median with index i - median with base only. Base is measured again at the end
   (`base_repeat` in `write_cost.csv`) to show the drift.
 - Candidates on `customer`: the batch never writes there, so `w = 0` is recorded, not measured.
-- Document counts are compared before and after; the run fails if they differ.
-  (`write_counts.csv`; the SF 0.1 run predates that file, its counts were printed only).
+- Document counts are compared before and after (`write_counts.csv`); the run fails if they differ.
 
-## 9. Noise check (S2, SF 0.1, quiet machine on the charger)
-
-Tool: `harness/noise_check.py`. Files: `s2_sf0_1/noise_passes.csv` (26 passes x 21 queries),
-`s2_sf0_1/noise_cpu.csv` (CPU counters every 4 s).
-
-- 20 base-workload passes back to back: total per pass 15.47 to 16.37 s, one outlier at 18.73 s.
-- No heat build-up: mean of the first 5 passes and of the last 5 passes agree for every query.
-- No recovery after a 3-minute rest: 15.63 to 16.00 s, one outlier at 17.75 s.
-- CPU speed counter (`% Processor Performance`) 100 to 105% for the whole test; load from
-  everything except `mongod` 4 to 10%.
-- Spread of single runs over the 20 passes (SD / mean): long queries 3 to 6%, short queries
-  (under 0.2 s) 10 to 19%.
-- **Two speed levels.** In this test the total sits near 15.8 s. Earlier the same workload ran at
-  11.5 to 12.6 s (`config_base.csv`) and the closing base of that session at 15.5 s
-  (`config_base_after.csv`). The cause is not established: no CPU counter was recorded during the
-  faster runs. A change in CPU boost (turbo) is the likely cause but is a guess; heat build-up and
-  background load are ruled out for this test only.
-- Consequence: a configuration and its base run are comparable only when both ran at the same
-  speed level. The SD inside one block of 5 runs cannot show a state change.
-- Jargon: *CPU boost* (turbo) = the processor briefly running above its nominal clock speed.
-
-## 10. Known threats
+## 13. Known threats
 
 - **Single machine**: one laptop (Ryzen 5 7535HS, 24 GB), client and server on the same host.
-- **Machine speed level** (section 9): the same workload ran about 30% apart at two levels, cause
-  not established; the largest threat found.
-- **Background load**: bursts of other activity can shift all 5 runs of one pair together; the SD
-  inside the 5 runs does not show this. Countered by the second matrix pass and repeated baselines.
+- **Machine speed level**: countered by paired blocks, not removed; the power-state record did
+  not explain it (section 5).
+  Times from different runs still differ and must not be compared: the S3 base total is 11.41 s
+  in `baseline.csv` and 13.99, 15.53 and 16.99 s as the base blocks of the three configuration
+  runs that followed within 20 minutes.
+- **Fixed order inside a pair**: base block first, configuration block second; no randomising.
+  The A/A control shows the size of what this can produce (S3: 2.08 s on a 14 s workload).
+- **Long unstable queries**: q13, q12 and q22 make up 41% (S3) to 51% (S2) of the base total at
+  SF 0.1 and most of its noise; no candidate serves q13 or q12. Totals with and without them
+  should be reported.
+- **Noise rule**: 5 runs per block; one outlier widens the SD, and a speed switch between the
+  blocks passes the rule (section 11).
 - **Warm cache only**: cold-start cost (first read from disk) is not measured.
-- **Fixed order of runs**: queries and candidates always run in the same order; no randomising or
-  interleaving, so slow drift during a session lands on the later runs.
-- **Small write batch**: at SF 0.1 the batch inserts in under 0.1 s; differences of a few
-  milliseconds are inside the noise.
+- **Small write batch**: at SF 0.1 the batch inserts in under 0.1 s; the base insert time itself
+  moved from 0.067 s to 0.109 s within the S2 run, more than most `w_i`.
 - **Single build per index**: build time is one observation.
-- **One data size so far**: all numbers at SF 0.1; larger sizes may change which indexes help.
+- **SF 1 is a pilot**: one paired build-all run per design, no matrix, no noise check at SF 1.
 - **Single-index benefits are not additive**: two indexes that serve the same query overlap; the
   planner uses one per collection access. In `additivity.csv` compare `saving_all` with
-  `best_single_scaled` (single-index savings rescaled to that run's base times), not with the raw
-  `best_single`, which was measured in another session, at another speed level.
+  `best_single_scaled` (single-index savings rescaled to the base times of the build-all run).

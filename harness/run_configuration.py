@@ -24,8 +24,10 @@ import time
 
 from measure import (
     create_index,
+    failed,
     finish,
     index_size,
+    load_baseline_rows,
     load_candidates,
     load_weights,
     load_workload,
@@ -97,12 +99,13 @@ def main():
     chosen = pick(cands, args.chosen_set, args.indexes)
 
     to_base(db, cands)
+    anchor = load_baseline_rows(folder)
     results, base_runs, cfg_runs = [], [], []
     try:
         build_s = sum(create_index(db, c) for c in chosen)
         size = sum(index_size(db, c) for c in chosen)
         for query, spec in load_workload(args.design).items():
-            fields, base_s, cfg_s = paired_result(db, spec, chosen)
+            fields, base_s, cfg_s = paired_result(db, spec, chosen, anchor.get(query))
             results.append({"query": query, **fields})
             base_runs += [(query, i + 1, s) for i, s in enumerate(base_s)]
             cfg_runs += [(query, i + 1, s) for i, s in enumerate(cfg_s)]
@@ -113,15 +116,12 @@ def main():
     finally:
         to_base(db, cands)
 
+    finish(folder, f"configuration:{args.label}", start, power)
     write_runs(folder / "runs.csv", f"config:{args.label}#base", base_runs)
     write_runs(folder / "runs.csv", f"config:{args.label}", cfg_runs)
     write_csv(folder / f"config_{args.label}.csv", results)
     weights = load_weights(args.design)
-    bad = [
-        r["query"]
-        for r in results
-        if r["check"] != "ok" and not r["check"].startswith("tie")
-    ]
+    bad = failed(results)
     row = {
         "label": args.label,
         "n_indexes": len(chosen),
@@ -140,7 +140,6 @@ def main():
     )
     if bad:
         raise SystemExit(f"result check failed: {bad}")
-    finish(folder, f"configuration:{args.label}", start, power)
 
 
 if __name__ == "__main__":

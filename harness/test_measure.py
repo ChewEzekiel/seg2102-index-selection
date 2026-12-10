@@ -1,5 +1,7 @@
 import datetime
 
+import measure
+import pytest
 from measure import check, cut_at_limit, flat, rows_hash, stats, write_runs
 
 ROWS = [
@@ -55,3 +57,34 @@ def test_write_runs_replaces_only_its_own_configuration(tmp_path):
         "idx_a,q1,1,0.100000",
         "base,q1,1,0.700000",
     ]
+
+
+def test_paired_result_hides_then_unhides(monkeypatch):
+    events = []
+
+    class Db:
+        def command(self, name, coll, index):
+            events.append("hide" if index["hidden"] else "show")
+
+    def fake_time(db, spec):
+        events.append("block")
+        return [1.0, 1.0, 1.0], [{"a": 1}]
+
+    monkeypatch.setattr(measure, "time_pipeline", fake_time)
+    monkeypatch.setattr(measure, "tie_at_limit", lambda db, spec: "")
+    cand = {"collection": "c", "name": "i"}
+    fields, _, _ = measure.paired_result(Db(), {}, [cand])
+    assert events == ["hide", "block", "show", "block"]
+    assert fields["delta_s"] == "0.000000" and fields["check"] == "ok"
+    # same rows in both blocks but not the stored baseline rows: must not pass
+    fields, _, _ = measure.paired_result(Db(), {}, [cand], anchor=[{"a": 2}])
+    assert fields["check"].startswith("base block differs from baseline")
+
+
+def test_finish_marks_changed_power_state_invalid(monkeypatch, tmp_path):
+    monkeypatch.setattr(measure, "power_state", lambda: "Turbo | charger out")
+    with pytest.raises(SystemExit):
+        measure.finish(tmp_path, "step", 0.0, "Turbo | charger in")
+    measure.finish(tmp_path, "step", 0.0, "Turbo | charger out")
+    lines = (tmp_path / "power_state.csv").read_text().splitlines()
+    assert [line.split(",")[-1] for line in lines] == ["valid", "no", "yes"]

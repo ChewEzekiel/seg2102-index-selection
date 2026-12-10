@@ -26,6 +26,7 @@ from measure import (
     drop_index,
     finish,
     index_size,
+    load_baseline_rows,
     load_candidates,
     load_workload,
     out_dir,
@@ -93,6 +94,18 @@ def ixscans(node):
     return here + [s for v in node.values() for s in ixscans(v)]
 
 
+PAIRED = (  # columns of a used pair that come from measure.paired_result
+    "t0_median",
+    "t0_sd",
+    "t_median",
+    "t_mean",
+    "t_sd",
+    "delta_s",
+    "above_noise",
+    "check",
+)
+
+
 def explain_scans(db, spec, cand):
     """Scans of this candidate in the winning plan of the pipeline, per explain."""
     cmd = {"aggregate": spec["collection"], "pipeline": spec["pipeline"], "cursor": {}}
@@ -102,7 +115,7 @@ def explain_scans(db, spec, cand):
     return [s for s in ixscans(winning) if s[0] == cand["name"]]
 
 
-def measure_candidate(db, cand, workload, baseline):
+def measure_candidate(db, cand, workload, baseline, anchor):
     """Matrix rows, explain rows, base-block runs and runs for one candidate that is built."""
     matrix, bounds, base_runs, runs = [], [], [], []
     for query, spec in workload.items():
@@ -143,8 +156,8 @@ def measure_candidate(db, cand, workload, baseline):
             ]
         if row["used"] == "no":
             continue
-        fields, base_s, cfg_s = paired_result(db, spec, [cand])
-        row.update({k: fields[k] for k in row if k in fields})
+        fields, base_s, cfg_s = paired_result(db, spec, [cand], anchor.get(query))
+        row.update({k: fields[k] for k in PAIRED})  # KeyError if a field is renamed
         base_runs += [(query, i + 1, x) for i, x in enumerate(base_s)]
         runs += [(query, i + 1, x) for i, x in enumerate(cfg_s)]
         print(
@@ -173,6 +186,7 @@ def main():
     cands = load_candidates(args.design)
 
     to_base(db, cands)
+    anchor = load_baseline_rows(folder)
     cand_rows, matrix, bounds = [], [], []
     for cand in cands:
         out = {
@@ -197,7 +211,9 @@ def main():
         out["size_bytes"] = index_size(db, cand)
         print(f"{cand['name']}: {out['size_bytes']} bytes, built in {out['build_s']} s")
         try:
-            m, b, base_runs, runs = measure_candidate(db, cand, workload, baseline)
+            m, b, base_runs, runs = measure_candidate(
+                db, cand, workload, baseline, anchor
+            )
         finally:
             drop_index(db, cand)
         matrix += m
@@ -205,6 +221,7 @@ def main():
         write_runs(folder / "runs.csv", cand["name"] + "#base", base_runs)
         write_runs(folder / "runs.csv", cand["name"], runs)
 
+    finish(folder, "benefit_matrix", start, power)
     old = {}  # keep columns another tool added (write cost) when this is re-run
     if (folder / "candidates.csv").exists():
         with (folder / "candidates.csv").open(newline="", encoding="utf-8") as f:
@@ -224,7 +241,6 @@ def main():
     ]
     if bad:
         raise SystemExit(f"result check failed: {bad}")
-    finish(folder, "benefit_matrix", start, power)
 
 
 if __name__ == "__main__":

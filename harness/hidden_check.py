@@ -87,6 +87,7 @@ def main():
         to_base(db, cands)
     timed_pass("true2")
 
+    finish(folder, "hidden_check", start, power)
     out = list(rows.values())
     total = {"query": "TOTAL", "explain_selectable": str(ops_rise)}
     for col in ("true1_s", "hidden_s", "true2_s"):
@@ -98,7 +99,6 @@ def main():
     print({c: total[c] for c in cols})
     if ops_rise or any(r["explain_selectable"] for r in out):
         raise SystemExit("a hidden index was used")
-    finish(folder, "hidden_check", start, power)
 
 
 if __name__ == "__main__":
