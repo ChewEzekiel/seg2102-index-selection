@@ -1,0 +1,4 @@
+Control of the conformance count: one rule tightened on purpose, SF 0.1.
+database,collection,tightened rule,failing the tightened schema,documents beyond the limit
+tpch_s2_sf0_1,lineitem,l_quantity maximum 49 (schema: 50),11922,11922
+tpch_s3_sf0_1,orders-lineitem,o_lineitems item l_tax maximum 0.07 (schema: 0.08),53888,53888
