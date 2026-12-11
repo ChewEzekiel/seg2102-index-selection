@@ -1,0 +1,13 @@
+design,category,cases,as_expected,percent,reason_as_expected
+s2,wrong_type,25,25,100.0,25
+s2,missing_field,25,25,100.0,25
+s2,out_of_range,25,25,100.0,25
+s2,duplicate_key,25,25,100.0,25
+s2,invalid (all),100,100,100.0,100
+s2,valid,100,100,100.0,100
+s3,wrong_type,25,25,100.0,25
+s3,missing_field,25,25,100.0,25
+s3,out_of_range,25,25,100.0,25
+s3,duplicate_key,25,25,100.0,25
+s3,invalid (all),100,100,100.0,100
+s3,valid,100,100,100.0,100
