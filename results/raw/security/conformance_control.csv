@@ -1,0 +1,3 @@
+database,collection,tightened_rule,failing,documents_beyond_limit
+tpch_s2_sf0_1,lineitem,l_quantity maximum 49,11922,11922
+tpch_s3_sf0_1,orders-lineitem,l_tax maximum 0.07,53888,53888

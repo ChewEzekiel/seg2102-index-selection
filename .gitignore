@@ -228,3 +228,6 @@ tpch-data/
 *.parquet
 .env/
 .omc/
+
+# local test credentials for the access-control test (never committed)
+security/*.local.yaml

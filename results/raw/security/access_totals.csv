@@ -1,0 +1,6 @@
+role,expected,operations,as_expected,percent
+none (no credentials),denied (code 13),1,1,100.0
+indexTuner,completed,7,7,100.0
+indexTuner,denied (code 13),6,6,100.0
+appWriter,completed,6,6,100.0
+appWriter,denied (code 13),5,5,100.0

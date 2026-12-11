@@ -340,6 +340,10 @@ def main():
         )
     if any(r["as_expected"] != r["cases"] for r in summary):
         raise SystemExit("a document was not handled as expected")
+    if any(r["reason_as_expected"] != r["cases"] for r in summary):
+        raise SystemExit(
+            "a document was rejected, but not for the rule that was broken"
+        )
     if any(r["before"] != r["after"] for r in count_rows):
         raise SystemExit("document counts changed")
 

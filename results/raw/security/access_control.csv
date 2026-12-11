@@ -1,0 +1,26 @@
+role,operation,target,expected,outcome,error_code,result,as_expected
+none (no credentials),find,tpch_s2_sf0_1.customer,denied (code 13),denied,13,,yes
+indexTuner,find,tpch_s2_sf0_1.customer,completed,completed,,read _id 1,yes
+indexTuner,find,tpch_s3_sf0_1.orders-lineitem,completed,completed,,read _id 1,yes
+indexTuner,collStats,tpch_s2_sf0_1.customer,completed,completed,,count 15000,yes
+indexTuner,aggregate $indexStats,tpch_s2_sf0_1.customer,completed,completed,,2 indexes,yes
+indexTuner,listIndexes,tpch_s2_sf0_1.customer,completed,completed,,_id_ access_test_idx,yes
+indexTuner,createIndex,tpch_s2_sf0_1.customer,completed,completed,,built access_test_role_idx,yes
+indexTuner,dropIndex,tpch_s2_sf0_1.customer,completed,completed,,dropped access_test_role_idx,yes
+indexTuner,insert,tpch_s2_sf0_1.customer,denied (code 13),denied,13,,yes
+indexTuner,update,tpch_s2_sf0_1.customer,denied (code 13),denied,13,,yes
+indexTuner,delete,tpch_s2_sf0_1.customer,denied (code 13),denied,13,,yes
+indexTuner,collMod (validator),tpch_s2_sf0_1.customer,denied (code 13),denied,13,,yes
+indexTuner,collMod (hide index),tpch_s2_sf0_1.customer,denied (code 13),denied,13,,yes
+indexTuner,find,tpch_s2_sf0_3.customer,denied (code 13),denied,13,,yes
+appWriter,find,tpch_s2_sf0_1.customer,completed,completed,,read _id 1,yes
+appWriter,insert,tpch_s2_sf0_1.customer,completed,completed,,inserted _id 1000000001,yes
+appWriter,update,tpch_s2_sf0_1.customer,completed,completed,,modified 1,yes
+appWriter,delete,tpch_s2_sf0_1.customer,completed,completed,,deleted 1,yes
+appWriter,insert,tpch_s3_sf0_1.customer,completed,completed,,inserted _id 1000000001,yes
+appWriter,delete,tpch_s3_sf0_1.customer,completed,completed,,deleted 1,yes
+appWriter,createIndex,tpch_s2_sf0_1.customer,denied (code 13),denied,13,,yes
+appWriter,dropIndex,tpch_s2_sf0_1.customer,denied (code 13),denied,13,,yes
+appWriter,collMod (validator),tpch_s2_sf0_1.customer,denied (code 13),denied,13,,yes
+appWriter,collMod (hide index),tpch_s2_sf0_1.customer,denied (code 13),denied,13,,yes
+appWriter,find,tpch_s2_sf0_3.customer,denied (code 13),denied,13,,yes

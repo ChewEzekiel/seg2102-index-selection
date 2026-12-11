@@ -147,15 +147,33 @@ def test_each_case_has_exactly_the_stated_change(design):
             continue
         assert base in valid[coll] and case["expected_code"] == 121
         if case["category"] == "missing_field":
+            assert path[-1] in get(base, path[:-1])
+            assert path[-1] not in get(doc, path[:-1])
             assert doc == changed(base, path)  # the base without that one field
             assert path[-1] in parent_rule(SCHEMAS[design][coll], path)["required"]
-        else:  # only that field differs; it breaks the stated keyword and no other
+        else:  # only that field differs, and it breaks the stated keyword
             assert changed(doc, path) == changed(base, path)
             rule = dict(fields(SCHEMAS[design][coll]))[path]
             assert broken(rule, get(base, path)) == set()
             assert broken(rule, get(doc, path)) == {case["keyword"]}
         seen.add((coll, case["category"], path, case["keyword"]))
     assert len(seen) == 75  # no change is tested twice
+
+
+def test_changed_touches_one_nested_field_and_keeps_the_input():
+    order = ONE["s3"]["orders-lineitem"]
+    path = ("o_lineitems", 0, "l_tax")
+    removed, replaced = changed(order, path), changed(order, path, 0.5)
+    assert "l_tax" not in removed["o_lineitems"][0]
+    assert replaced["o_lineitems"][0]["l_tax"] == 0.5
+    for doc in (
+        removed,
+        replaced,
+    ):  # the second item and every other field are untouched
+        assert doc["o_lineitems"][1] == order["o_lineitems"][1]
+        assert {k: v for k, v in doc.items() if k != "o_lineitems"} == ORDER
+        assert set(doc["o_lineitems"][0]) | {"l_tax"} == set(order["o_lineitems"][0])
+    assert order["o_lineitems"][0]["l_tax"] == 0.02
 
 
 def test_rekey_adds_the_offset_and_keeps_the_input():

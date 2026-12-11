@@ -1,0 +1,6 @@
+database,collection,before,after
+tpch_s2_sf0_1,customer,15000 | _id_ | strict/error,15000 | _id_ | strict/error
+tpch_s2_sf0_1,lineitem,600572 | _id_ combine_lookup__id.l_orderkey_idx | strict/error,600572 | _id_ combine_lookup__id.l_orderkey_idx | strict/error
+tpch_s2_sf0_1,orders,150000 | _id_ combine_lookup_o_custkey_idx | strict/error,150000 | _id_ combine_lookup_o_custkey_idx | strict/error
+tpch_s3_sf0_1,customer,15000 | _id_ | strict/error,15000 | _id_ | strict/error
+tpch_s3_sf0_1,orders-lineitem,150000 | _id_ combine_lookup_o_custkey_idx | strict/error,150000 | _id_ combine_lookup_o_custkey_idx | strict/error
