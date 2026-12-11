@@ -1,0 +1,5 @@
+role,user,database,collection,actions
+indexTuner,tunerUser,tpch_s2_sf0_1,(all),collStats createIndex dropIndex find indexStats listIndexes
+indexTuner,tunerUser,tpch_s3_sf0_1,(all),collStats createIndex dropIndex find indexStats listIndexes
+appWriter,writerUser,tpch_s2_sf0_1,(all),find insert remove update
+appWriter,writerUser,tpch_s3_sf0_1,(all),find insert remove update

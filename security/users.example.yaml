@@ -1,0 +1,12 @@
+# Layout of security/users.local.yaml, the local test accounts of the access-control test.
+# access_check.py creates users.local.yaml from this file with generated passwords.
+# users.local.yaml is git-ignored: real passwords never go into the repository.
+admin:
+  user: securityAdmin
+  password: REPLACED_BY_A_GENERATED_VALUE
+indexTuner:
+  user: tunerUser
+  password: REPLACED_BY_A_GENERATED_VALUE
+appWriter:
+  user: writerUser
+  password: REPLACED_BY_A_GENERATED_VALUE

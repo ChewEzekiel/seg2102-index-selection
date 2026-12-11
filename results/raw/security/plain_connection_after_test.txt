@@ -1,0 +1,18 @@
+mongod 9.0.8, plain connection (no credentials), 2026-12-11T04:38:42.950Z
+security section of the running configuration: null
+database,collection,documents,indexes,validation
+tpch_s2_sf0_1,customer,15000,_id_,strict/error
+tpch_s2_sf0_1,lineitem,600572,_id_ combine_lookup__id.l_orderkey_idx,strict/error
+tpch_s2_sf0_1,orders,150000,_id_ combine_lookup_o_custkey_idx,strict/error
+tpch_s2_sf0_3,customer,45000,_id_,strict/error
+tpch_s2_sf0_3,lineitem,1800093,_id_,strict/error
+tpch_s2_sf0_3,orders,450000,_id_,strict/error
+tpch_s2_sf1,customer,150000,_id_,strict/error
+tpch_s2_sf1,lineitem,6001215,_id_ combine_lookup__id.l_orderkey_idx,strict/error
+tpch_s2_sf1,orders,1500000,_id_ combine_lookup_o_custkey_idx,strict/error
+tpch_s3_sf0_1,customer,15000,_id_,strict/error
+tpch_s3_sf0_1,orders-lineitem,150000,_id_ combine_lookup_o_custkey_idx,strict/error
+tpch_s3_sf0_3,customer,45000,_id_,strict/error
+tpch_s3_sf0_3,orders-lineitem,450000,_id_,strict/error
+tpch_s3_sf1,customer,150000,_id_,strict/error
+tpch_s3_sf1,orders-lineitem,1500000,_id_ combine_lookup_o_custkey_idx,strict/error
