@@ -7,11 +7,17 @@ validationLevel "strict", validationAction "error"). The collection options are 
 Writes results/raw/security/conformance.csv (the rows of this database are replaced):
   database, collection, documents, failing, validation_level, validation_action, validator_is_schema
 Ends with an error if any stored document fails: then the schema is wrong, never the data.
+
+  python security/apply_validators.py --design s2 --sf 0.1 --control
+Changes nothing. Shows that the count above is not blind: with one maximum tightened on purpose
+(CONTROL), the failing count must be above 0 and equal the number of documents beyond the new
+limit. Writes conformance_control.csv:
+  database, collection, tightened_rule, failing, documents_beyond_limit
 """
 
 import argparse
+import copy
 import csv
-import sys
 from pathlib import Path
 
 from pymongo import MongoClient
@@ -19,9 +25,28 @@ from schemas import SCHEMAS
 
 REPO = Path(__file__).resolve().parents[1]
 OUT = REPO / "results/raw/security"
+# design -> (collection, path of a rule in its schema, tightened maximum, documents beyond it)
+CONTROL = {
+    "s2": ("lineitem", ("properties", "l_quantity"), 49, {"l_quantity": {"$gt": 49}}),
+    "s3": (
+        "orders-lineitem",
+        ("properties", "o_lineitems", "items", "properties", "l_tax"),
+        0.07,
+        {"o_lineitems.l_tax": {"$gt": 0.07}},
+    ),
+}
 
-sys.path.insert(0, str(REPO / "harness"))
-from measure import sf_tag, write_csv
+
+def sf_tag(sf):
+    """0.1 -> "sf0_1", as in the database names (same rule as harness/measure.py)."""
+    return f"sf{sf:g}".replace(".", "_")
+
+
+def write_csv(path, rows):
+    with path.open("w", newline="", encoding="utf-8") as f:
+        out = csv.DictWriter(f, fieldnames=list(rows[0]))
+        out.writeheader()
+        out.writerows(rows)
 
 
 def collection_options(db, name):
@@ -60,6 +85,23 @@ def apply(db, schemas):
     return rows
 
 
+def control(db, design):
+    """Failing count under a schema with one maximum tightened, next to the direct count."""
+    name, path, limit, beyond = CONTROL[design]
+    schema = copy.deepcopy(SCHEMAS[design][name])
+    rule = schema
+    for key in path:
+        rule = rule[key]
+    rule["maximum"] = limit
+    return {
+        "database": db.name,
+        "collection": name,
+        "tightened_rule": f"{path[-1]} maximum {limit}",
+        "failing": db[name].count_documents({"$nor": [{"$jsonSchema": schema}]}),
+        "documents_beyond_limit": db[name].count_documents(beyond),
+    }
+
+
 def replace_rows(path, key, rows):
     """Write `rows` into a CSV file, replacing older rows that have the same value in `key`."""
     old = []
@@ -77,9 +119,17 @@ def main():
     p.add_argument("--design", choices=["s2", "s3"], required=True)
     p.add_argument("--sf", type=float, required=True)
     p.add_argument("--uri", default="mongodb://localhost:27017")
+    p.add_argument("--control", action="store_true", help="only run the control count")
     args = p.parse_args()
 
     db = MongoClient(args.uri)[f"tpch_{args.design}_{sf_tag(args.sf)}"]
+    if args.control:
+        row = control(db, args.design)
+        replace_rows(OUT / "conformance_control.csv", "database", [row])
+        print(row)
+        if not 0 < row["failing"] == row["documents_beyond_limit"]:
+            raise SystemExit("the control count is not as expected")
+        return
     rows = apply(db, SCHEMAS[args.design])
     replace_rows(OUT / "conformance.csv", "database", rows)
     for r in rows:

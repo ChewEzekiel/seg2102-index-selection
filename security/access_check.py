@@ -3,18 +3,23 @@
 Usage (mongod started with --auth, see docs/security.md):
   python security/access_check.py              set up the accounts and roles, then run the test
   python security/access_check.py --shutdown   stop that mongod cleanly (as the administrator)
+  python security/access_check.py --plain-check   afterwards, on the mongod without authorization:
+                                               read every tpch database with no credentials
 Accounts: security/users.local.yaml (git-ignored; created from users.example.yaml with generated
 passwords on first use). The administrator is created through the localhost exception when the
 server has no users yet. Roles (ROLES below) are defined in `admin` and cover only the two SF 0.1
 databases; each role has one user.
 Every operation is attempted as the role's user and logged. Allowed ones must complete; forbidden
-ones must fail with Unauthorized (code 13). The forbidden ones are chosen so that they would change
-nothing even if they got through. The administrator then removes what the allowed ones changed;
-document counts, indexes and validators must be as before. Writes to results/raw/security/:
+ones must fail with Unauthorized (code 13). The forbidden ones are chosen so that, even if one got
+through, it could touch only a test document or a test index (update and delete match no
+document; the validator collMod sets the value it already has). The administrator then removes
+the test document and test indexes; document counts, indexes and validators must be as before.
+Writes to results/raw/security/:
   access_control.csv  role, operation, target, expected, outcome, error_code, result, as_expected
   access_totals.csv   role, expected, operations, as_expected, percent
   access_roles.csv    role, user, database, collection, actions  (read back from the server)
   access_state.csv    database, collection, before, after  (documents | indexes | validator)
+  plain_connection.csv  database, collection, state  (--plain-check; same three values)
 """
 
 import argparse
@@ -46,9 +51,8 @@ UNAUTHORIZED = 13
 # built by the administrator: the target of the forbidden index operations
 TEST_INDEX = "access_test_idx"
 ROLE_INDEX = "access_test_role_idx"  # built and dropped by indexTuner
-NO_DOC = {
-    "_id": -1
-}  # matches nothing: a forbidden update or delete could change nothing
+# matches nothing: a forbidden update or delete could change nothing
+NO_DOC = {"_id": -1}
 
 
 def operations(doc):
@@ -162,7 +166,11 @@ def load_accounts():
 
 def login(uri, account):
     return MongoClient(
-        uri, username=account["user"], password=account["password"], authSource="admin"
+        uri,
+        username=account["user"],
+        password=account["password"],
+        authSource="admin",
+        serverSelectionTimeoutMS=5000,
     )
 
 
@@ -188,7 +196,8 @@ def role_rows(admin, accounts):
     for role in ROLES:
         info = admin.command("rolesInfo", role, showPrivileges=True)["roles"][0]
         user = admin.command("usersInfo", accounts[role]["user"])["users"][0]
-        assert [r["role"] for r in user["roles"]] == [role]
+        if [r["role"] for r in user["roles"]] != [role]:
+            raise SystemExit(f"{user['user']} does not have exactly the role {role}")
         for p in info["privileges"]:
             rows.append(
                 {
@@ -205,10 +214,10 @@ def role_rows(admin, accounts):
 # ---- state of the test databases ------------------------------------------------------------
 
 
-def state(client):
-    """{(database, collection): "documents | indexes | validator"} of the test databases."""
+def state(client, names=DATABASES):
+    """{(database, collection): "documents | indexes | validator"} of the given databases."""
     out = {}
-    for name in DATABASES:
+    for name in names:
         db, schemas = client[name], SCHEMAS[name.split("_")[1]]
         for coll in sorted(db.list_collection_names()):
             options = collection_options(db, coll)
@@ -257,14 +266,43 @@ def main():
     )
     p.add_argument("--uri", default="mongodb://localhost:27017")
     p.add_argument("--shutdown", action="store_true", help="stop mongod and exit")
+    p.add_argument(
+        "--plain-check", action="store_true", help="read without credentials"
+    )
     args = p.parse_args()
+
+    if args.plain_check:  # raises Unauthorized (13) if authorization is still on
+        plain = MongoClient(args.uri, serverSelectionTimeoutMS=5000)
+        names = sorted(n for n in plain.list_database_names() if n.startswith("tpch_"))
+        found = state(plain, names)
+        write_csv(
+            OUT / "plain_connection.csv",
+            [
+                {"database": d, "collection": c, "state": s}
+                for (d, c), s in found.items()
+            ],
+        )
+        print(
+            f"no credentials: read {len(found)} collections in {len(names)} databases"
+        )
+        return
+
+    if args.shutdown and not LOCAL.exists():
+        raise SystemExit(
+            f"{LOCAL} is missing: no administrator account to stop mongod with"
+        )
     accounts = load_accounts()
 
     if args.shutdown:
+        admin = login(args.uri, accounts["admin"]).admin
+        admin.command(
+            "ping"
+        )  # fails loudly if mongod is not running or the login is wrong
         try:
-            login(args.uri, accounts["admin"]).admin.command("shutdown")
+            admin.command("shutdown")
         except ConnectionFailure:  # the server closes the connection as it stops
             pass
+        print("mongod stopped")
         return
 
     rows = []
@@ -301,16 +339,23 @@ def main():
         if e.code != UNAUTHORIZED:  # 13 here means: the server already has users
             raise
     admin = login(args.uri, accounts["admin"])
+    try:
+        admin.admin.command("ping")
+    except OperationFailure as e:
+        raise SystemExit(
+            "cannot log in as the administrator of users.local.yaml: "
+            "see 'How to reproduce' in docs/security.md"
+        ) from e
     set_up(admin.admin, accounts)
     write_csv(OUT / "access_roles.csv", role_rows(admin.admin, accounts))
 
     # 3. the operations, each as the role's user
     clean_up(admin)  # leftovers of an interrupted run
     before = state(admin)
-    admin[S2].customer.create_index("c_nationkey", name=TEST_INDEX)
-    doc = rekey(admin[S2].customer.find_one({"_id": 1}))
-    clients = {role: login(args.uri, accounts[role]) for role in ROLES}
-    try:
+    try:  # from here on the databases hold test objects: clean_up runs whatever happens
+        admin[S2].customer.create_index("c_nationkey", name=TEST_INDEX)
+        doc = rekey(admin[S2].customer.find_one({"_id": 1}))
+        clients = {role: login(args.uri, accounts[role]) for role in ROLES}
         for role, operation, database, collection, expected, action in operations(doc):
             outcome, code, result = attempt(clients[role][database], action)
             record(

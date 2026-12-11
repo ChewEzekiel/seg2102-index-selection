@@ -9,8 +9,8 @@ Notes as points for the Methodology and Results; not finished text. Every number
   `orders-lineitem` (array `o_lineitems`: 1 to 7 items, each item checked against the line-item rules).
 - Settings: `validationLevel: "strict"` (all inserts and updates), `validationAction: "error"`
   (a failing write is refused, not only logged). Set with `collMod` on existing collections.
-- Applied to all six measured databases (SF 0.1, 0.3, 1; both designs). Validators act on writes
-  only; reads and the stored data are not touched.
+- Scope: all six measured databases (SF 0.1, 0.3, 1; both designs). Effect on writes only; reads
+  and stored data untouched.
 - Rule kinds (definitions: `security/schemas.py`):
 
 | Rule | Keyword | Examples |
@@ -22,8 +22,8 @@ Notes as points for the Methodology and Results; not finished text. Every number
 | text length, format | `maxLength`, `pattern` | comment and name columns at their TPC-H length; `c_phone` as `NN-NNN-NNN-NNNN` |
 | array size | `minItems`, `maxItems` | `o_lineitems` 1-7 |
 
-- Types follow the loaded data (`docs/tpch_layout.md`), not the SQL names: a DECIMAL column is a
-  double, so an integer or a string in its place is refused.
+- Types: as loaded (`docs/tpch_layout.md`), not the SQL names. DECIMAL column = double; an
+  integer or a string in its place -> refused.
 - Ranges and code lists: TPC-H column definitions, each confirmed against the data before use.
 
 ### Conformance of the stored data
@@ -31,8 +31,8 @@ Notes as points for the Methodology and Results; not finished text. Every number
 - Per collection: count of stored documents that fail the schema,
   `{$nor: [{$jsonSchema: <schema>}]}`. The validator is set only when the count is 0.
 - Result: 15 collections in 6 databases, 0 failing documents (`conformance.csv`).
-- Control (`conformance_control.txt`): the same count with one rule tightened on purpose is
-  non-zero and equals the number of documents beyond the tightened limit, so a 0 is a real 0.
+- Control (`conformance_control.csv`, SF 0.1): same count with one maximum tightened on purpose
+  -> above 0 and equal to the number of documents beyond the new limit; so a 0 is a real 0.
 
 ### Integrity test (SF 0.1, per design)
 
@@ -50,13 +50,14 @@ Notes as points for the Methodology and Results; not finished text. Every number
 | out of range | one field breaks one range, code-list, length, format or array-size rule | 121 |
 | duplicate key | a stored document inserted again, unchanged | 11000 DuplicateKey |
 
-- Second check per case: the rule the server names in its error (`errInfo`) is the rule that was
-  broken (`server_reason`, `reason_as_expected`).
+- Second check per case: the broken rule is among the rules the server names in its error
+  (`errInfo`; columns `server_reason`, `reason_as_expected`). A mismatch fails the run.
+  Wrong-type value on a code-list field: server names both `bsonType` and `enum`.
 - Clean-up: everything inserted is deleted; document counts before = after (`integrity_counts.csv`).
 - Metrics: % of invalid writes rejected with the expected code (per category and in total), % of
   valid writes accepted.
 - Unit test of the generator (`security/test_integrity_check.py`): each invalid case differs from
-  its valid base in exactly the stated field and breaks exactly the stated rule.
+  its valid base in exactly the stated field and breaks the stated rule; 75 distinct changes.
 
 ## 2. Access control
 
@@ -73,8 +74,8 @@ Notes as points for the Methodology and Results; not finished text. Every number
 | `collMod` (change validator, hide index) | no | no |
 | anything on other databases | no | no |
 
-- Why indexTuner has no `collMod`: it would allow changing or switching off a validator. The
-  measurement harness hides indexes with `collMod`; that step belongs to the administrator.
+- indexTuner without `collMod`: the action would allow changing or switching off a validator.
+  Hiding indexes (`collMod`, used by the measurement harness): administrator's task, not the role's.
 - Test (`security/access_check.py`, result `access_control.csv`, totals `access_totals.csv`):
   - indexTuner: 7 allowed operations (find on both designs, `collStats`, `$indexStats`, `listIndexes`,
     `createIndex`, `dropIndex`), 6 forbidden (insert, update, delete, `collMod` validator, `collMod`
@@ -83,36 +84,39 @@ Notes as points for the Methodology and Results; not finished text. Every number
     (`createIndex`, `dropIndex`, `collMod` validator, `collMod` hide index, find on SF 0.3).
   - 1 extra: a connection without credentials cannot read (shows authorization is really on).
   - Expected: allowed = completes; forbidden = `Unauthorized`, error code 13.
-  - Forbidden operations are built to be harmless if they ever got through (update and delete match
-    no document; the validator `collMod` sets the value it already has; index operations aim at a
-    test index).
+  - Forbidden operations, if one ever got through: only a test document or a test index could be
+    touched (update and delete match no document; the validator `collMod` sets the value it
+    already has; insert uses a re-keyed test document; index operations aim at test indexes).
   - Afterwards the administrator removes the test document and test indexes; counts, indexes and
     validators before = after (`access_state.csv`). Roles as stored by the server: `access_roles.csv`.
 - Metrics: % of unauthorised operations denied with code 13, % of allowed operations completed.
-- After the test mongod runs again without authorization (the measurement configuration); a plain
-  connection reads all six databases (`plain_connection_after_test.txt`).
+- After the test: mongod back on the measurement configuration (no authorization); a connection
+  without credentials reads all 15 collections of the six databases, with counts, indexes and
+  validators as expected (`plain_connection.csv`).
 
 ## 3. How to reproduce
 
 ```
 # validators (mongod running without authorization, as for the measurements)
-python security/apply_validators.py --design s2 --sf 0.1     # repeat for s3 and for --sf 0.3, 1
-python security/integrity_check.py --design s2               # and s3
+python security/apply_validators.py --design s2 --sf 0.1            # repeat for s3 and for --sf 0.3, 1
+python security/apply_validators.py --design s2 --sf 0.1 --control  # and s3
+python security/integrity_check.py --design s2                      # and s3
 pytest security
 
 # access control: stop mongod, start it with authorization, test, then go back
 mongosh --quiet --eval "db.getSiblingDB('admin').shutdownServer()"
-mongod --config D:\sunway\bachelor\dbms\mongo\mongod.conf --auth
+mongod --config <path>\mongod.conf --auth      # own terminal: it keeps running
 python security/access_check.py
 python security/access_check.py --shutdown
-mongod --config D:\sunway\bachelor\dbms\mongo\mongod.conf
+mongod --config <path>\mongod.conf             # own terminal
+python security/access_check.py --plain-check
 ```
 
 - Test accounts: `security/users.local.yaml`, generated on first run, git-ignored; layout in
-  `security/users.example.yaml`. The accounts and roles stay in the `admin` database; without
-  `--auth` they have no effect.
-- If `users.local.yaml` is lost while the accounts exist: start without `--auth`, drop the three users
-  in `admin`, run again.
+  `security/users.example.yaml`. Accounts and roles stay in the `admin` database; no effect
+  without `--auth`.
+- `users.local.yaml` lost while the accounts exist: start without `--auth`, drop the three users in
+  `admin`, run again.
 
 ## 4. Limitations
 
@@ -121,6 +125,13 @@ mongod --config D:\sunway\bachelor\dbms\mongo\mongod.conf
 - No referential integrity: MongoDB has no foreign keys, so `o_custkey` or a line item's order key
   may point at nothing.
 - No date ranges and no cross-field rules (for example receipt date after ship date) in the schemas.
+- Not checked either: minimum text length (empty text passes), the format of names and clerk ids,
+  repeated `l_linenumber` inside one `o_lineitems` array.
+- S2 `lineitem` key: `_id` is an embedded document, and MongoDB compares embedded documents field
+  by field in order. The same `l_orderkey` and `l_linenumber` written in the other order is a
+  different `_id`: accepted by the schema, no duplicate-key error. The duplicate-key test covers
+  exact re-inserts only. A unique index on the two key fields would close this but would change
+  the measured index set.
 - Test accounts on a local single node (127.0.0.1); no TLS, no replica set, no key file, no auditing.
 - Roles cover the SF 0.1 databases only; the administrator uses the built-in `root` role.
 - Operation counts are small (about 10 per role): a check that the roles behave as defined, not a
