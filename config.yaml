@@ -3,3 +3,29 @@ runs: 5            # timed runs per pipeline
 warmup: 1          # untimed runs before them
 batch_share: 0.01  # share of orders in the insert batch (write cost)
 output_root: results/raw/measurement
+
+# ---- Experiment parameters, frozen on 11 Dec 2026 (tag v1-frozen). The values above are unchanged.
+rounds: 3                       # rounds of the measured check and of the write cost of sets
+deployed_shares: [25, 50, 75]   # budget shares (% of the total candidate size) whose sets are measured
+sweep_shares: [10, 20, 30, 40, 50, 60, 70, 80, 90]   # computed only, no timing
+sensitivity_without: [q12, q13, q22]                 # second query scope of every total
+noise_rule: "abs(T0 - T) > 2 * sqrt(sd0^2 + sd^2)"   # per pair; per total with weight^2 inside the sum
+real_rule: "abs(mean saving) > largest abs(A/A saving) of the session"            # column `real` of validation.csv
+real_rule_strict: "abs(mean saving) - SD > largest abs(A/A saving) of the session" # flag in results/tables
+retention_rule: "saving(set) / saving(build-all), only if the build-all saving is positive and real"
+batch_rule: "orders with o_orderkey % (1 / batch_share) = 0 with their line items; order key + 1000000000"
+write_cost_share: 50            # the sets of this budget share get their write cost measured
+scale:                          # S2 at SF 0.3 and SF 1: which selections are measured
+  shares: [50]
+  weights: [even]
+  minimize_at: [0.3]            # the minimize set is run at these scale factors only
+selection_time:
+  repeats: 30                   # timings per selection; median and interquartile range are reported
+  share: 50                     # budget share of the study against the number of candidates
+  seed: 20261211
+  subset_sizes: [4, 6, 8, 10, 12, 14, 16, 17]   # random subsets of the real S2 candidates
+  subsets_per_size: 20
+  synthetic_sizes: [25, 50, 100, 200]           # resampled (size, saving) columns, labelled synthetic
+  synthetic_per_size: 20
+  synthetic_jitter: 0.2         # each copy's size and savings are multiplied by 1 +/- up to this
+  repeats_per_instance: 5       # timings per subset or synthetic instance (median kept)

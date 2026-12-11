@@ -18,7 +18,8 @@ Writes to results/raw/measurement/<design>_sf<sf>/:
   runs.csv             + the timed runs: "config:<label>" and "config:<label>#base"
 Total = sum of weight x median. Noise of a total = 2 * sqrt(sum of weight^2 x (sd0^2 + sd^2)).
 With --out FOLDER the files go to that folder instead (the stored baseline rows are still read
-from the measurement folder), so repeated runs do not mix with the measurement files.
+from the measurement folder), so repeated runs do not mix with the measurement files. With
+--root ROOT the measurement folder is ROOT/measurement/<design>_sf<sf>/ instead.
 """
 
 import argparse
@@ -93,12 +94,15 @@ def main():
     which.add_argument("--indexes", nargs="*", default=[], help="candidate names")
     p.add_argument("--uri", default="mongodb://localhost:27017")
     p.add_argument("--out", help="folder for the result files (default: measurement)")
+    p.add_argument(
+        "--root", help="folder used in place of results/raw (new runs, smoke tests)"
+    )
     args = p.parse_args()
 
     start, power = time.perf_counter(), power_state()
     db = MongoClient(args.uri)[f"tpch_{args.design}_{sf_tag(args.sf)}"]
     db.command("ping")
-    measured = out_dir(args.design, args.sf)
+    measured = out_dir(args.design, args.sf, args.root)
     folder = Path(args.out) if args.out else measured
     folder.mkdir(parents=True, exist_ok=True)
     cands = load_candidates(args.design)

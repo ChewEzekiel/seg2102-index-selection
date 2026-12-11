@@ -6,7 +6,7 @@ For each candidate: build it (time, size), then for each query that reads its co
 two blocks back to back: the index hidden (base block, gives T0), then visible (gives T); warm-up
 + timed runs each, rows of the two blocks compared. Every other pair keeps the T0 of baseline.csv
 and delta 0.
-Writes to results/raw/measurement/<design>_sf<sf>/:
+Writes to results/raw/measurement/<design>_sf<sf>/ (with --root ROOT: under ROOT/measurement):
   candidates.csv      name, collection, key, role, in_minimize_true, size_bytes, build_s
   benefit_matrix.csv  query, index, reads_collection, used, explain_used, t0_median, t0_sd,
                       t_median, t_mean, t_sd, delta_s (= T0 - T, signed), above_noise, check
@@ -174,12 +174,15 @@ def main():
     p.add_argument("--design", choices=["s2", "s3"], required=True)
     p.add_argument("--sf", type=float, required=True)
     p.add_argument("--uri", default="mongodb://localhost:27017")
+    p.add_argument(
+        "--root", help="folder used in place of results/raw (new runs, smoke tests)"
+    )
     args = p.parse_args()
 
     start, power = time.perf_counter(), power_state()
     db = MongoClient(args.uri)[f"tpch_{args.design}_{sf_tag(args.sf)}"]
     db.command("ping")
-    folder = out_dir(args.design, args.sf)
+    folder = out_dir(args.design, args.sf, args.root)
     with (folder / "baseline.csv").open(newline="", encoding="utf-8") as f:
         baseline = {r["query"]: r for r in csv.DictReader(f)}
     workload = load_workload(args.design)
@@ -188,38 +191,43 @@ def main():
     to_base(db, cands)
     anchor = load_baseline_rows(folder)
     cand_rows, matrix, bounds = [], [], []
-    for cand in cands:
-        out = {
-            "name": cand["name"],
-            "collection": cand["collection"],
-            "key": cand["key_json"],
-            "role": cand["role"],
-            "in_minimize_true": cand["in_minimize_true"],
-            "size_bytes": "",
-            "build_s": "",
-        }
-        cand_rows.append(out)
-        if cand["role"] == "base":  # already built; part of every configuration
+    try:
+        for cand in cands:
+            out = {
+                "name": cand["name"],
+                "collection": cand["collection"],
+                "key": cand["key_json"],
+                "role": cand["role"],
+                "in_minimize_true": cand["in_minimize_true"],
+                "size_bytes": "",
+                "build_s": "",
+            }
+            cand_rows.append(out)
+            if cand["role"] == "base":  # already built; part of every configuration
+                out["size_bytes"] = index_size(db, cand)
+                continue
+            try:
+                out["build_s"] = f"{create_index(db, cand):.3f}"
+            except OperationFailure as e:
+                out["build_s"] = f"error {e.code}"
+                print(f"{cand['name']}: cannot be built ({e})")
+                continue
             out["size_bytes"] = index_size(db, cand)
-            continue
-        try:
-            out["build_s"] = f"{create_index(db, cand):.3f}"
-        except OperationFailure as e:
-            out["build_s"] = f"error {e.code}"
-            print(f"{cand['name']}: cannot be built ({e})")
-            continue
-        out["size_bytes"] = index_size(db, cand)
-        print(f"{cand['name']}: {out['size_bytes']} bytes, built in {out['build_s']} s")
-        try:
-            m, b, base_runs, runs = measure_candidate(
-                db, cand, workload, baseline, anchor
+            print(
+                f"{cand['name']}: {out['size_bytes']} bytes, built in {out['build_s']} s"
             )
-        finally:
-            drop_index(db, cand)
-        matrix += m
-        bounds += b
-        write_runs(folder / "runs.csv", cand["name"] + "#base", base_runs)
-        write_runs(folder / "runs.csv", cand["name"], runs)
+            try:
+                m, b, base_runs, runs = measure_candidate(
+                    db, cand, workload, baseline, anchor
+                )
+            finally:
+                drop_index(db, cand)
+            matrix += m
+            bounds += b
+            write_runs(folder / "runs.csv", cand["name"] + "#base", base_runs)
+            write_runs(folder / "runs.csv", cand["name"], runs)
+    finally:  # also after Ctrl-C or an unexpected error: no candidate stays built
+        to_base(db, cands)
 
     finish(folder, "benefit_matrix", start, power)
     old = {}  # keep columns another tool added (write cost) when this is re-run

@@ -3,6 +3,10 @@
 Tools: `harness/measure.py`, `benefit_matrix.py`, `write_cost.py`, `run_configuration.py`,
 `additivity.py`, `hidden_check.py`, `noise_check.py`. Parameters: `config.yaml`.
 Output: `results/raw/measurement/<design>_sf<sf>/`. All tools take `--design s2|s3` and `--sf`.
+`measure.py`, `benefit_matrix.py` and `run_configuration.py` also take `--root ROOT`: the files
+then go to `ROOT/measurement/<design>_sf<sf>/`, so a new run cannot overwrite an earlier one (the
+runs at SF 0.3 and SF 1 use `--root results/raw/scale`; the SF 1 pilot stays in
+`results/raw/measurement/<design>_sf1/`).
 
 ## 1. Configurations
 
@@ -180,6 +184,14 @@ Output: `results/raw/measurement/<design>_sf<sf>/`. All tools take `--design s2|
   (`base_repeat` in `write_cost.csv`) to show the drift.
 - Candidates on `customer`: the batch never writes there, so `w = 0` is recorded, not measured.
 - Document counts are compared before and after (`write_counts.csv`); the run fails if they differ.
+- **Whole sets** (`write_cost_sets.py`, output `results/raw/write_cost/<design>_sf<sf>/`): same
+  batch and timing. One round = `none` (base only), each distinct set selected at the 50% budget,
+  `all` (build-all), `none_again` (base only once more = A/A control); per configuration: build the
+  set, 1 warm-up + 5 timed inserts, drop the set. 3 rounds. Throughput = documents / median insert
+  time. Slowdown % = 100 x (median - median of `none` in the same round) / that median. Reported
+  over the rounds: mean and SD, and whether the mean slowdown is above the largest |slowdown| of
+  `none_again` (plain rule) and still above it with the SD taken off (strict rule).
+  Validators are on for every configuration.
 
 ## 13. Known threats
 

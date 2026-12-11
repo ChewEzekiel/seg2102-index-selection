@@ -5,7 +5,7 @@ Usage:
   python harness/measure.py --design s2 --sf 0.1 --label base_repeat  # second run, checked against it
 Brings the database to the base configuration (`_id` plus the role=base indexes), then runs every
 frozen pipeline: `warmup` untimed runs, then `runs` timed runs (config.yaml). Output goes to
-results/raw/measurement/<design>_sf<sf>/:
+results/raw/measurement/<design>_sf<sf>/ (with --root ROOT: ROOT/measurement/<design>_sf<sf>/):
   baseline.csv        query, rows, hash, median_s, mean_s, sd_s, tie_at_limit, check
   baseline_rows.json  the result rows of each query; every later run is compared with these
   runs.csv            configuration, query, run, seconds (every single timed run)
@@ -42,8 +42,13 @@ def sf_tag(sf):
     return f"sf{sf:g}".replace(".", "_")
 
 
-def out_dir(design, sf):
-    d = REPO / CONFIG["output_root"] / f"{design}_{sf_tag(sf)}"
+def out_dir(design, sf, root=None):
+    """Folder of the measurement files. `root` replaces results/raw, so new runs and smoke tests
+    cannot touch the files of earlier runs."""
+    base = (
+        Path(root).resolve() / "measurement" if root else REPO / CONFIG["output_root"]
+    )
+    d = base / f"{design}_{sf_tag(sf)}"
     d.mkdir(parents=True, exist_ok=True)
     return d
 
@@ -382,12 +387,15 @@ def main():
         help="'base' defines the baseline; any other name is checked against it",
     )
     p.add_argument("--uri", default="mongodb://localhost:27017")
+    p.add_argument(
+        "--root", help="folder used in place of results/raw (new runs, smoke tests)"
+    )
     args = p.parse_args()
 
     start, power = time.perf_counter(), power_state()
     db = MongoClient(args.uri)[f"tpch_{args.design}_{sf_tag(args.sf)}"]
     db.command("ping")
-    folder = out_dir(args.design, args.sf)
+    folder = out_dir(args.design, args.sf, args.root)
     to_base(db, load_candidates(args.design))
     first = args.label == "base"
     results, rows = run_workload(

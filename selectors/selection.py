@@ -41,9 +41,14 @@ def read(path):
         return list(csv.DictReader(f))
 
 
-def load(design, sf):
+def raw_root(root=None):
+    """results/raw, or the folder given in its place (new runs, smoke tests)."""
+    return Path(root).resolve() if root else REPO / "results/raw"
+
+
+def load(design, sf, root=None):
     """The problem of one design and scale factor, from the measured files."""
-    folder = REPO / "results/raw/measurement" / f"{design}_{sf_tag(sf)}"
+    folder = raw_root(root) / "measurement" / f"{design}_{sf_tag(sf)}"
     cands = [r for r in read(folder / "candidates.csv") if r["role"] == "selectable"]
     coll = {r["name"]: r["collection"] for r in cands}
     delta, dropped = {}, []
