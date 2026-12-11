@@ -131,6 +131,12 @@ python selectors/validate.py --design s2 --sf 0.1 --no-run  # summary only
 python selectors/visible_overhead.py --design s2 --sf 0.1   # visible_overhead.csv
 ```
 
+- Restricted check (SF 0.3 and SF 1): `validate.py --shares 50 --weights even` runs only the sets
+  selected at that share for those weights, plus build-all and the A/A control; `--no-minimize`
+  leaves out the minimize set; `--rounds N`; `--root ROOT` reads and writes under ROOT in place
+  of `results/raw`. Totals are still reported for both weight mixes. `harness/run_scale.py` runs
+  baseline, benefit matrix, selections and this check for one scale factor with the values of
+  `config.yaml` (`scale`).
 - `validate.py` skips labels already in `configurations.csv`, so a stopped session continues;
   runs from a continued session are not "the same session" for the A/A rule (check the times in
   `power_state.csv`).
