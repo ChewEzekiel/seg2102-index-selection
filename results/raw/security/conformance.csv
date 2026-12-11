@@ -1,0 +1,16 @@
+database,collection,documents,failing,validation_level,validation_action,validator_is_schema
+tpch_s2_sf0_1,customer,15000,0,strict,error,yes
+tpch_s2_sf0_1,orders,150000,0,strict,error,yes
+tpch_s2_sf0_1,lineitem,600572,0,strict,error,yes
+tpch_s2_sf0_3,customer,45000,0,strict,error,yes
+tpch_s2_sf0_3,orders,450000,0,strict,error,yes
+tpch_s2_sf0_3,lineitem,1800093,0,strict,error,yes
+tpch_s2_sf1,customer,150000,0,strict,error,yes
+tpch_s2_sf1,orders,1500000,0,strict,error,yes
+tpch_s2_sf1,lineitem,6001215,0,strict,error,yes
+tpch_s3_sf0_1,customer,15000,0,strict,error,yes
+tpch_s3_sf0_1,orders-lineitem,150000,0,strict,error,yes
+tpch_s3_sf0_3,customer,45000,0,strict,error,yes
+tpch_s3_sf0_3,orders-lineitem,450000,0,strict,error,yes
+tpch_s3_sf1,customer,150000,0,strict,error,yes
+tpch_s3_sf1,orders-lineitem,1500000,0,strict,error,yes
