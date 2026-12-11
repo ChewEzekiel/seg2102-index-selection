@@ -1,0 +1,52 @@
+=== queries: all ===
+
+[even] A/A savings: 0.092666, 0.402647, 0.143348 s; largest absolute 0.402647 s
+[even] all: saving 5.581085 s (SD 8.615911), real yes
+[even] minimize: saving 1.670628 s (SD 0.144692), real yes
+[even] selected sets with a real saving: 6 of 6 (6 faster than base, 0 slower)
+[even] best selected set: set11, saving 3.294686 s (SD 0.855877), real yes, minus build-all -2.286400 s, minus minimize 1.624058 s, retention 0.5903
+[even] selected sets above all by more than the largest A/A saving: 0 of 6
+[even] selected sets above minimize by more than the largest A/A saving: 2 of 6
+[even] optimistic: mean |predicted - measured| 2.008748 s, largest 3.661996 s, over 8 sets
+[even] harm_aware: mean |predicted - measured| 0.975459 s, largest 4.284867 s, over 8 sets
+[even] measured saving of each selection (mean of 3, s):
+  optimistic 50%: naive_greedy set12 +0.900 (real); greedy set10 +1.199 (real); exact set13 +1.068 (real)
+  harm_aware 50%: naive_greedy set07 +2.179 (real); greedy set09 +1.838 (real); exact set11 +3.295 (real)
+
+[skewed] A/A savings: 0.006085, 0.026300, 0.005195 s; largest absolute 0.026300 s
+[skewed] all: saving 1.179685 s (SD 0.479048), real yes
+[skewed] minimize: saving 0.948672 s (SD 0.032934), real yes
+[skewed] selected sets with a real saving: 6 of 6 (6 faster than base, 0 slower)
+[skewed] best selected set: set13, saving 1.178018 s (SD 0.572175), real yes, minus build-all -0.001667 s, minus minimize 0.229347 s, retention 0.9986
+[skewed] selected sets above all by more than the largest A/A saving: 0 of 6
+[skewed] selected sets above minimize by more than the largest A/A saving: 1 of 6
+[skewed] optimistic: mean |predicted - measured| 0.120771 s, largest 0.248795 s, over 8 sets
+[skewed] harm_aware: mean |predicted - measured| 0.110081 s, largest 0.397546 s, over 8 sets
+
+=== queries: without q12 q13 q22 ===
+
+[even] A/A savings: -0.028771, 0.479077, 0.055103 s; largest absolute 0.479077 s
+[even] all: saving 2.202999 s (SD 0.452019), real yes
+[even] minimize: saving 2.312324 s (SD 0.203690), real yes
+[even] selected sets with a real saving: 6 of 6 (6 faster than base, 0 slower)
+[even] best selected set: set11, saving 3.049174 s (SD 0.217251), real yes, minus build-all 0.846175 s, minus minimize 0.736850 s, retention 1.3841
+[even] selected sets above all by more than the largest A/A saving: 3 of 6
+[even] selected sets above minimize by more than the largest A/A saving: 2 of 6
+[even] optimistic: mean |predicted - measured| 1.869589 s, largest 3.138043 s, over 8 sets
+[even] harm_aware: mean |predicted - measured| 0.721720 s, largest 1.248808 s, over 8 sets
+[even] measured saving of each selection (mean of 3, s):
+  optimistic 50%: naive_greedy set12 +1.652 (real); greedy set10 +1.754 (real); exact set13 +1.800 (real)
+  harm_aware 50%: naive_greedy set07 +2.943 (real); greedy set09 +2.746 (real); exact set11 +3.049 (real)
+
+[skewed] A/A savings: -0.000373, 0.030302, 0.000393 s; largest absolute 0.030302 s
+[skewed] all: saving 1.004879 s (SD 0.047715), real yes
+[skewed] minimize: saving 0.984275 s (SD 0.035337), real yes
+[skewed] selected sets with a real saving: 6 of 6 (6 faster than base, 0 slower)
+[skewed] best selected set: set13, saving 1.217979 s (SD 0.568947), real yes, minus build-all 0.213099 s, minus minimize 0.233704 s, retention 1.2121
+[skewed] selected sets above all by more than the largest A/A saving: 1 of 6
+[skewed] selected sets above minimize by more than the largest A/A saving: 1 of 6
+[skewed] optimistic: mean |predicted - measured| 0.126284 s, largest 0.213192 s, over 8 sets
+[skewed] harm_aware: mean |predicted - measured| 0.112920 s, largest 0.437506 s, over 8 sets
+
+configuration runs: 27, 12301 s in total, 456 s per run
+result check failed in: none

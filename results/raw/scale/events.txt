@@ -1,0 +1,17 @@
+﻿Events during the runs under results/raw/scale (written by hand, not by a tool)
+
+2026-12-11 15:43:43 to 15:43:52  Charger disconnected for about 9 s (Windows System log, Kernel-Power
+  event 105, four entries; reported by Ezekiel). all_r1 had finished at 15:43:33 (power_state.csv).
+  minimize_r1 had started at 15:43:33 and was 10 s old. The tool compares the power state at start
+  and end only, so it would have marked that run valid. minimize_r1 was therefore stopped at 15:45
+  before it wrote any file (no row in configurations.csv, runs.csv, wall_time.csv, power_state.csv)
+  and the pipeline was started again with the same command (log: run_s2_sf0_3_part2.log). It begins
+  with a warm pass and then repeats minimize_r1; no stored run was changed.
+
+2026-12-11 about 16:40 to 16:58  Two runs of round 2 at SF 0.3 were slower than the rest, cause not
+  known. set13_r2: base total 44.71 s, wall time 559 s. all_r2: base total 55.64 s (other rounds
+  35.76 and 35.87 s), build 84.4 s (other rounds 30.7 and 31.2 s), wall time 694 s, even-weight
+  saving 15.53 s with noise 7.11 s (other rounds 0.78 and 0.43 s). The Windows System log has no
+  power event in that time, the power state rows are valid, and no result check failed. Both runs
+  are kept as measured; nothing was repeated or removed. The spread shows in the SD of the build-all
+  saving (5.58 s, SD 8.62 s, even weights, all queries).
