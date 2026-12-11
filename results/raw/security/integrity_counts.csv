@@ -1,0 +1,6 @@
+design,collection,before,with_valid_documents,after
+s2,customer,15000,15020,15000
+s2,lineitem,600572,600622,600572
+s2,orders,150000,150030,150000
+s3,customer,15000,15020,15000
+s3,orders-lineitem,150000,150080,150000

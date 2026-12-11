@@ -1,0 +1,201 @@
+case,collection,category,changed,expected,outcome,error_code,server_reason,as_expected,reason_as_expected
+1,customer,wrong_type,_id: int replaced by string,"rejected, code 121",rejected,121,_id: bsonType,yes,yes
+2,customer,wrong_type,c_name: string replaced by int,"rejected, code 121",rejected,121,c_name: bsonType,yes,yes
+3,customer,wrong_type,c_address: string replaced by int,"rejected, code 121",rejected,121,c_address: bsonType,yes,yes
+4,customer,wrong_type,c_phone: string replaced by int,"rejected, code 121",rejected,121,c_phone: bsonType,yes,yes
+5,customer,wrong_type,c_acctbal: double replaced by string,"rejected, code 121",rejected,121,c_acctbal: bsonType,yes,yes
+6,customer,wrong_type,c_mktsegment: string replaced by int,"rejected, code 121",rejected,121,c_mktsegment: enum; c_mktsegment: bsonType,yes,yes
+7,orders,wrong_type,_id: int replaced by string,"rejected, code 121",rejected,121,_id: bsonType,yes,yes
+8,orders,wrong_type,o_custkey: int replaced by string,"rejected, code 121",rejected,121,o_custkey: bsonType,yes,yes
+9,orders,wrong_type,o_orderstatus: string replaced by int,"rejected, code 121",rejected,121,o_orderstatus: enum; o_orderstatus: bsonType,yes,yes
+10,orders,wrong_type,o_orderdate: date replaced by string,"rejected, code 121",rejected,121,o_orderdate: bsonType,yes,yes
+11,orders,wrong_type,o_orderpriority: string replaced by int,"rejected, code 121",rejected,121,o_orderpriority: enum; o_orderpriority: bsonType,yes,yes
+12,orders,wrong_type,o_clerk: string replaced by int,"rejected, code 121",rejected,121,o_clerk: bsonType,yes,yes
+13,orders,wrong_type,o_comment: string replaced by int,"rejected, code 121",rejected,121,o_comment: bsonType,yes,yes
+14,lineitem,wrong_type,_id: object replaced by string,"rejected, code 121",rejected,121,_id: bsonType,yes,yes
+15,lineitem,wrong_type,_id.l_linenumber: int replaced by string,"rejected, code 121",rejected,121,_id.l_linenumber: bsonType,yes,yes
+16,lineitem,wrong_type,l_partkey: int replaced by string,"rejected, code 121",rejected,121,l_partkey: bsonType,yes,yes
+17,lineitem,wrong_type,l_suppkey: int replaced by string,"rejected, code 121",rejected,121,l_suppkey: bsonType,yes,yes
+18,lineitem,wrong_type,l_extendedprice: double replaced by string,"rejected, code 121",rejected,121,l_extendedprice: bsonType,yes,yes
+19,lineitem,wrong_type,l_discount: double replaced by string,"rejected, code 121",rejected,121,l_discount: bsonType,yes,yes
+20,lineitem,wrong_type,l_tax: double replaced by string,"rejected, code 121",rejected,121,l_tax: bsonType,yes,yes
+21,lineitem,wrong_type,l_linestatus: string replaced by int,"rejected, code 121",rejected,121,l_linestatus: enum; l_linestatus: bsonType,yes,yes
+22,lineitem,wrong_type,l_shipdate: date replaced by string,"rejected, code 121",rejected,121,l_shipdate: bsonType,yes,yes
+23,lineitem,wrong_type,l_commitdate: date replaced by string,"rejected, code 121",rejected,121,l_commitdate: bsonType,yes,yes
+24,lineitem,wrong_type,l_shipinstruct: string replaced by int,"rejected, code 121",rejected,121,l_shipinstruct: enum; l_shipinstruct: bsonType,yes,yes
+25,lineitem,wrong_type,l_shipmode: string replaced by int,"rejected, code 121",rejected,121,l_shipmode: enum; l_shipmode: bsonType,yes,yes
+26,customer,missing_field,c_name removed,"rejected, code 121",rejected,121,c_name: required,yes,yes
+27,customer,missing_field,c_address removed,"rejected, code 121",rejected,121,c_address: required,yes,yes
+28,customer,missing_field,c_nationkey removed,"rejected, code 121",rejected,121,c_nationkey: required,yes,yes
+29,customer,missing_field,c_phone removed,"rejected, code 121",rejected,121,c_phone: required,yes,yes
+30,customer,missing_field,c_acctbal removed,"rejected, code 121",rejected,121,c_acctbal: required,yes,yes
+31,customer,missing_field,c_comment removed,"rejected, code 121",rejected,121,c_comment: required,yes,yes
+32,orders,missing_field,o_custkey removed,"rejected, code 121",rejected,121,o_custkey: required,yes,yes
+33,orders,missing_field,o_orderstatus removed,"rejected, code 121",rejected,121,o_orderstatus: required,yes,yes
+34,orders,missing_field,o_totalprice removed,"rejected, code 121",rejected,121,o_totalprice: required,yes,yes
+35,orders,missing_field,o_orderpriority removed,"rejected, code 121",rejected,121,o_orderpriority: required,yes,yes
+36,orders,missing_field,o_clerk removed,"rejected, code 121",rejected,121,o_clerk: required,yes,yes
+37,orders,missing_field,o_shippriority removed,"rejected, code 121",rejected,121,o_shippriority: required,yes,yes
+38,orders,missing_field,o_comment removed,"rejected, code 121",rejected,121,o_comment: required,yes,yes
+39,lineitem,missing_field,_id.l_linenumber removed,"rejected, code 121",rejected,121,_id.l_linenumber: required,yes,yes
+40,lineitem,missing_field,l_partkey removed,"rejected, code 121",rejected,121,l_partkey: required,yes,yes
+41,lineitem,missing_field,l_suppkey removed,"rejected, code 121",rejected,121,l_suppkey: required,yes,yes
+42,lineitem,missing_field,l_quantity removed,"rejected, code 121",rejected,121,l_quantity: required,yes,yes
+43,lineitem,missing_field,l_discount removed,"rejected, code 121",rejected,121,l_discount: required,yes,yes
+44,lineitem,missing_field,l_tax removed,"rejected, code 121",rejected,121,l_tax: required,yes,yes
+45,lineitem,missing_field,l_returnflag removed,"rejected, code 121",rejected,121,l_returnflag: required,yes,yes
+46,lineitem,missing_field,l_linestatus removed,"rejected, code 121",rejected,121,l_linestatus: required,yes,yes
+47,lineitem,missing_field,l_commitdate removed,"rejected, code 121",rejected,121,l_commitdate: required,yes,yes
+48,lineitem,missing_field,l_receiptdate removed,"rejected, code 121",rejected,121,l_receiptdate: required,yes,yes
+49,lineitem,missing_field,l_shipinstruct removed,"rejected, code 121",rejected,121,l_shipinstruct: required,yes,yes
+50,lineitem,missing_field,l_shipmode removed,"rejected, code 121",rejected,121,l_shipmode: required,yes,yes
+51,customer,out_of_range,_id = 0 (minimum 1),"rejected, code 121",rejected,121,_id: minimum,yes,yes
+52,customer,out_of_range,c_name = 'xxxxxxxxxxxxxxxxxxxxxxxxxx' (maxLength 25),"rejected, code 121",rejected,121,c_name: maxLength,yes,yes
+53,customer,out_of_range,c_address = str of length 41 (maxLength 40),"rejected, code 121",rejected,121,c_address: maxLength,yes,yes
+54,customer,out_of_range,c_nationkey = 25 (maximum 24),"rejected, code 121",rejected,121,c_nationkey: maximum,yes,yes
+55,customer,out_of_range,c_phone = 'not a phone number' (pattern ^[0-9]{2}-[0-9]{3}-[0-9]{3}-[0-9]{4}$),"rejected, code 121",rejected,121,c_phone: pattern,yes,yes
+56,customer,out_of_range,c_acctbal = 10000.0 (maximum 9999.99),"rejected, code 121",rejected,121,c_acctbal: maximum,yes,yes
+57,customer,out_of_range,"c_mktsegment = '?' (enum ['AUTOMOBILE', 'BUILDING', 'FURNITURE', 'HOUSEHOLD', 'MACHINERY'])","rejected, code 121",rejected,121,c_mktsegment: enum,yes,yes
+58,orders,out_of_range,_id = 0 (minimum 1),"rejected, code 121",rejected,121,_id: minimum,yes,yes
+59,orders,out_of_range,o_custkey = 0 (minimum 1),"rejected, code 121",rejected,121,o_custkey: minimum,yes,yes
+60,orders,out_of_range,"o_orderstatus = '?' (enum ['F', 'O', 'P'])","rejected, code 121",rejected,121,o_orderstatus: enum,yes,yes
+61,orders,out_of_range,"o_orderpriority = '?' (enum ['1-URGENT', '2-HIGH', '3-MEDIUM', '4-NOT SPECIFIED', '5-LOW'])","rejected, code 121",rejected,121,o_orderpriority: enum,yes,yes
+62,orders,out_of_range,o_clerk = 'xxxxxxxxxxxxxxxx' (maxLength 15),"rejected, code 121",rejected,121,o_clerk: maxLength,yes,yes
+63,orders,out_of_range,o_shippriority = 1 (maximum 0),"rejected, code 121",rejected,121,o_shippriority: maximum,yes,yes
+64,orders,out_of_range,o_comment = str of length 80 (maxLength 79),"rejected, code 121",rejected,121,o_comment: maxLength,yes,yes
+65,lineitem,out_of_range,_id.l_linenumber = 0 (minimum 1),"rejected, code 121",rejected,121,_id.l_linenumber: minimum,yes,yes
+66,lineitem,out_of_range,_id.l_linenumber = 8 (maximum 7),"rejected, code 121",rejected,121,_id.l_linenumber: maximum,yes,yes
+67,lineitem,out_of_range,l_suppkey = 0 (minimum 1),"rejected, code 121",rejected,121,l_suppkey: minimum,yes,yes
+68,lineitem,out_of_range,l_quantity = 0.99 (minimum 1),"rejected, code 121",rejected,121,l_quantity: minimum,yes,yes
+69,lineitem,out_of_range,l_quantity = 50.01 (maximum 50),"rejected, code 121",rejected,121,l_quantity: maximum,yes,yes
+70,lineitem,out_of_range,l_discount = -0.01 (minimum 0),"rejected, code 121",rejected,121,l_discount: minimum,yes,yes
+71,lineitem,out_of_range,l_discount = 0.11 (maximum 0.1),"rejected, code 121",rejected,121,l_discount: maximum,yes,yes
+72,lineitem,out_of_range,l_tax = 0.09 (maximum 0.08),"rejected, code 121",rejected,121,l_tax: maximum,yes,yes
+73,lineitem,out_of_range,"l_returnflag = '?' (enum ['R', 'A', 'N'])","rejected, code 121",rejected,121,l_returnflag: enum,yes,yes
+74,lineitem,out_of_range,"l_shipinstruct = '?' (enum ['DELIVER IN PERSON', 'COLLECT COD', 'NONE', 'TAKE BACK RETURN'])","rejected, code 121",rejected,121,l_shipinstruct: enum,yes,yes
+75,lineitem,out_of_range,"l_shipmode = '?' (enum ['REG AIR', 'AIR', 'RAIL', 'SHIP', 'TRUCK', 'MAIL', 'FOB'])","rejected, code 121",rejected,121,l_shipmode: enum,yes,yes
+76,customer,duplicate_key,none: a stored document inserted again with its _id,"rejected, code 11000",rejected,11000,,yes,yes
+77,orders,duplicate_key,none: a stored document inserted again with its _id,"rejected, code 11000",rejected,11000,,yes,yes
+78,lineitem,duplicate_key,none: a stored document inserted again with its _id,"rejected, code 11000",rejected,11000,,yes,yes
+79,customer,duplicate_key,none: a stored document inserted again with its _id,"rejected, code 11000",rejected,11000,,yes,yes
+80,orders,duplicate_key,none: a stored document inserted again with its _id,"rejected, code 11000",rejected,11000,,yes,yes
+81,lineitem,duplicate_key,none: a stored document inserted again with its _id,"rejected, code 11000",rejected,11000,,yes,yes
+82,customer,duplicate_key,none: a stored document inserted again with its _id,"rejected, code 11000",rejected,11000,,yes,yes
+83,orders,duplicate_key,none: a stored document inserted again with its _id,"rejected, code 11000",rejected,11000,,yes,yes
+84,lineitem,duplicate_key,none: a stored document inserted again with its _id,"rejected, code 11000",rejected,11000,,yes,yes
+85,customer,duplicate_key,none: a stored document inserted again with its _id,"rejected, code 11000",rejected,11000,,yes,yes
+86,orders,duplicate_key,none: a stored document inserted again with its _id,"rejected, code 11000",rejected,11000,,yes,yes
+87,lineitem,duplicate_key,none: a stored document inserted again with its _id,"rejected, code 11000",rejected,11000,,yes,yes
+88,customer,duplicate_key,none: a stored document inserted again with its _id,"rejected, code 11000",rejected,11000,,yes,yes
+89,orders,duplicate_key,none: a stored document inserted again with its _id,"rejected, code 11000",rejected,11000,,yes,yes
+90,lineitem,duplicate_key,none: a stored document inserted again with its _id,"rejected, code 11000",rejected,11000,,yes,yes
+91,customer,duplicate_key,none: a stored document inserted again with its _id,"rejected, code 11000",rejected,11000,,yes,yes
+92,orders,duplicate_key,none: a stored document inserted again with its _id,"rejected, code 11000",rejected,11000,,yes,yes
+93,lineitem,duplicate_key,none: a stored document inserted again with its _id,"rejected, code 11000",rejected,11000,,yes,yes
+94,customer,duplicate_key,none: a stored document inserted again with its _id,"rejected, code 11000",rejected,11000,,yes,yes
+95,orders,duplicate_key,none: a stored document inserted again with its _id,"rejected, code 11000",rejected,11000,,yes,yes
+96,lineitem,duplicate_key,none: a stored document inserted again with its _id,"rejected, code 11000",rejected,11000,,yes,yes
+97,customer,duplicate_key,none: a stored document inserted again with its _id,"rejected, code 11000",rejected,11000,,yes,yes
+98,orders,duplicate_key,none: a stored document inserted again with its _id,"rejected, code 11000",rejected,11000,,yes,yes
+99,lineitem,duplicate_key,none: a stored document inserted again with its _id,"rejected, code 11000",rejected,11000,,yes,yes
+100,customer,duplicate_key,none: a stored document inserted again with its _id,"rejected, code 11000",rejected,11000,,yes,yes
+101,customer,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+102,customer,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+103,customer,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+104,customer,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+105,customer,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+106,customer,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+107,customer,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+108,customer,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+109,customer,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+110,customer,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+111,customer,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+112,customer,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+113,customer,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+114,customer,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+115,customer,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+116,customer,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+117,customer,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+118,customer,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+119,customer,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+120,customer,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+121,orders,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+122,orders,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+123,orders,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+124,orders,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+125,orders,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+126,orders,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+127,orders,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+128,orders,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+129,orders,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+130,orders,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+131,orders,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+132,orders,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+133,orders,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+134,orders,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+135,orders,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+136,orders,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+137,orders,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+138,orders,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+139,orders,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+140,orders,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+141,orders,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+142,orders,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+143,orders,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+144,orders,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+145,orders,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+146,orders,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+147,orders,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+148,orders,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+149,orders,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+150,orders,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+151,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+152,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+153,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+154,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+155,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+156,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+157,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+158,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+159,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+160,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+161,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+162,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+163,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+164,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+165,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+166,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+167,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+168,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+169,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+170,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+171,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+172,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+173,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+174,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+175,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+176,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+177,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+178,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+179,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+180,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+181,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+182,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+183,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+184,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+185,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+186,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+187,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+188,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+189,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+190,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+191,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+192,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+193,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+194,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+195,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+196,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+197,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+198,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+199,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
+200,lineitem,valid,none: re-keyed copy of a stored document,accepted,accepted,,,yes,yes
