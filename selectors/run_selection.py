@@ -4,7 +4,8 @@ Usage:
   python selectors/run_selection.py --design s2 --sf 0.1
 For both models, both weight mixes and every budget share (10% to 90% in steps of 10, plus the
 deployed 25/50/75%) it runs naive greedy, greedy and exact. Budget = share x total size of the
-selectable candidates. Writes to results/raw/selection/<design>_sf<sf>/:
+selectable candidates. Reads and writes under results/raw, or under --root ROOT in its place.
+Writes to results/raw/selection/<design>_sf<sf>/:
   selections.csv         one row per (model, weights, share, method): the chosen indexes, size,
                          predicted saving under its own model and under each model, gap to
                          exact, time to select; also the empty set, build-all and minimize
@@ -23,7 +24,6 @@ import time
 from selection import (
     MIXES,
     MODELS,
-    REPO,
     US,
     evaluate,
     exact,
@@ -31,6 +31,7 @@ from selection import (
     greedy,
     load,
     naive_greedy,
+    raw_root,
     seconds,
     sf_tag,
     size_of,
@@ -336,10 +337,13 @@ def main():
     )
     p.add_argument("--design", choices=["s2", "s3"], required=True)
     p.add_argument("--sf", type=float, required=True)
+    p.add_argument(
+        "--root", help="folder used in place of results/raw (new runs, smoke tests)"
+    )
     args = p.parse_args()
 
-    inst = load(args.design, args.sf)
-    folder = REPO / "results/raw/selection" / f"{args.design}_{sf_tag(args.sf)}"
+    inst = load(args.design, args.sf, args.root)
+    folder = raw_root(args.root) / "selection" / f"{args.design}_{sf_tag(args.sf)}"
     folder.mkdir(parents=True, exist_ok=True)
     rows = select_all(inst)
     sets = deployed_sets(inst, rows)
