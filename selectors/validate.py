@@ -16,6 +16,10 @@ be continued. All files are in results/raw/selection/<design>_sf<sf>/:
   validation_report.txt  the derived facts
 A saving is real only if its absolute mean is above the largest absolute A/A saving.
 Retention = saving / build-all saving, only where the build-all saving is positive and real.
+Options for a restricted check (larger scale factors): --shares and --weights keep only the sets
+selected at those budget shares for those weights (build-all always stays; totals are still
+reported for both weight mixes), --no-minimize leaves out the minimize set, --rounds sets the
+number of rounds, --root ROOT reads and writes under ROOT in place of results/raw.
 """
 
 import argparse
@@ -33,6 +37,7 @@ from selection import (
     W_SCALE,
     evaluate,
     load,
+    raw_root,
     read,
     seconds,
     sf_tag,
@@ -65,10 +70,42 @@ def stored_runs(folder, sets):
     return set(done)
 
 
-def run_missing(design, sf, folder, sets, done):
+def measured_sets(sets, shares, mixes, minimize):
+    """The sets to run: build-all, the minimize set unless left out, and every set that stands
+    for a selection at one of `shares` for one of the weight mixes `mixes`."""
+
+    def wanted(s):
+        return (
+            s["label"] == "all"
+            or (s["label"] == "minimize" and minimize)
+            or any(  # "model/weights/share/method"; "build_all" and "minimize" have no "/"
+                "/" in what
+                and what.split("/")[1] in mixes
+                and int(what.split("/")[2]) in shares
+                for what in s["stands_for"].split("; ")
+            )
+        )
+
+    return [s for s in sets if wanted(s)]
+
+
+def run(cmd):
+    """Run a tool and wait for it. On Ctrl-C the tool gets the signal too: wait until its own
+    clean-up has put the database back to base, instead of killing it after a moment."""
+    proc = subprocess.Popen(cmd)
+    try:
+        proc.wait()
+    except KeyboardInterrupt:
+        proc.wait()
+        raise
+    if proc.returncode:
+        raise subprocess.CalledProcessError(proc.returncode, cmd)
+
+
+def run_missing(design, sf, folder, sets, done, rounds=ROUNDS, root=None):
     todo = [
         (f"{label}_r{n}", indexes)
-        for n in ROUNDS
+        for n in rounds
         for label, indexes in [
             ("aa", []),
             *((s["label"], names(s["indexes"])) for s in sets),
@@ -79,14 +116,14 @@ def run_missing(design, sf, folder, sets, done):
         if label in done:
             continue
         print(f"--- {label}", flush=True)
-        subprocess.run(
+        run(  # an invalid run or a failed result check stops the session
             [
                 sys.executable,
                 str(REPO / "harness/run_configuration.py"),
                 *("--design", design, "--sf", str(sf), "--label", label),
+                *(("--root", str(raw_root(root))) if root else ()),
                 *("--out", str(folder), "--indexes", *indexes),
-            ],
-            check=True,  # an invalid run or a failed result check stops the session
+            ]
         )
 
 
@@ -105,7 +142,10 @@ def judge(savings, aa):
     """(mean, SD, largest |A/A saving|, real?) of the paired savings of one set."""
     mean = statistics.mean(savings)
     limit = max(abs(a) for a in aa)
-    return mean, statistics.stdev(savings), limit, abs(mean) > limit
+    sd = (
+        statistics.stdev(savings) if len(savings) > 1 else 0.0
+    )  # one round: smoke test only
+    return mean, sd, limit, abs(mean) > limit
 
 
 def retention(mean, all_mean, all_real):
@@ -117,14 +157,14 @@ def retention(mean, all_mean, all_real):
     return f"{mean / all_mean:.4f}"
 
 
-def summarise(design, sf, folder, sets):
+def summarise(design, sf, folder, sets, rounds=ROUNDS, root=None):
     """The rows of validation.csv."""
-    inst = load(design, sf)
+    inst = load(design, sf, root)
     labels = ["aa", *(s["label"] for s in sets)]
     runs = {
         (label, n): read(folder / f"config_{label}_r{n}.csv")
         for label in labels
-        for n in ROUNDS
+        for n in rounds
     }
     by_label = {s["label"]: s for s in sets}
     rows = []
@@ -135,7 +175,7 @@ def summarise(design, sf, folder, sets):
         for mix in MIXES:
             got = {
                 label: [
-                    saving(runs[label, n], inst["weight"], mix, skip) for n in ROUNDS
+                    saving(runs[label, n], inst["weight"], mix, skip) for n in rounds
                 ]
                 for label in labels
             }
@@ -153,7 +193,7 @@ def summarise(design, sf, folder, sets):
                     "n_indexes": len(chosen),
                     "size_bytes": sum(inst["size"][i] for i in chosen),
                     "base_total_mean_s": f"{statistics.mean(b for b, _ in got[label]):.6f}",
-                    **{f"saving_r{n}_s": f"{got[label][n - 1][1]:.6f}" for n in ROUNDS},
+                    **{f"saving_r{n}_s": f"{got[label][n - 1][1]:.6f}" for n in rounds},
                     "saving_mean_s": f"{mean:.6f}",
                     "saving_sd_s": f"{sd:.6f}",
                     "aa_max_abs_s": f"{limit:.6f}",
@@ -164,7 +204,9 @@ def summarise(design, sf, folder, sets):
                     row[f"predicted_{model}_s"] = f"{predicted:.6f}"
                     row[f"error_{model}_s"] = f"{predicted - mean:.6f}"
                 row["minus_all_s"] = f"{mean - stat['all'][0]:.6f}"
-                row["minus_minimize_s"] = f"{mean - stat['minimize'][0]:.6f}"
+                row["minus_minimize_s"] = (
+                    f"{mean - stat['minimize'][0]:.6f}" if "minimize" in stat else ""
+                )
                 row["retention"] = (
                     ""
                     if label in ("aa", "all")
@@ -174,7 +216,7 @@ def summarise(design, sf, folder, sets):
                     sorted(
                         {
                             r["query"]
-                            for n in ROUNDS
+                            for n in rounds
                             for r in runs[label, n]
                             if r["check"] != "ok" and not r["check"].startswith("tie")
                         }
@@ -187,10 +229,11 @@ def summarise(design, sf, folder, sets):
     return rows
 
 
-def report(folder, sets, rows):
-    """The derived facts as text lines."""
+def report(folder, sets, rows, rounds=ROUNDS, shares=DEPLOYED, mixes=MIXES):
+    """The derived facts as text lines. `shares` and `mixes`: the selections that were measured."""
     at = {(r["label"], r["weights"], r["queries"]): r for r in rows}
     chosen = [s["label"] for s in sets if s["label"].startswith("set")]
+    fixed = [s["label"] for s in sets if s["label"] in ("all", "minimize")]
     label_of = {
         what: s["label"] for s in sets for what in s["stands_for"].split("; ")
     }  # "model/mix/share/method" -> label
@@ -202,10 +245,10 @@ def report(folder, sets, rows):
             lines += [
                 "",
                 f"[{mix}] A/A savings: "
-                + ", ".join(aa[f"saving_r{n}_s"] for n in ROUNDS)
+                + ", ".join(aa[f"saving_r{n}_s"] for n in rounds)
                 + f" s; largest absolute {aa['aa_max_abs_s']} s",
             ]
-            for label in ("all", "minimize"):
+            for label in fixed:
                 r = at[label, mix, scope]
                 lines.append(
                     f"[{mix}] {label}: saving {r['saving_mean_s']} s (SD {r['saving_sd_s']}),"
@@ -222,10 +265,10 @@ def report(folder, sets, rows):
             lines.append(
                 f"[{mix}] best selected set: {best}, saving {r['saving_mean_s']} s"
                 f" (SD {r['saving_sd_s']}), real {r['real']}, minus build-all"
-                f" {r['minus_all_s']} s, minus minimize {r['minus_minimize_s']} s,"
+                f" {r['minus_all_s']} s, minus minimize {r['minus_minimize_s'] + ' s' if r['minus_minimize_s'] else 'not run'},"
                 f" retention {r['retention']}"
             )
-            for other in ("all", "minimize"):
+            for other in fixed:
                 limit = float(aa["aa_max_abs_s"])
                 above = [
                     x
@@ -239,17 +282,19 @@ def report(folder, sets, rows):
             for model in MODELS:
                 errors = [
                     abs(float(at[x, mix, scope][f"error_{model}_s"]))
-                    for x in [*chosen, "all", "minimize"]
+                    for x in [*chosen, *fixed]
                 ]
                 lines.append(
                     f"[{mix}] {model}: mean |predicted - measured| {statistics.mean(errors):.6f} s,"
                     f" largest {max(errors):.6f} s, over {len(errors)} sets"
                 )
+            if mix not in mixes:  # no set was selected for these weights
+                continue
             lines.append(
-                f"[{mix}] measured saving of each selection (mean of {len(ROUNDS)}, s):"
+                f"[{mix}] measured saving of each selection (mean of {len(rounds)}, s):"
             )
             for model in MODELS:
-                for share in DEPLOYED:
+                for share in shares:
                     cells = []
                     for method in METHODS:
                         label = label_of[f"{model}/{mix}/{share}/{method}"]
@@ -283,16 +328,27 @@ def main():
     p.add_argument("--design", choices=["s2", "s3"], required=True)
     p.add_argument("--sf", type=float, required=True)
     p.add_argument("--no-run", action="store_true", help="only rebuild the summary")
+    p.add_argument(
+        "--shares", type=int, nargs="+", choices=DEPLOYED, default=list(DEPLOYED)
+    )
+    p.add_argument("--weights", nargs="+", choices=MIXES, default=list(MIXES))
+    p.add_argument("--no-minimize", action="store_true", help="leave out that set")
+    p.add_argument("--rounds", type=int, default=len(ROUNDS))
+    p.add_argument(
+        "--root", help="folder used in place of results/raw (new runs, smoke tests)"
+    )
     args = p.parse_args()
 
-    folder = REPO / "results/raw/selection" / f"{args.design}_{sf_tag(args.sf)}"
-    sets = read(folder / "deployed_sets.csv")
-    done = stored_runs(folder, sets)
+    rounds = tuple(range(1, args.rounds + 1))
+    folder = raw_root(args.root) / "selection" / f"{args.design}_{sf_tag(args.sf)}"
+    deployed = read(folder / "deployed_sets.csv")
+    sets = measured_sets(deployed, args.shares, args.weights, not args.no_minimize)
+    done = stored_runs(folder, deployed)
     if not args.no_run:
-        run_missing(args.design, args.sf, folder, sets, done)
-    rows = summarise(args.design, args.sf, folder, sets)
+        run_missing(args.design, args.sf, folder, sets, done, rounds, args.root)
+    rows = summarise(args.design, args.sf, folder, sets, rounds, args.root)
     write_csv(folder / "validation.csv", rows)
-    text = "\n".join(report(folder, sets, rows))
+    text = "\n".join(report(folder, sets, rows, rounds, args.shares, args.weights))
     (folder / "validation_report.txt").write_text(text + "\n", encoding="utf-8")
     print(text)
     if any(r["failed_checks"] for r in rows):
