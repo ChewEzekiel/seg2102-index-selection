@@ -1,0 +1,33 @@
+check,group,item,cases,as_expected,percent
+schema validation rejects bad documents,s2,wrong_type,25,25,100.0
+schema validation rejects bad documents,s2,missing_field,25,25,100.0
+schema validation rejects bad documents,s2,out_of_range,25,25,100.0
+schema validation rejects bad documents,s2,duplicate_key,25,25,100.0
+schema validation rejects bad documents,s2,invalid (all),100,100,100.0
+schema validation rejects bad documents,s2,valid,100,100,100.0
+schema validation rejects bad documents,s3,wrong_type,25,25,100.0
+schema validation rejects bad documents,s3,missing_field,25,25,100.0
+schema validation rejects bad documents,s3,out_of_range,25,25,100.0
+schema validation rejects bad documents,s3,duplicate_key,25,25,100.0
+schema validation rejects bad documents,s3,invalid (all),100,100,100.0
+schema validation rejects bad documents,s3,valid,100,100,100.0
+access control by role,none (no credentials),denied (code 13),1,1,100.0
+access control by role,indexTuner,completed,7,7,100.0
+access control by role,indexTuner,denied (code 13),6,6,100.0
+access control by role,appWriter,completed,6,6,100.0
+access control by role,appWriter,denied (code 13),5,5,100.0
+loaded documents pass the validator,tpch_s2_sf0_1,customer,15000,15000,100.0
+loaded documents pass the validator,tpch_s2_sf0_1,orders,150000,150000,100.0
+loaded documents pass the validator,tpch_s2_sf0_1,lineitem,600572,600572,100.0
+loaded documents pass the validator,tpch_s2_sf0_3,customer,45000,45000,100.0
+loaded documents pass the validator,tpch_s2_sf0_3,orders,450000,450000,100.0
+loaded documents pass the validator,tpch_s2_sf0_3,lineitem,1800093,1800093,100.0
+loaded documents pass the validator,tpch_s2_sf1,customer,150000,150000,100.0
+loaded documents pass the validator,tpch_s2_sf1,orders,1500000,1500000,100.0
+loaded documents pass the validator,tpch_s2_sf1,lineitem,6001215,6001215,100.0
+loaded documents pass the validator,tpch_s3_sf0_1,customer,15000,15000,100.0
+loaded documents pass the validator,tpch_s3_sf0_1,orders-lineitem,150000,150000,100.0
+loaded documents pass the validator,tpch_s3_sf0_3,customer,45000,45000,100.0
+loaded documents pass the validator,tpch_s3_sf0_3,orders-lineitem,450000,450000,100.0
+loaded documents pass the validator,tpch_s3_sf1,customer,150000,150000,100.0
+loaded documents pass the validator,tpch_s3_sf1,orders-lineitem,1500000,1500000,100.0

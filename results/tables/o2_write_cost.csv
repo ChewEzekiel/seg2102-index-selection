@@ -1,0 +1,27 @@
+design,sf,configuration,rounds,n_indexes,size_bytes,docs,docs_per_s_mean,docs_per_s_sd,slowdown_pct_mean,slowdown_pct_sd,aa_max_abs_pct,above_aa,above_aa_strict,size_bytes_min,size_bytes_max,stands_for
+s2,0.1,none,3,0,0,7557,65315.9,5436.3,0.000,0.000,15.690,,,0,0,
+s2,0.1,set08,3,8,32231424,7557,40429.2,481.8,61.675,15.242,15.690,yes,yes,32231424,32231424,harm_aware/even/50/naive_greedy; harm_aware/even/50/greedy
+s2,0.1,set09,3,5,17723392,7557,42527.8,580.8,53.715,14.705,15.690,yes,yes,17723392,32342016,harm_aware/even/50/exact
+s2,0.1,set10,3,7,32497664,7557,39928.5,944.3,63.843,17.130,15.690,yes,yes,32497664,32497664,optimistic/even/50/naive_greedy
+s2,0.1,set11,3,8,33030144,7557,38109.6,3247.8,72.865,27.330,15.690,yes,yes,33030144,33030144,harm_aware/skewed/50/greedy; harm_aware/skewed/50/exact
+s2,0.1,set12,3,8,33030144,7557,40885.8,1125.0,59.809,13.723,15.690,yes,yes,33030144,33030144,harm_aware/skewed/50/naive_greedy
+s2,0.1,set13,3,9,33284096,7557,40242.2,1628.4,62.440,14.530,15.690,yes,yes,33284096,33284096,optimistic/even/50/greedy; optimistic/skewed/50/greedy
+s2,0.1,set14,3,9,33284096,7557,39091.2,3549.3,67.194,4.036,15.690,yes,yes,33284096,33284096,optimistic/skewed/50/naive_greedy
+s2,0.1,set15,3,9,33312768,7557,38280.1,4916.1,71.375,9.336,15.690,yes,yes,33312768,33312768,optimistic/even/50/exact; optimistic/skewed/50/exact
+s2,0.1,all,3,17,65343488,7557,26083.8,4511.5,157.683,64.769,15.690,yes,yes,65343488,67153920,
+s2,0.1,none_again,3,0,0,7557,66269.2,5614.5,-0.631,15.430,15.690,,,0,0,
+s3,0.1,none,3,0,0,1500,20882.2,652.9,0.000,0.000,5.343,,,0,0,
+s3,0.1,set04,3,6,18771968,1500,13500.0,141.1,54.681,4.452,5.343,yes,yes,18771968,18771968,harm_aware/even/50/naive_greedy; harm_aware/even/50/greedy; harm_aware/even/50/exact; harm_aware/skewed/50/naive_greedy; harm_aware/skewed/50/greedy; harm_aware/skewed/50/exact
+s3,0.1,set05,3,6,18800640,1500,13583.7,125.9,53.708,3.412,5.343,yes,yes,18800640,18800640,optimistic/even/50/greedy; optimistic/even/50/exact; optimistic/skewed/50/greedy; optimistic/skewed/50/exact
+s3,0.1,set06,3,7,22859776,1500,12820.0,126.8,62.906,5.670,5.343,yes,yes,22859776,22859776,optimistic/even/50/naive_greedy; optimistic/skewed/50/naive_greedy
+s3,0.1,all,3,18,64720896,1500,6272.2,145.4,233.143,16.038,5.343,yes,yes,64720896,64720896,
+s3,0.1,none_again,3,0,0,1500,21273.0,152.4,-1.836,3.061,5.343,,,0,0,
+s2,1,none,3,0,0,74647,71222.6,536.3,0.000,0.000,1.467,,,0,0,
+s2,1,set06,3,9,276258816,74647,22660.1,1457.5,215.180,20.572,1.467,yes,yes,276258816,276258816,optimistic/even/50/naive_greedy
+s2,1,set07,3,8,278261760,74647,28814.4,2904.6,148.828,24.575,1.467,yes,yes,278261760,278261760,optimistic/even/50/exact; optimistic/skewed/50/exact; harm_aware/skewed/50/exact
+s2,1,set08,3,10,278278144,74647,27299.9,2506.1,162.220,21.750,1.467,yes,yes,278278144,278278144,optimistic/even/50/greedy
+s2,1,set09,3,9,279420928,74647,29861.1,1493.5,138.862,10.495,1.467,yes,yes,279420928,279420928,harm_aware/even/50/greedy
+s2,1,set12,3,6,285954048,74647,28495.2,1617.2,150.541,15.825,1.467,yes,yes,285954048,285954048,harm_aware/even/50/exact
+s2,1,set13,3,10,287215616,74647,27497.4,979.2,159.275,10.934,1.467,yes,yes,287215616,287215616,harm_aware/even/50/naive_greedy
+s2,1,all,3,17,574509056,74647,8342.8,774.3,758.425,77.069,1.467,yes,yes,574509056,574509056,
+s2,1,none_again,3,0,0,74647,70453.9,245.4,1.090,0.437,1.467,,,0,0,
