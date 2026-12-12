@@ -192,9 +192,9 @@ named next to it. Every table value is recomputed from the raw files by
   - two slow runs in round 2, cause not known; kept as measured. The build-all run of that
     round gives the SD of 8.616 s.
 - `results/raw/scale/events_s2_sf1.txt` (SF 1):
-  - laptop in use during the first part of round 1 (other programs, a browser); noise of the
+  - laptop in use for other work during the first part of round 1; noise of the
     even-weight total up to 20.4 s in round 1, at most 2.0 s in rounds 2 and 3.
-  - run stopped at the owner's request, laptop shut down, MongoDB restarted, run resumed; round
+  - run stopped at the operator's request, laptop shut down, MongoDB restarted, run resumed; round
     1 was measured in two sittings.
   - effect: set12 (harm-aware, exact) saves -0.03 s in round 1 and 7.36 s and 6.99 s in rounds
     2 and 3.
