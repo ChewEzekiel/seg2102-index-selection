@@ -22,6 +22,9 @@ import yaml
 REPO = Path(__file__).resolve().parents[1]
 RAW = REPO / "results/raw"
 SECONDS, RATIO, MS, PCT = 5e-6, 2e-4, 2e-3, 0.06  # rounding of the stored values
+DIFF_OF_ROUNDED = (
+    2e-6  # t_median - t0_median: two medians stored to 6 decimals, one 6-decimal value
+)
 CONFIG = yaml.safe_load((REPO / "config.yaml").read_text(encoding="utf-8"))
 TABLES = (
     "setup",
@@ -32,6 +35,7 @@ TABLES = (
     "o2_write_cost",
     "o3_s2_scale",
     "o4_security",
+    "visible_overhead_s2_sf0_1",
     "selection_time_measured",
     "selection_time_candidates",
 )
@@ -360,6 +364,34 @@ def check_security(name, rows):
         same(where, "percent", r["percent"], 100 * int(ok) / int(cases), PCT)
 
 
+def check_visible_overhead(name, rows):
+    raw = read(RAW / "selection/s2_sf0_1/visible_overhead.csv")
+    same(f"{name}.csv", "number of rows", len(rows), len(raw))
+    for n, (r, x) in enumerate(zip(rows, raw, strict=False), start=2):
+        where = f"{name}.csv line {n}"
+        for column, source in (
+            ("query", "query"),
+            ("pass", "pass"),
+            ("visible_indexes", "k"),
+            ("added_index", "added"),
+            ("base_median_s", "t0_median"),
+            ("base_sd_s", "t0_sd"),
+            ("visible_median_s", "t_median"),
+            ("visible_sd_s", "t_sd"),
+            ("above_noise", "above_noise"),
+            ("check", "check"),
+        ):
+            same(where, column, r[column], x[source])
+        same(where, "slowdown_s", r["slowdown_s"], -float(x["delta_s"]), SECONDS)
+        same(
+            where,
+            "slowdown_s (from the medians)",
+            r["slowdown_s"],
+            float(x["t_median"]) - float(x["t0_median"]),
+            DIFF_OF_ROUNDED,
+        )
+
+
 def check_setup(name, rows):
     config = CONFIG
     setup_doc = (REPO / "docs/setup.md").read_text(encoding="utf-8").replace("`", "")
@@ -435,6 +467,7 @@ CHECKS = {
     "o2_": check_write_cost,
     "o3_": check_sets,
     "o4_": check_security,
+    "visible_overhead_": check_visible_overhead,
     "selection_time_": check_selection_time,
 }
 

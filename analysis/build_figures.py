@@ -284,6 +284,7 @@ def scale_factor():
             r["measured_sd_s"]
         ) / base
 
+    spread = []  # mean - SD and mean + SD of every selected set: sets the shared y-limits
     for ax, (model, name) in zip(axes[1:], MODELS.items(), strict=True):
         ax.set_title(f"{name}, 50% budget")
         ax.axhline(0, color=GREY, linewidth=0.8)
@@ -302,6 +303,8 @@ def scale_factor():
                 linestyle=line,
                 label=label,
             )
+            spread += [m - d for m, d in map(percent, mine.values())]
+            spread += [m + d for m, d in map(percent, mine.values())]
         ax.errorbar(
             sfs,
             [percent(ref[sf, "build_all"])[0] for sf in sfs],
@@ -311,11 +314,42 @@ def scale_factor():
             markersize=7,
             linestyle="-.",
             linewidth=1,
+            elinewidth=0.8,
+            zorder=1.5,  # behind the selected sets: its error bar can span the whole panel
             label="build-all",
         )
         ax.set_xscale("log")
     axes[1].set_ylabel("Measured saving (% of workload time)")
     axes[2].sharey(axes[1])
+    # y-limits from the selected sets only (always with 0); build-all is cut by them
+    low, high = min(spread + [0]), max(spread + [0])
+    pad = 0.08 * (high - low)
+    axes[1].set_ylim(low - pad, high + pad)
+    top, bottom = axes[1].get_ylim()[1], axes[1].get_ylim()[0]
+    outside = [
+        sf
+        for sf in sfs
+        if percent(ref[sf, "build_all"])[0] + percent(ref[sf, "build_all"])[1] > top
+        or percent(ref[sf, "build_all"])[0] - percent(ref[sf, "build_all"])[1] < bottom
+    ]
+    for ax in axes[1:]:
+        for i, sf in enumerate(outside):
+            mean, sd = percent(ref[sf, "build_all"])
+            ax.text(
+                sf,
+                0.99 - 0.06 * i,
+                f"build-all at SF {sf:g}: {mean:.1f}% (SD {sd:.1f}%)",
+                transform=ax.get_xaxis_transform(),
+                ha="center",
+                va="top",
+                fontsize="x-small",
+                bbox={
+                    "facecolor": "white",
+                    "edgecolor": "none",
+                    "alpha": 0.85,
+                    "pad": 1,
+                },
+            )
     for ax in axes:
         ax.set_xlabel("Scale factor")
         ax.set_xticks(sfs)
@@ -323,6 +357,55 @@ def scale_factor():
         ax.minorticks_off()
     fig.suptitle("S2 by scale factor: workload time and measured saving (even weights)")
     legend_below(fig, axes[1], 4)
+    return fig
+
+
+def visible_overhead():
+    rows = table("visible_overhead_s2_sf0_1")
+    queries = list(dict.fromkeys(r["query"] for r in rows))
+    # not the method colours: the two passes of the one measurement series
+    passes = {"rising": ("#7b3fa0", "o", "-"), "falling": ("#3d3d3d", "D", "--")}
+    # y not shared: q22 stays within about a quarter of the range of q13
+    fig, axes = plt.subplots(1, len(queries), figsize=(7.16, 2.9), layout="constrained")
+    for ax, query in zip(axes, queries, strict=True):
+        ax.set_title(query)
+        ax.set_xlabel("Visible indexes on orders (count)")
+        ax.axhline(0, color=GREY, linewidth=0.8)
+        for name, (colour, marker, line) in passes.items():
+            mine = sorted(
+                (r for r in rows if (r["query"], r["pass"]) == (query, name)),
+                key=lambda r: int(r["visible_indexes"]),
+            )
+            x = [int(r["visible_indexes"]) for r in mine]
+            y = [float(r["slowdown_s"]) for r in mine]
+            ax.plot(x, y, color=colour, linestyle=line, label=f"{name} pass")
+            for xi, yi, r in zip(x, y, mine, strict=True):  # filled: above the noise
+                ax.plot(
+                    xi,
+                    yi,
+                    color=colour,
+                    marker=marker,
+                    markerfacecolor=colour if r["above_noise"] == "yes" else "white",
+                )
+        ax.set_xticks(sorted({int(r["visible_indexes"]) for r in rows}))
+    axes[0].set_ylabel("Slowdown (s)")
+    for name, face in (
+        ("above noise (filled)", GREY),
+        ("within noise (open)", "white"),
+    ):
+        axes[0].plot(
+            [],
+            [],
+            color=GREY,
+            marker="o",
+            linestyle="none",
+            markerfacecolor=face,
+            label=name,
+        )
+    fig.suptitle(
+        "S2, SF 0.1: slowdown of q13 and q22 by number of visible orders indexes they do not use"
+    )
+    legend_below(fig, axes[0], 4)
     return fig
 
 
@@ -388,6 +471,7 @@ FIGURES = {
     "predicted_vs_measured_s3": lambda: predicted_vs_measured("s3"),
     "insert_throughput": insert_throughput,
     "scale_factor_s2": scale_factor,
+    "visible_overhead_s2": visible_overhead,
     "selection_time": selection_time,
 }
 
