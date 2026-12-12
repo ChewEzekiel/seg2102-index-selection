@@ -104,7 +104,7 @@ environment active.
    python analysis/check_tables.py
    ```
 
-   Last line: `all 4103 values agree with the raw files`.
+   Last line: `all 4488 values agree with the raw files`.
 
 2. Rebuild tables (2 s) and figures (7 s), then check that nothing changed.
 
@@ -114,7 +114,7 @@ environment active.
    git status --short
    ```
 
-   Expected: no output. 10 tables, 9 figures as PNG and PDF, same bytes as committed.
+   Expected: no output. 11 tables, 10 figures as PNG and PDF, same bytes as committed.
 
 3. Variant that writes outside the repository.
 
@@ -386,12 +386,12 @@ python selectors/validate.py --design s2 --sf 0.1 --root ..\rerun --shares 50 --
 | `analysis/` | Table, figure and consistency-check scripts |
 | `config.yaml` | Measurement and experiment parameters |
 | `docs/` | Method notes |
-| `figures/` | The 9 figures, PNG and PDF |
+| `figures/` | The 10 figures, PNG and PDF |
 | `generator/` | Node scripts around the `mongodb-auto-index` candidate generator |
 | `harness/` | Measurement tools and their tests |
 | `loader/` | TPC-H to MongoDB loader for S2 and S3, with tests |
 | `results/raw/` | All raw result files (map below) |
-| `results/tables/` | The 10 derived CSV tables |
+| `results/tables/` | The 11 derived CSV tables |
 | `security/` | Validators, integrity test, access-control test, schemas |
 | `selectors/` | Saving model, selectors, selection and validation tools |
 | `workloads/` | Aggregation pipelines (4 sub-folders below) |

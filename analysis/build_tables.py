@@ -328,6 +328,28 @@ def setup():
     return rows
 
 
+def visible_overhead():
+    """Slowdown of q13 and q22 by number of visible `orders` indexes they do not use (S2, SF 0.1).
+    slowdown_s is minus the raw delta_s: positive = slower with the indexes visible."""
+    raw = read(RAW / "selection/s2_sf0_1/visible_overhead.csv")
+    return [
+        {
+            "query": r["query"],
+            "pass": r["pass"],
+            "visible_indexes": r["k"],
+            "added_index": r["added"],
+            "base_median_s": r["t0_median"],
+            "base_sd_s": r["t0_sd"],
+            "visible_median_s": r["t_median"],
+            "visible_sd_s": r["t_sd"],
+            "slowdown_s": f"{-float(r['delta_s']):.6f}",
+            "above_noise": r["above_noise"],
+            "check": r["check"],
+        }
+        for r in raw
+    ]
+
+
 def selection_time(name, keys, instance=None):
     """Median and quartiles of the call times of each group. With `instance`: of the median
     of each instance (config.yaml: repeats_per_instance, "median kept")."""
@@ -355,6 +377,7 @@ TABLES = {
     "o2_write_cost": o2,
     "o3_s2_scale": o3,
     "o4_security": o4,
+    "visible_overhead_s2_sf0_1": visible_overhead,
     "selection_time_measured": lambda: selection_time(
         "measured.csv", ("design", "sf", "n_candidates", "model", "method")
     ),

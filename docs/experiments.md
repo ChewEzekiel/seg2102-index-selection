@@ -241,6 +241,7 @@ named next to it. Every table value is recomputed from the raw files by
 | `results/tables/o2_write_cost.csv` | O2 |
 | `results/tables/o3_s2_scale.csv` | O3 |
 | `results/tables/o4_security.csv` | O4 |
+| `results/tables/visible_overhead_s2_sf0_1.csv` | visible-index overhead of q13 and q22 (from `results/raw/selection/s2_sf0_1/visible_overhead.csv`) |
 | `results/tables/selection_time_measured.csv`, `selection_time_candidates.csv` | selection time |
 | `figures/saving_vs_budget_s2`, `_s3` | measured saving by budget, per method and model |
 | `figures/saving_vs_memory_s2`, `_s3` | measured saving by memory used, build-all marked |
@@ -248,14 +249,15 @@ named next to it. Every table value is recomputed from the raw files by
 | `figures/insert_throughput` | insert throughput per configuration |
 | `figures/scale_factor_s2` | workload time and saving by scale factor |
 | `figures/selection_time` | selection time by number of candidates (log axes) |
+| `figures/visible_overhead_s2` | slowdown of q13 and q22 by number of visible `orders` indexes |
 
 - Figures as PNG and PDF. Methods differ in colour, marker and line style; bars carry hatches.
 - The three O1 figures show even weights only; skewed weights are in the O1 tables.
 - Index sizes in the figures are in MiB (2^20 bytes); the tables give bytes.
 - Scatter figures use open markers of falling size: methods that chose the same set show as
   nested shapes.
-- Not drawn: the visible-index overhead figure (optional; data in
-  `results/raw/selection/s2_sf0_1/visible_overhead.csv`).
+- `figures/scale_factor_s2`: y-axis limited to the range of the selected sets; build-all at SF 0.3
+  lies outside and is printed as text (value and SD from `o3_s2_scale.csv`).
 
 ## 9. Commands
 

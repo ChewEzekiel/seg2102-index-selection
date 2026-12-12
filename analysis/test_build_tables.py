@@ -1,6 +1,6 @@
 """The strict rule and the retention rule of the tables, on hand-made rows."""
 
-from build_tables import judged
+from build_tables import RAW, judged, read, visible_overhead
 
 
 def row(label, mean, sd, aa="0.4"):
@@ -33,3 +33,10 @@ def test_retention_only_against_a_positive_real_build_all():
     assert judged(s, row("all", "-3.0", "0.1"))["retention"].startswith(
         "undefined: build-all saving is negative"
     )
+
+
+def test_visible_overhead_slowdown_is_minus_delta():
+    raw = read(RAW / "selection/s2_sf0_1/visible_overhead.csv")
+    rows = visible_overhead()
+    assert len(rows) == len(raw) == 32
+    assert float(rows[0]["slowdown_s"]) == -float(raw[0]["delta_s"])
