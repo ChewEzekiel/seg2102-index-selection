@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| OS | Windows 11 Home (build 10.0.26200) |
+| OS | Windows 11 Home Single Language, build 10.0.26300 (all timing runs, 10 to 12 Dec 2026); build 10.0.26200 until 2 Dec 2026 (data load, workload checks) |
 | CPU | AMD Ryzen 5 7535HS |
 | RAM | 24 GB nominal (23.3 GB usable) |
 | MongoDB Community Server | 9.0.8, standalone, WiredTiger cache 4 GB |
@@ -16,6 +16,16 @@
 | pandas | 3.1.1 |
 | matplotlib | 3.11.2 |
 | Git | 2.53.0.windows.3 |
+
+Checked against the machine on 12 Dec 2026 (read-only commands): every row equals the machine.
+
+- OS build, from the boot records of the Windows System event log (event 6009): last boot with
+  build 26200 on 2 Dec 2026 13:07, first boot with build 26300 on 4 Dec 2026 16:32 (update
+  KB5121794, installed 4 Dec 2026).
+- Dates of the stored runs (`finished` in every `power_state.csv` under `results/raw/`): 10 to
+  12 Dec 2026.
+- Before the update: `results/raw/a5_generator`, `b1_loader`, `b2_workload` (26 Nov to 1 Dec 2026).
+- All Python package versions: `requirements.txt` (equal to `pip list` of the environment).
 
 ## Data
 
