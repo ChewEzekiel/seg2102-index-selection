@@ -1,7 +1,7 @@
 ﻿Events during the runs under results/raw/scale (written by hand, not by a tool)
 
 2026-12-11 15:43:43 to 15:43:52  Charger disconnected for about 9 s (Windows System log, Kernel-Power
-  event 105, four entries; reported by Ezekiel). all_r1 had finished at 15:43:33 (power_state.csv).
+  event 105, four entries; reported by the operator). all_r1 had finished at 15:43:33 (power_state.csv).
   minimize_r1 had started at 15:43:33 and was 10 s old. The tool compares the power state at start
   and end only, so it would have marked that run valid. minimize_r1 was therefore stopped at 15:45
   before it wrote any file (no row in configurations.csv, runs.csv, wall_time.csv, power_state.csv)
