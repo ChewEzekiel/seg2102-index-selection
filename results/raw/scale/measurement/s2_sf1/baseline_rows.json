@@ -1,0 +1,2812 @@
+{
+ "q10": [
+  {
+   "revenue": 734235.2455,
+   "c_custkey": 57040,
+   "c_name": "Customer#000057040",
+   "c_acctbal": 632.87,
+   "c_address": "Eioyzjf4pp",
+   "c_phone": "22-895-641-3466",
+   "c_comment": "sits. slyly regular requests sleep alongside of the regular inst"
+  },
+  {
+   "revenue": 721002.6947999999,
+   "c_custkey": 143347,
+   "c_name": "Customer#000143347",
+   "c_acctbal": 2557.47,
+   "c_address": "1aReFYv,Kw4",
+   "c_phone": "14-742-935-3718",
+   "c_comment": "ggle carefully enticing requests. final deposits use bold, bold pinto beans. ironic, idle re"
+  },
+  {
+   "revenue": 679127.3077,
+   "c_custkey": 60838,
+   "c_name": "Customer#000060838",
+   "c_acctbal": 2454.77,
+   "c_address": "64EaJ5vMAHWJlBOxJklpNc2RJiWE",
+   "c_phone": "12-913-494-9813",
+   "c_comment": " need to boost against the slyly regular account"
+  },
+  {
+   "revenue": 637029.5667,
+   "c_custkey": 101998,
+   "c_name": "Customer#000101998",
+   "c_acctbal": 3790.89,
+   "c_address": "01c9CILnNtfOQYmZj",
+   "c_phone": "33-593-865-6378",
+   "c_comment": "ress foxes wake slyly after the bold excuses. ironic platelets are furiously carefully bold theodolites"
+  },
+  {
+   "revenue": 633508.086,
+   "c_custkey": 125341,
+   "c_name": "Customer#000125341",
+   "c_acctbal": 4983.51,
+   "c_address": "S29ODD6bceU8QSuuEJznkNaK",
+   "c_phone": "17-582-695-5962",
+   "c_comment": "arefully even depths. blithely even excuses sleep furiously. foxes use except the dependencies. ca"
+  },
+  {
+   "revenue": 620269.7849,
+   "c_custkey": 25501,
+   "c_name": "Customer#000025501",
+   "c_acctbal": 7725.04,
+   "c_address": "  W556MXuoiaYCCZamJI,Rn0B4ACUGdkQ8DZ",
+   "c_phone": "15-874-808-6793",
+   "c_comment": "he pending instructions wake carefully at the pinto beans. regular, final instructions along the slyly fina"
+  },
+  {
+   "revenue": 596423.8672,
+   "c_custkey": 115831,
+   "c_name": "Customer#000115831",
+   "c_acctbal": 5098.1,
+   "c_address": "rFeBbEEyk dl ne7zV5fDrmiq1oK09wV7pxqCgIc",
+   "c_phone": "16-715-386-3788",
+   "c_comment": "l somas sleep. furiously final deposits wake blithely regular pinto b"
+  },
+  {
+   "revenue": 594998.0239,
+   "c_custkey": 84223,
+   "c_name": "Customer#000084223",
+   "c_acctbal": 528.65,
+   "c_address": "nAVZCs6BaWap rrM27N 2qBnzc5WBauxbA",
+   "c_phone": "33-442-824-8191",
+   "c_comment": " slyly final deposits haggle regular, pending dependencies. pending escapades wake "
+  },
+  {
+   "revenue": 585603.3918,
+   "c_custkey": 54289,
+   "c_name": "Customer#000054289",
+   "c_acctbal": 5583.02,
+   "c_address": "vXCxoCsU0Bad5JQI ,oobkZ",
+   "c_phone": "20-834-292-4707",
+   "c_comment": "ely special foxes are quickly finally ironic p"
+  },
+  {
+   "revenue": 584878.1134,
+   "c_custkey": 39922,
+   "c_name": "Customer#000039922",
+   "c_acctbal": 7321.11,
+   "c_address": "Zgy4s50l2GKN4pLDPBU8m342gIw6R",
+   "c_phone": "17-147-757-8036",
+   "c_comment": "y final requests. furiously final foxes cajole blithely special platelets. f"
+  },
+  {
+   "revenue": 576783.7606,
+   "c_custkey": 6226,
+   "c_name": "Customer#000006226",
+   "c_acctbal": 2230.09,
+   "c_address": "8gPu8,NPGkfyQQ0hcIYUGPIBWc,ybP5g,",
+   "c_phone": "33-657-701-3391",
+   "c_comment": "ending platelets along the express deposits cajole carefully final "
+  },
+  {
+   "revenue": 576767.5333,
+   "c_custkey": 922,
+   "c_name": "Customer#000000922",
+   "c_acctbal": 3869.25,
+   "c_address": "Az9RFaut7NkPnc5zSD2PwHgVwr4jRzq",
+   "c_phone": "17-945-916-9648",
+   "c_comment": "luffily fluffy deposits. packages c"
+  },
+  {
+   "revenue": 576455.132,
+   "c_custkey": 147946,
+   "c_name": "Customer#000147946",
+   "c_acctbal": 2030.13,
+   "c_address": "iANyZHjqhyy7Ajah0pTrYyhJ",
+   "c_phone": "10-886-956-3143",
+   "c_comment": "ithely ironic deposits haggle blithely ironic requests. quickly regu"
+  },
+  {
+   "revenue": 569341.1933,
+   "c_custkey": 115640,
+   "c_name": "Customer#000115640",
+   "c_acctbal": 6436.1,
+   "c_address": "Vtgfia9qI 7EpHgecU1X",
+   "c_phone": "11-411-543-4901",
+   "c_comment": "ost slyly along the patterns; pinto be"
+  },
+  {
+   "revenue": 568656.8578,
+   "c_custkey": 73606,
+   "c_name": "Customer#000073606",
+   "c_acctbal": 1785.67,
+   "c_address": "xuR0Tro5yChDfOCrjkd2ol",
+   "c_phone": "22-437-653-6966",
+   "c_comment": "he furiously regular ideas. slowly"
+  },
+  {
+   "revenue": 566842.9815,
+   "c_custkey": 110246,
+   "c_name": "Customer#000110246",
+   "c_acctbal": 7763.35,
+   "c_address": "7KzflgX MDOq7sOkI",
+   "c_phone": "31-943-426-9837",
+   "c_comment": "egular deposits serve blithely above the fl"
+  },
+  {
+   "revenue": 563537.2368,
+   "c_custkey": 142549,
+   "c_name": "Customer#000142549",
+   "c_acctbal": 5085.99,
+   "c_address": "ChqEoK43OysjdHbtKCp6dKqjNyvvi9",
+   "c_phone": "19-955-562-2398",
+   "c_comment": "sleep pending courts. ironic deposits against the carefully unusual platelets cajole carefully express accounts."
+  },
+  {
+   "revenue": 557254.9865,
+   "c_custkey": 146149,
+   "c_name": "Customer#000146149",
+   "c_acctbal": 1791.55,
+   "c_address": "s87fvzFQpU",
+   "c_phone": "29-744-164-6487",
+   "c_comment": " of the slyly silent accounts. quickly final accounts across the "
+  },
+  {
+   "revenue": 556397.3509,
+   "c_custkey": 52528,
+   "c_name": "Customer#000052528",
+   "c_acctbal": 551.79,
+   "c_address": "NFztyTOR10UOJ",
+   "c_phone": "11-208-192-3205",
+   "c_comment": " deposits hinder. blithely pending asymptotes breach slyly regular re"
+  },
+  {
+   "revenue": 554269.536,
+   "c_custkey": 23431,
+   "c_name": "Customer#000023431",
+   "c_acctbal": 3381.86,
+   "c_address": "HgiV0phqhaIa9aydNoIlb",
+   "c_phone": "29-915-458-2654",
+   "c_comment": "nusual, even instructions: furiously stealthy n"
+  }
+ ],
+ "q10v2": [
+  {
+   "revenue": 599864.9781,
+   "c_custkey": 61858,
+   "c_name": "Customer#000061858",
+   "c_acctbal": -574.88,
+   "c_address": "ynwNnff2igX6G9L3mFnXpB3MElZjDhnq",
+   "c_phone": "12-390-479-1121",
+   "c_comment": "ly final theodolites nag blithely blithely even foxes. accou"
+  },
+  {
+   "revenue": 588448.73,
+   "c_custkey": 15127,
+   "c_name": "Customer#000015127",
+   "c_acctbal": 7061.58,
+   "c_address": "zQUuuAQrB5scfoLJE8ZHH41iMDwQnN8",
+   "c_phone": "31-903-342-2961",
+   "c_comment": " accounts are blithely final requests. carefully p"
+  },
+  {
+   "revenue": 582166.0914,
+   "c_custkey": 134533,
+   "c_name": "Customer#000134533",
+   "c_acctbal": 3241.99,
+   "c_address": "L3Lyp3wAVP6",
+   "c_phone": "13-127-698-5142",
+   "c_comment": "egular foxes. furiously ironic theodolites wake along the blithely final asymptotes? slyl"
+  },
+  {
+   "revenue": 575450.7731999999,
+   "c_custkey": 36376,
+   "c_name": "Customer#000036376",
+   "c_acctbal": 8597.08,
+   "c_address": "wSVoQsr2bzDnLFCak94dBAaFWg",
+   "c_phone": "14-523-414-8389",
+   "c_comment": "blithely pending instructions haggle slyly final fox"
+  },
+  {
+   "revenue": 569069.6104,
+   "c_custkey": 148015,
+   "c_name": "Customer#000148015",
+   "c_acctbal": 264.75,
+   "c_address": "Y4T GZ1q2xh1V1,5iwGdxPCFrhTc,lbya",
+   "c_phone": "30-919-347-1671",
+   "c_comment": "ct furiously ironic, ironic asymptotes. special foxes about the"
+  },
+  {
+   "revenue": 561575.2923999999,
+   "c_custkey": 90994,
+   "c_name": "Customer#000090994",
+   "c_acctbal": 7964.2,
+   "c_address": "mbcZQRERKupszUDzRMayQwDEX8P2epkh5",
+   "c_phone": "23-191-141-7416",
+   "c_comment": "endencies affix furiously according t"
+  },
+  {
+   "revenue": 545995.6509,
+   "c_custkey": 119503,
+   "c_name": "Customer#000119503",
+   "c_acctbal": 6581.07,
+   "c_address": "UGx2sFT9srBiXCZ2OP9GtC48xmMj",
+   "c_phone": "28-562-176-7568",
+   "c_comment": "onic excuses. final theodolites wake blithely ironic requests. bli"
+  },
+  {
+   "revenue": 526013.1115,
+   "c_custkey": 16705,
+   "c_name": "Customer#000016705",
+   "c_acctbal": 2532.16,
+   "c_address": "vMwuvb1yL5eTvQbxUy6eLyHRoEnmG3fko,H",
+   "c_phone": "19-652-753-5260",
+   "c_comment": "old, unusual foxes cajole always around the ironic platelet"
+  },
+  {
+   "revenue": 525019.6682,
+   "c_custkey": 131470,
+   "c_name": "Customer#000131470",
+   "c_acctbal": 8535.79,
+   "c_address": "aFpjimacS KvKqpvwQJYgDA",
+   "c_phone": "29-788-654-9205",
+   "c_comment": "into beans sleep bravely furiously ex"
+  },
+  {
+   "revenue": 524941.0576,
+   "c_custkey": 141223,
+   "c_name": "Customer#000141223",
+   "c_acctbal": 6664.98,
+   "c_address": "PaTXX9kt2naLgw6Roif2UaRAXLSA",
+   "c_phone": "33-181-724-1561",
+   "c_comment": "tly ironic theodolites about the iron"
+  },
+  {
+   "revenue": 519207.3262,
+   "c_custkey": 91972,
+   "c_name": "Customer#000091972",
+   "c_acctbal": 5606.88,
+   "c_address": "pHQJB6ypmme07bk",
+   "c_phone": "22-975-188-8726",
+   "c_comment": "ong the furiously regular instructions are carefully quickly final packages. blithely iro"
+  },
+  {
+   "revenue": 518529.3801,
+   "c_custkey": 95134,
+   "c_name": "Customer#000095134",
+   "c_acctbal": 4359.27,
+   "c_address": "OcsDYfw 575b9Q7PqVWkmQlF1x Ebml0Ohdsvn",
+   "c_phone": "30-981-348-1299",
+   "c_comment": "ccounts may use blithely pending platelets. unusual, final accounts affix qui"
+  },
+  {
+   "revenue": 505228.5143,
+   "c_custkey": 25063,
+   "c_name": "Customer#000025063",
+   "c_acctbal": -253.78,
+   "c_address": "ycFfPCs0iXRVmOspKO7OQOx",
+   "c_phone": "27-497-613-7180",
+   "c_comment": "special foxes detect furiously regular, even foxes. pending accounts are carefully after the bl"
+  },
+  {
+   "revenue": 504731.7459,
+   "c_custkey": 141283,
+   "c_name": "Customer#000141283",
+   "c_acctbal": 1107.17,
+   "c_address": "rg7CpIjDyJkCb78f,XVlxy",
+   "c_phone": "23-750-122-2413",
+   "c_comment": "s the regular theodolites maintain slyly final ideas? carefully fina"
+  },
+  {
+   "revenue": 504667.82159999997,
+   "c_custkey": 23014,
+   "c_name": "Customer#000023014",
+   "c_acctbal": 9526.24,
+   "c_address": "UVBpJlCLW6J6BrSt8JO",
+   "c_phone": "31-218-539-9823",
+   "c_comment": "ng pinto beans. carefully unusual deposits across the packages sleep slyly about the f"
+  },
+  {
+   "revenue": 501925.6143,
+   "c_custkey": 76924,
+   "c_name": "Customer#000076924",
+   "c_acctbal": 1505.24,
+   "c_address": "Mk08M3JadIZG,",
+   "c_phone": "28-534-571-4161",
+   "c_comment": " special courts cajole furiously across the furiously express theodolites. sly requests above t"
+  },
+  {
+   "revenue": 496753.9033,
+   "c_custkey": 140281,
+   "c_name": "Customer#000140281",
+   "c_acctbal": 1921.88,
+   "c_address": "3iKhuFcGn4YG4hAlEMABGlrgaYwmWv5J",
+   "c_phone": "31-522-418-9633",
+   "c_comment": "pendencies. furiously special accounts are carefully. ironic packages about the carefully "
+  },
+  {
+   "revenue": 494833.45790000004,
+   "c_custkey": 141868,
+   "c_name": "Customer#000141868",
+   "c_acctbal": 2890.39,
+   "c_address": "3C67LXwQop3qpd9rp5bt1VlR9eFNNt4U",
+   "c_phone": "20-342-730-5486",
+   "c_comment": " regular asymptotes serve deposits. furiously sile"
+  },
+  {
+   "revenue": 489262.91929999995,
+   "c_custkey": 109810,
+   "c_name": "Customer#000109810",
+   "c_acctbal": 5515.43,
+   "c_address": "DtdyVS sYIx2jrzcFR li",
+   "c_phone": "17-834-438-2484",
+   "c_comment": ". quickly ironic requests according to the blithely ironic platelets cajole quic"
+  },
+  {
+   "revenue": 486452.82749999996,
+   "c_custkey": 72097,
+   "c_name": "Customer#000072097",
+   "c_acctbal": 7497.7,
+   "c_address": "FmGmUFu8jNvbFnZzR",
+   "c_phone": "22-802-443-8381",
+   "c_comment": "aggle quickly. slyly daring ideas eat furiously-- careful"
+  }
+ ],
+ "q12": [
+  {
+   "_id": "RAIL",
+   "high_line_count": 5035,
+   "low_line_count": 7552
+  },
+  {
+   "_id": "REG AIR",
+   "high_line_count": 4910,
+   "low_line_count": 7537
+  }
+ ],
+ "q12v2": [
+  {
+   "high_line_count": 6202,
+   "low_line_count": 9324,
+   "l_shipmode": "MAIL"
+  },
+  {
+   "high_line_count": 6200,
+   "low_line_count": 9262,
+   "l_shipmode": "SHIP"
+  }
+ ],
+ "q13": [
+  {
+   "_id": 1,
+   "custdist": 50021
+  },
+  {
+   "_id": 10,
+   "custdist": 6577
+  },
+  {
+   "_id": 9,
+   "custdist": 6538
+  },
+  {
+   "_id": 11,
+   "custdist": 6021
+  },
+  {
+   "_id": 8,
+   "custdist": 5761
+  },
+  {
+   "_id": 12,
+   "custdist": 5645
+  },
+  {
+   "_id": 13,
+   "custdist": 5018
+  },
+  {
+   "_id": 19,
+   "custdist": 4753
+  },
+  {
+   "_id": 20,
+   "custdist": 4541
+  },
+  {
+   "_id": 7,
+   "custdist": 4512
+  },
+  {
+   "_id": 17,
+   "custdist": 4484
+  },
+  {
+   "_id": 14,
+   "custdist": 4452
+  },
+  {
+   "_id": 15,
+   "custdist": 4450
+  },
+  {
+   "_id": 18,
+   "custdist": 4437
+  },
+  {
+   "_id": 21,
+   "custdist": 4277
+  },
+  {
+   "_id": 16,
+   "custdist": 4261
+  },
+  {
+   "_id": 22,
+   "custdist": 3791
+  },
+  {
+   "_id": 23,
+   "custdist": 3286
+  },
+  {
+   "_id": 6,
+   "custdist": 3160
+  },
+  {
+   "_id": 24,
+   "custdist": 2794
+  },
+  {
+   "_id": 25,
+   "custdist": 2225
+  },
+  {
+   "_id": 5,
+   "custdist": 1849
+  },
+  {
+   "_id": 26,
+   "custdist": 1728
+  },
+  {
+   "_id": 27,
+   "custdist": 1283
+  },
+  {
+   "_id": 28,
+   "custdist": 954
+  },
+  {
+   "_id": 4,
+   "custdist": 953
+  },
+  {
+   "_id": 29,
+   "custdist": 656
+  },
+  {
+   "_id": 30,
+   "custdist": 427
+  },
+  {
+   "_id": 3,
+   "custdist": 374
+  },
+  {
+   "_id": 31,
+   "custdist": 266
+  },
+  {
+   "_id": 32,
+   "custdist": 157
+  },
+  {
+   "_id": 2,
+   "custdist": 123
+  },
+  {
+   "_id": 33,
+   "custdist": 89
+  },
+  {
+   "_id": 34,
+   "custdist": 57
+  },
+  {
+   "_id": 35,
+   "custdist": 36
+  },
+  {
+   "_id": 36,
+   "custdist": 22
+  },
+  {
+   "_id": 37,
+   "custdist": 9
+  },
+  {
+   "_id": 38,
+   "custdist": 5
+  },
+  {
+   "_id": 41,
+   "custdist": 3
+  },
+  {
+   "_id": 40,
+   "custdist": 3
+  },
+  {
+   "_id": 39,
+   "custdist": 2
+  }
+ ],
+ "q18": [
+  {
+   "sum_qty": 323.0,
+   "c_name": "Customer#000128120",
+   "c_custkey": 128120,
+   "o_orderkey": 4722021,
+   "o_orderdate": {
+    "$date": "1994-04-07T00:00:00Z"
+   },
+   "o_totalprice": 544089.09
+  },
+  {
+   "sum_qty": 317.0,
+   "c_name": "Customer#000144617",
+   "c_custkey": 144617,
+   "o_orderkey": 3043270,
+   "o_orderdate": {
+    "$date": "1997-02-12T00:00:00Z"
+   },
+   "o_totalprice": 530604.44
+  },
+  {
+   "sum_qty": 304.0,
+   "c_name": "Customer#000013940",
+   "c_custkey": 13940,
+   "o_orderkey": 2232932,
+   "o_orderdate": {
+    "$date": "1997-04-13T00:00:00Z"
+   },
+   "o_totalprice": 522720.61
+  },
+  {
+   "sum_qty": 327.0,
+   "c_name": "Customer#000066790",
+   "c_custkey": 66790,
+   "o_orderkey": 2199712,
+   "o_orderdate": {
+    "$date": "1996-09-30T00:00:00Z"
+   },
+   "o_totalprice": 515531.82
+  },
+  {
+   "sum_qty": 309.0,
+   "c_name": "Customer#000046435",
+   "c_custkey": 46435,
+   "o_orderkey": 4745607,
+   "o_orderdate": {
+    "$date": "1997-07-03T00:00:00Z"
+   },
+   "o_totalprice": 508047.99
+  },
+  {
+   "sum_qty": 302.0,
+   "c_name": "Customer#000015272",
+   "c_custkey": 15272,
+   "o_orderkey": 3883783,
+   "o_orderdate": {
+    "$date": "1993-07-28T00:00:00Z"
+   },
+   "o_totalprice": 500241.33
+  },
+  {
+   "sum_qty": 303.0,
+   "c_name": "Customer#000146608",
+   "c_custkey": 146608,
+   "o_orderkey": 3342468,
+   "o_orderdate": {
+    "$date": "1994-06-12T00:00:00Z"
+   },
+   "o_totalprice": 499794.58
+  },
+  {
+   "sum_qty": 312.0,
+   "c_name": "Customer#000096103",
+   "c_custkey": 96103,
+   "o_orderkey": 5984582,
+   "o_orderdate": {
+    "$date": "1992-03-16T00:00:00Z"
+   },
+   "o_totalprice": 494398.79
+  },
+  {
+   "sum_qty": 302.0,
+   "c_name": "Customer#000024341",
+   "c_custkey": 24341,
+   "o_orderkey": 1474818,
+   "o_orderdate": {
+    "$date": "1992-11-15T00:00:00Z"
+   },
+   "o_totalprice": 491348.26
+  },
+  {
+   "sum_qty": 311.0,
+   "c_name": "Customer#000137446",
+   "c_custkey": 137446,
+   "o_orderkey": 5489475,
+   "o_orderdate": {
+    "$date": "1997-05-23T00:00:00Z"
+   },
+   "o_totalprice": 487763.25
+  },
+  {
+   "sum_qty": 301.0,
+   "c_name": "Customer#000107590",
+   "c_custkey": 107590,
+   "o_orderkey": 4267751,
+   "o_orderdate": {
+    "$date": "1994-11-04T00:00:00Z"
+   },
+   "o_totalprice": 485141.38
+  },
+  {
+   "sum_qty": 302.0,
+   "c_name": "Customer#000050008",
+   "c_custkey": 50008,
+   "o_orderkey": 2366755,
+   "o_orderdate": {
+    "$date": "1996-12-09T00:00:00Z"
+   },
+   "o_totalprice": 483891.26
+  },
+  {
+   "sum_qty": 318.0,
+   "c_name": "Customer#000015619",
+   "c_custkey": 15619,
+   "o_orderkey": 3767271,
+   "o_orderdate": {
+    "$date": "1996-08-07T00:00:00Z"
+   },
+   "o_totalprice": 480083.96
+  },
+  {
+   "sum_qty": 307.0,
+   "c_name": "Customer#000077260",
+   "c_custkey": 77260,
+   "o_orderkey": 1436544,
+   "o_orderdate": {
+    "$date": "1992-09-12T00:00:00Z"
+   },
+   "o_totalprice": 479499.43
+  },
+  {
+   "sum_qty": 302.0,
+   "c_name": "Customer#000109379",
+   "c_custkey": 109379,
+   "o_orderkey": 5746311,
+   "o_orderdate": {
+    "$date": "1996-10-10T00:00:00Z"
+   },
+   "o_totalprice": 478064.11
+  },
+  {
+   "sum_qty": 307.0,
+   "c_name": "Customer#000054602",
+   "c_custkey": 54602,
+   "o_orderkey": 5832321,
+   "o_orderdate": {
+    "$date": "1997-02-09T00:00:00Z"
+   },
+   "o_totalprice": 471220.08
+  },
+  {
+   "sum_qty": 307.0,
+   "c_name": "Customer#000105995",
+   "c_custkey": 105995,
+   "o_orderkey": 2096705,
+   "o_orderdate": {
+    "$date": "1994-07-03T00:00:00Z"
+   },
+   "o_totalprice": 469692.58
+  },
+  {
+   "sum_qty": 313.0,
+   "c_name": "Customer#000148885",
+   "c_custkey": 148885,
+   "o_orderkey": 2942469,
+   "o_orderdate": {
+    "$date": "1992-05-31T00:00:00Z"
+   },
+   "o_totalprice": 469630.44
+  },
+  {
+   "sum_qty": 308.0,
+   "c_name": "Customer#000114586",
+   "c_custkey": 114586,
+   "o_orderkey": 551136,
+   "o_orderdate": {
+    "$date": "1993-05-19T00:00:00Z"
+   },
+   "o_totalprice": 469605.59
+  },
+  {
+   "sum_qty": 303.0,
+   "c_name": "Customer#000105260",
+   "c_custkey": 105260,
+   "o_orderkey": 5296167,
+   "o_orderdate": {
+    "$date": "1996-09-06T00:00:00Z"
+   },
+   "o_totalprice": 469360.57
+  },
+  {
+   "sum_qty": 320.0,
+   "c_name": "Customer#000147197",
+   "c_custkey": 147197,
+   "o_orderkey": 1263015,
+   "o_orderdate": {
+    "$date": "1997-02-02T00:00:00Z"
+   },
+   "o_totalprice": 467149.67
+  },
+  {
+   "sum_qty": 304.0,
+   "c_name": "Customer#000064483",
+   "c_custkey": 64483,
+   "o_orderkey": 2745894,
+   "o_orderdate": {
+    "$date": "1996-07-04T00:00:00Z"
+   },
+   "o_totalprice": 466991.35
+  },
+  {
+   "sum_qty": 301.0,
+   "c_name": "Customer#000136573",
+   "c_custkey": 136573,
+   "o_orderkey": 2761378,
+   "o_orderdate": {
+    "$date": "1996-05-31T00:00:00Z"
+   },
+   "o_totalprice": 461282.73
+  },
+  {
+   "sum_qty": 312.0,
+   "c_name": "Customer#000016384",
+   "c_custkey": 16384,
+   "o_orderkey": 502886,
+   "o_orderdate": {
+    "$date": "1994-04-12T00:00:00Z"
+   },
+   "o_totalprice": 458378.92
+  },
+  {
+   "sum_qty": 317.0,
+   "c_name": "Customer#000117919",
+   "c_custkey": 117919,
+   "o_orderkey": 2869152,
+   "o_orderdate": {
+    "$date": "1996-06-20T00:00:00Z"
+   },
+   "o_totalprice": 456815.92
+  },
+  {
+   "sum_qty": 309.0,
+   "c_name": "Customer#000012251",
+   "c_custkey": 12251,
+   "o_orderkey": 735366,
+   "o_orderdate": {
+    "$date": "1993-11-24T00:00:00Z"
+   },
+   "o_totalprice": 455107.26
+  },
+  {
+   "sum_qty": 308.0,
+   "c_name": "Customer#000120098",
+   "c_custkey": 120098,
+   "o_orderkey": 1971680,
+   "o_orderdate": {
+    "$date": "1995-06-14T00:00:00Z"
+   },
+   "o_totalprice": 453451.23
+  },
+  {
+   "sum_qty": 304.0,
+   "c_name": "Customer#000066098",
+   "c_custkey": 66098,
+   "o_orderkey": 5007490,
+   "o_orderdate": {
+    "$date": "1992-08-07T00:00:00Z"
+   },
+   "o_totalprice": 453436.16
+  },
+  {
+   "sum_qty": 301.0,
+   "c_name": "Customer#000117076",
+   "c_custkey": 117076,
+   "o_orderkey": 4290656,
+   "o_orderdate": {
+    "$date": "1997-02-05T00:00:00Z"
+   },
+   "o_totalprice": 449545.85
+  },
+  {
+   "sum_qty": 303.0,
+   "c_name": "Customer#000129379",
+   "c_custkey": 129379,
+   "o_orderkey": 4720454,
+   "o_orderdate": {
+    "$date": "1997-06-07T00:00:00Z"
+   },
+   "o_totalprice": 448665.79
+  },
+  {
+   "sum_qty": 320.0,
+   "c_name": "Customer#000126865",
+   "c_custkey": 126865,
+   "o_orderkey": 4702759,
+   "o_orderdate": {
+    "$date": "1994-11-07T00:00:00Z"
+   },
+   "o_totalprice": 447606.65
+  },
+  {
+   "sum_qty": 304.0,
+   "c_name": "Customer#000088876",
+   "c_custkey": 88876,
+   "o_orderkey": 983201,
+   "o_orderdate": {
+    "$date": "1993-12-30T00:00:00Z"
+   },
+   "o_totalprice": 446717.46
+  },
+  {
+   "sum_qty": 328.0,
+   "c_name": "Customer#000036619",
+   "c_custkey": 36619,
+   "o_orderkey": 4806726,
+   "o_orderdate": {
+    "$date": "1995-01-17T00:00:00Z"
+   },
+   "o_totalprice": 446704.09
+  },
+  {
+   "sum_qty": 310.0,
+   "c_name": "Customer#000141823",
+   "c_custkey": 141823,
+   "o_orderkey": 2806245,
+   "o_orderdate": {
+    "$date": "1996-12-29T00:00:00Z"
+   },
+   "o_totalprice": 446269.12
+  },
+  {
+   "sum_qty": 302.0,
+   "c_name": "Customer#000053029",
+   "c_custkey": 53029,
+   "o_orderkey": 2662214,
+   "o_orderdate": {
+    "$date": "1993-08-13T00:00:00Z"
+   },
+   "o_totalprice": 446144.49
+  },
+  {
+   "sum_qty": 308.0,
+   "c_name": "Customer#000018188",
+   "c_custkey": 18188,
+   "o_orderkey": 3037414,
+   "o_orderdate": {
+    "$date": "1995-01-25T00:00:00Z"
+   },
+   "o_totalprice": 443807.22
+  },
+  {
+   "sum_qty": 305.0,
+   "c_name": "Customer#000066533",
+   "c_custkey": 66533,
+   "o_orderkey": 29158,
+   "o_orderdate": {
+    "$date": "1995-10-21T00:00:00Z"
+   },
+   "o_totalprice": 443576.5
+  },
+  {
+   "sum_qty": 309.0,
+   "c_name": "Customer#000037729",
+   "c_custkey": 37729,
+   "o_orderkey": 4134341,
+   "o_orderdate": {
+    "$date": "1995-06-29T00:00:00Z"
+   },
+   "o_totalprice": 441082.97
+  },
+  {
+   "sum_qty": 304.0,
+   "c_name": "Customer#000003566",
+   "c_custkey": 3566,
+   "o_orderkey": 2329187,
+   "o_orderdate": {
+    "$date": "1998-01-04T00:00:00Z"
+   },
+   "o_totalprice": 439803.36
+  },
+  {
+   "sum_qty": 305.0,
+   "c_name": "Customer#000045538",
+   "c_custkey": 45538,
+   "o_orderkey": 4527553,
+   "o_orderdate": {
+    "$date": "1994-05-22T00:00:00Z"
+   },
+   "o_totalprice": 436275.31
+  },
+  {
+   "sum_qty": 305.0,
+   "c_name": "Customer#000081581",
+   "c_custkey": 81581,
+   "o_orderkey": 4739650,
+   "o_orderdate": {
+    "$date": "1995-11-04T00:00:00Z"
+   },
+   "o_totalprice": 435405.9
+  },
+  {
+   "sum_qty": 320.0,
+   "c_name": "Customer#000119989",
+   "c_custkey": 119989,
+   "o_orderkey": 1544643,
+   "o_orderdate": {
+    "$date": "1997-09-20T00:00:00Z"
+   },
+   "o_totalprice": 434568.25
+  },
+  {
+   "sum_qty": 301.0,
+   "c_name": "Customer#000003680",
+   "c_custkey": 3680,
+   "o_orderkey": 3861123,
+   "o_orderdate": {
+    "$date": "1998-07-03T00:00:00Z"
+   },
+   "o_totalprice": 433525.97
+  },
+  {
+   "sum_qty": 301.0,
+   "c_name": "Customer#000113131",
+   "c_custkey": 113131,
+   "o_orderkey": 967334,
+   "o_orderdate": {
+    "$date": "1995-12-15T00:00:00Z"
+   },
+   "o_totalprice": 432957.75
+  },
+  {
+   "sum_qty": 301.0,
+   "c_name": "Customer#000141098",
+   "c_custkey": 141098,
+   "o_orderkey": 565574,
+   "o_orderdate": {
+    "$date": "1995-09-24T00:00:00Z"
+   },
+   "o_totalprice": 430986.69
+  },
+  {
+   "sum_qty": 304.0,
+   "c_name": "Customer#000093392",
+   "c_custkey": 93392,
+   "o_orderkey": 5200102,
+   "o_orderdate": {
+    "$date": "1997-01-22T00:00:00Z"
+   },
+   "o_totalprice": 425487.51
+  },
+  {
+   "sum_qty": 302.0,
+   "c_name": "Customer#000015631",
+   "c_custkey": 15631,
+   "o_orderkey": 1845057,
+   "o_orderdate": {
+    "$date": "1994-05-12T00:00:00Z"
+   },
+   "o_totalprice": 419879.59
+  },
+  {
+   "sum_qty": 305.0,
+   "c_name": "Customer#000112987",
+   "c_custkey": 112987,
+   "o_orderkey": 4439686,
+   "o_orderdate": {
+    "$date": "1996-09-17T00:00:00Z"
+   },
+   "o_totalprice": 418161.49
+  },
+  {
+   "sum_qty": 304.0,
+   "c_name": "Customer#000012599",
+   "c_custkey": 12599,
+   "o_orderkey": 4259524,
+   "o_orderdate": {
+    "$date": "1998-02-12T00:00:00Z"
+   },
+   "o_totalprice": 415200.61
+  },
+  {
+   "sum_qty": 302.0,
+   "c_name": "Customer#000105410",
+   "c_custkey": 105410,
+   "o_orderkey": 4478371,
+   "o_orderdate": {
+    "$date": "1996-03-05T00:00:00Z"
+   },
+   "o_totalprice": 412754.51
+  },
+  {
+   "sum_qty": 302.0,
+   "c_name": "Customer#000149842",
+   "c_custkey": 149842,
+   "o_orderkey": 5156581,
+   "o_orderdate": {
+    "$date": "1994-05-30T00:00:00Z"
+   },
+   "o_totalprice": 411329.35
+  },
+  {
+   "sum_qty": 309.0,
+   "c_name": "Customer#000010129",
+   "c_custkey": 10129,
+   "o_orderkey": 5849444,
+   "o_orderdate": {
+    "$date": "1994-03-21T00:00:00Z"
+   },
+   "o_totalprice": 409129.85
+  },
+  {
+   "sum_qty": 305.0,
+   "c_name": "Customer#000069904",
+   "c_custkey": 69904,
+   "o_orderkey": 1742403,
+   "o_orderdate": {
+    "$date": "1996-10-19T00:00:00Z"
+   },
+   "o_totalprice": 408513.0
+  },
+  {
+   "sum_qty": 303.0,
+   "c_name": "Customer#000017746",
+   "c_custkey": 17746,
+   "o_orderkey": 6882,
+   "o_orderdate": {
+    "$date": "1997-04-09T00:00:00Z"
+   },
+   "o_totalprice": 408446.93
+  },
+  {
+   "sum_qty": 301.0,
+   "c_name": "Customer#000013072",
+   "c_custkey": 13072,
+   "o_orderkey": 1481925,
+   "o_orderdate": {
+    "$date": "1998-03-15T00:00:00Z"
+   },
+   "o_totalprice": 399195.47
+  },
+  {
+   "sum_qty": 305.0,
+   "c_name": "Customer#000082441",
+   "c_custkey": 82441,
+   "o_orderkey": 857959,
+   "o_orderdate": {
+    "$date": "1994-02-07T00:00:00Z"
+   },
+   "o_totalprice": 382579.74
+  },
+  {
+   "sum_qty": 302.0,
+   "c_name": "Customer#000088703",
+   "c_custkey": 88703,
+   "o_orderkey": 2995076,
+   "o_orderdate": {
+    "$date": "1994-01-30T00:00:00Z"
+   },
+   "o_totalprice": 363812.12
+  }
+ ],
+ "q18v2": [
+  {
+   "o_totalprice": 544089.09,
+   "o_orderdate": {
+    "$date": "1994-04-07T00:00:00Z"
+   },
+   "c_name": "Customer#000128120",
+   "c_custkey": 128120,
+   "o_orderkey": 4722021,
+   "sum_qty": 323.0
+  },
+  {
+   "o_totalprice": 525590.57,
+   "o_orderdate": {
+    "$date": "1997-12-26T00:00:00Z"
+   },
+   "c_name": "Customer#000108931",
+   "c_custkey": 108931,
+   "o_orderkey": 4576548,
+   "sum_qty": 295.0
+  },
+  {
+   "o_totalprice": 522644.48,
+   "o_orderdate": {
+    "$date": "1992-11-07T00:00:00Z"
+   },
+   "c_name": "Customer#000024049",
+   "c_custkey": 24049,
+   "o_orderkey": 3586919,
+   "sum_qty": 299.0
+  },
+  {
+   "o_totalprice": 511359.88,
+   "o_orderdate": {
+    "$date": "1992-10-08T00:00:00Z"
+   },
+   "c_name": "Customer#000051796",
+   "c_custkey": 51796,
+   "o_orderkey": 2185667,
+   "sum_qty": 286.0
+  },
+  {
+   "o_totalprice": 502742.76,
+   "o_orderdate": {
+    "$date": "1998-07-28T00:00:00Z"
+   },
+   "c_name": "Customer#000100159",
+   "c_custkey": 100159,
+   "o_orderkey": 1395745,
+   "sum_qty": 297.0
+  },
+  {
+   "o_totalprice": 500241.33,
+   "o_orderdate": {
+    "$date": "1993-07-28T00:00:00Z"
+   },
+   "c_name": "Customer#000015272",
+   "c_custkey": 15272,
+   "o_orderkey": 3883783,
+   "sum_qty": 302.0
+  },
+  {
+   "o_totalprice": 491096.9,
+   "o_orderdate": {
+    "$date": "1996-09-16T00:00:00Z"
+   },
+   "c_name": "Customer#000111926",
+   "c_custkey": 111926,
+   "o_orderkey": 2844870,
+   "sum_qty": 289.0
+  },
+  {
+   "o_totalprice": 489836.86,
+   "o_orderdate": {
+    "$date": "1994-06-12T00:00:00Z"
+   },
+   "c_name": "Customer#000125606",
+   "c_custkey": 125606,
+   "o_orderkey": 869154,
+   "sum_qty": 295.0
+  },
+  {
+   "o_totalprice": 487207.01,
+   "o_orderdate": {
+    "$date": "1997-04-01T00:00:00Z"
+   },
+   "c_name": "Customer#000141361",
+   "c_custkey": 141361,
+   "o_orderkey": 3233286,
+   "sum_qty": 259.0
+  },
+  {
+   "o_totalprice": 485141.38,
+   "o_orderdate": {
+    "$date": "1994-11-04T00:00:00Z"
+   },
+   "c_name": "Customer#000107590",
+   "c_custkey": 107590,
+   "o_orderkey": 4267751,
+   "sum_qty": 301.0
+  },
+  {
+   "o_totalprice": 482781.28,
+   "o_orderdate": {
+    "$date": "1998-03-26T00:00:00Z"
+   },
+   "c_name": "Customer#000015518",
+   "c_custkey": 15518,
+   "o_orderkey": 3456515,
+   "sum_qty": 299.0
+  },
+  {
+   "o_totalprice": 482259.74,
+   "o_orderdate": {
+    "$date": "1995-02-07T00:00:00Z"
+   },
+   "c_name": "Customer#000008482",
+   "c_custkey": 8482,
+   "o_orderkey": 4046689,
+   "sum_qty": 294.0
+  },
+  {
+   "o_totalprice": 479758.63,
+   "o_orderdate": {
+    "$date": "1993-01-30T00:00:00Z"
+   },
+   "c_name": "Customer#000142015",
+   "c_custkey": 142015,
+   "o_orderkey": 2841926,
+   "sum_qty": 295.0
+  },
+  {
+   "o_totalprice": 474185.37,
+   "o_orderdate": {
+    "$date": "1994-12-17T00:00:00Z"
+   },
+   "c_name": "Customer#000063994",
+   "c_custkey": 63994,
+   "o_orderkey": 809158,
+   "sum_qty": 294.0
+  },
+  {
+   "o_totalprice": 472981.82,
+   "o_orderdate": {
+    "$date": "1996-04-19T00:00:00Z"
+   },
+   "c_name": "Customer#000073999",
+   "c_custkey": 73999,
+   "o_orderkey": 3706788,
+   "sum_qty": 284.0
+  },
+  {
+   "o_totalprice": 472623.98,
+   "o_orderdate": {
+    "$date": "1997-06-04T00:00:00Z"
+   },
+   "c_name": "Customer#000052873",
+   "c_custkey": 52873,
+   "o_orderkey": 2894533,
+   "sum_qty": 277.0
+  },
+  {
+   "o_totalprice": 472440.55,
+   "o_orderdate": {
+    "$date": "1994-05-18T00:00:00Z"
+   },
+   "c_name": "Customer#000147289",
+   "c_custkey": 147289,
+   "o_orderkey": 101700,
+   "sum_qty": 281.0
+  },
+  {
+   "o_totalprice": 471103.34,
+   "o_orderdate": {
+    "$date": "1994-07-13T00:00:00Z"
+   },
+   "c_name": "Customer#000099611",
+   "c_custkey": 99611,
+   "o_orderkey": 3249508,
+   "sum_qty": 284.0
+  },
+  {
+   "o_totalprice": 470235.32,
+   "o_orderdate": {
+    "$date": "1993-12-09T00:00:00Z"
+   },
+   "c_name": "Customer#000076567",
+   "c_custkey": 76567,
+   "o_orderkey": 2235011,
+   "sum_qty": 281.0
+  },
+  {
+   "o_totalprice": 470062.63,
+   "o_orderdate": {
+    "$date": "1997-06-06T00:00:00Z"
+   },
+   "c_name": "Customer#000008011",
+   "c_custkey": 8011,
+   "o_orderkey": 330275,
+   "sum_qty": 270.0
+  },
+  {
+   "o_totalprice": 469630.44,
+   "o_orderdate": {
+    "$date": "1992-05-31T00:00:00Z"
+   },
+   "c_name": "Customer#000148885",
+   "c_custkey": 148885,
+   "o_orderkey": 2942469,
+   "sum_qty": 313.0
+  },
+  {
+   "o_totalprice": 468469.75,
+   "o_orderdate": {
+    "$date": "1993-12-13T00:00:00Z"
+   },
+   "c_name": "Customer#000140866",
+   "c_custkey": 140866,
+   "o_orderkey": 509539,
+   "sum_qty": 291.0
+  },
+  {
+   "o_totalprice": 468451.35,
+   "o_orderdate": {
+    "$date": "1997-09-27T00:00:00Z"
+   },
+   "c_name": "Customer#000021529",
+   "c_custkey": 21529,
+   "o_orderkey": 4248583,
+   "sum_qty": 272.0
+  },
+  {
+   "o_totalprice": 466840.78,
+   "o_orderdate": {
+    "$date": "1993-04-30T00:00:00Z"
+   },
+   "c_name": "Customer#000059272",
+   "c_custkey": 59272,
+   "o_orderkey": 2224069,
+   "sum_qty": 298.0
+  },
+  {
+   "o_totalprice": 466421.17,
+   "o_orderdate": {
+    "$date": "1994-09-03T00:00:00Z"
+   },
+   "c_name": "Customer#000083332",
+   "c_custkey": 83332,
+   "o_orderkey": 1063685,
+   "sum_qty": 290.0
+  },
+  {
+   "o_totalprice": 465841.48,
+   "o_orderdate": {
+    "$date": "1993-12-06T00:00:00Z"
+   },
+   "c_name": "Customer#000103721",
+   "c_custkey": 103721,
+   "o_orderkey": 2831680,
+   "sum_qty": 286.0
+  },
+  {
+   "o_totalprice": 465610.95,
+   "o_orderdate": {
+    "$date": "1997-01-31T00:00:00Z"
+   },
+   "c_name": "Customer#000148348",
+   "c_custkey": 148348,
+   "o_orderkey": 5797411,
+   "sum_qty": 275.0
+  },
+  {
+   "o_totalprice": 464937.87,
+   "o_orderdate": {
+    "$date": "1997-05-09T00:00:00Z"
+   },
+   "c_name": "Customer#000099926",
+   "c_custkey": 99926,
+   "o_orderkey": 5951777,
+   "sum_qty": 272.0
+  },
+  {
+   "o_totalprice": 464569.2,
+   "o_orderdate": {
+    "$date": "1992-01-01T00:00:00Z"
+   },
+   "c_name": "Customer#000023122",
+   "c_custkey": 23122,
+   "o_orderkey": 1186308,
+   "sum_qty": 271.0
+  },
+  {
+   "o_totalprice": 463788.23,
+   "o_orderdate": {
+    "$date": "1997-07-05T00:00:00Z"
+   },
+   "c_name": "Customer#000109411",
+   "c_custkey": 109411,
+   "o_orderkey": 3058433,
+   "sum_qty": 276.0
+  },
+  {
+   "o_totalprice": 462660.96,
+   "o_orderdate": {
+    "$date": "1996-08-10T00:00:00Z"
+   },
+   "c_name": "Customer#000088306",
+   "c_custkey": 88306,
+   "o_orderkey": 2005890,
+   "sum_qty": 282.0
+  },
+  {
+   "o_totalprice": 462492.46,
+   "o_orderdate": {
+    "$date": "1996-01-24T00:00:00Z"
+   },
+   "c_name": "Customer#000036742",
+   "c_custkey": 36742,
+   "o_orderkey": 5637766,
+   "sum_qty": 266.0
+  },
+  {
+   "o_totalprice": 461388.85,
+   "o_orderdate": {
+    "$date": "1996-06-27T00:00:00Z"
+   },
+   "c_name": "Customer#000123217",
+   "c_custkey": 123217,
+   "o_orderkey": 5092357,
+   "sum_qty": 292.0
+  },
+  {
+   "o_totalprice": 461282.73,
+   "o_orderdate": {
+    "$date": "1996-05-31T00:00:00Z"
+   },
+   "c_name": "Customer#000136573",
+   "c_custkey": 136573,
+   "o_orderkey": 2761378,
+   "sum_qty": 301.0
+  },
+  {
+   "o_totalprice": 461199.77,
+   "o_orderdate": {
+    "$date": "1992-01-14T00:00:00Z"
+   },
+   "c_name": "Customer#000039796",
+   "c_custkey": 39796,
+   "o_orderkey": 280129,
+   "sum_qty": 240.0
+  },
+  {
+   "o_totalprice": 461120.37,
+   "o_orderdate": {
+    "$date": "1992-02-03T00:00:00Z"
+   },
+   "c_name": "Customer#000134857",
+   "c_custkey": 134857,
+   "o_orderkey": 273348,
+   "sum_qty": 271.0
+  },
+  {
+   "o_totalprice": 460249.42,
+   "o_orderdate": {
+    "$date": "1995-05-07T00:00:00Z"
+   },
+   "c_name": "Customer#000090025",
+   "c_custkey": 90025,
+   "o_orderkey": 1452996,
+   "sum_qty": 265.0
+  },
+  {
+   "o_totalprice": 460145.31,
+   "o_orderdate": {
+    "$date": "1992-09-03T00:00:00Z"
+   },
+   "c_name": "Customer#000022747",
+   "c_custkey": 22747,
+   "o_orderkey": 5290594,
+   "sum_qty": 273.0
+  },
+  {
+   "o_totalprice": 460118.47,
+   "o_orderdate": {
+    "$date": "1993-02-28T00:00:00Z"
+   },
+   "c_name": "Customer#000095069",
+   "c_custkey": 95069,
+   "o_orderkey": 291941,
+   "sum_qty": 278.0
+  },
+  {
+   "o_totalprice": 459817.38,
+   "o_orderdate": {
+    "$date": "1996-05-25T00:00:00Z"
+   },
+   "c_name": "Customer#000077521",
+   "c_custkey": 77521,
+   "o_orderkey": 2350561,
+   "sum_qty": 275.0
+  },
+  {
+   "o_totalprice": 459630.78,
+   "o_orderdate": {
+    "$date": "1993-03-03T00:00:00Z"
+   },
+   "c_name": "Customer#000050386",
+   "c_custkey": 50386,
+   "o_orderkey": 1642179,
+   "sum_qty": 299.0
+  },
+  {
+   "o_totalprice": 459091.65,
+   "o_orderdate": {
+    "$date": "1994-11-19T00:00:00Z"
+   },
+   "c_name": "Customer#000095293",
+   "c_custkey": 95293,
+   "o_orderkey": 5042721,
+   "sum_qty": 294.0
+  },
+  {
+   "o_totalprice": 459046.79,
+   "o_orderdate": {
+    "$date": "1996-02-07T00:00:00Z"
+   },
+   "c_name": "Customer#000086290",
+   "c_custkey": 86290,
+   "o_orderkey": 5219719,
+   "sum_qty": 282.0
+  },
+  {
+   "o_totalprice": 458743.46,
+   "o_orderdate": {
+    "$date": "1993-09-24T00:00:00Z"
+   },
+   "c_name": "Customer#000060245",
+   "c_custkey": 60245,
+   "o_orderkey": 5325251,
+   "sum_qty": 259.0
+  },
+  {
+   "o_totalprice": 458423.05,
+   "o_orderdate": {
+    "$date": "1994-04-03T00:00:00Z"
+   },
+   "c_name": "Customer#000115840",
+   "c_custkey": 115840,
+   "o_orderkey": 3726885,
+   "sum_qty": 267.0
+  },
+  {
+   "o_totalprice": 458391.39,
+   "o_orderdate": {
+    "$date": "1997-07-04T00:00:00Z"
+   },
+   "c_name": "Customer#000055415",
+   "c_custkey": 55415,
+   "o_orderkey": 5380005,
+   "sum_qty": 241.0
+  },
+  {
+   "o_totalprice": 456957.66,
+   "o_orderdate": {
+    "$date": "1994-03-26T00:00:00Z"
+   },
+   "c_name": "Customer#000128062",
+   "c_custkey": 128062,
+   "o_orderkey": 2875525,
+   "sum_qty": 267.0
+  },
+  {
+   "o_totalprice": 456878.93,
+   "o_orderdate": {
+    "$date": "1992-03-10T00:00:00Z"
+   },
+   "c_name": "Customer#000023785",
+   "c_custkey": 23785,
+   "o_orderkey": 172391,
+   "sum_qty": 273.0
+  },
+  {
+   "o_totalprice": 456815.92,
+   "o_orderdate": {
+    "$date": "1996-06-20T00:00:00Z"
+   },
+   "c_name": "Customer#000117919",
+   "c_custkey": 117919,
+   "o_orderkey": 2869152,
+   "sum_qty": 317.0
+  },
+  {
+   "o_totalprice": 456705.21,
+   "o_orderdate": {
+    "$date": "1993-07-16T00:00:00Z"
+   },
+   "c_name": "Customer#000091004",
+   "c_custkey": 91004,
+   "o_orderkey": 2919554,
+   "sum_qty": 275.0
+  },
+  {
+   "o_totalprice": 456183.27,
+   "o_orderdate": {
+    "$date": "1993-06-24T00:00:00Z"
+   },
+   "c_name": "Customer#000074572",
+   "c_custkey": 74572,
+   "o_orderkey": 942978,
+   "sum_qty": 277.0
+  },
+  {
+   "o_totalprice": 455941.09,
+   "o_orderdate": {
+    "$date": "1998-05-22T00:00:00Z"
+   },
+   "c_name": "Customer#000027095",
+   "c_custkey": 27095,
+   "o_orderkey": 462788,
+   "sum_qty": 272.0
+  },
+  {
+   "o_totalprice": 455782.95,
+   "o_orderdate": {
+    "$date": "1992-10-20T00:00:00Z"
+   },
+   "c_name": "Customer#000030161",
+   "c_custkey": 30161,
+   "o_orderkey": 3083462,
+   "sum_qty": 264.0
+  },
+  {
+   "o_totalprice": 455714.84,
+   "o_orderdate": {
+    "$date": "1998-07-12T00:00:00Z"
+   },
+   "c_name": "Customer#000005938",
+   "c_custkey": 5938,
+   "o_orderkey": 3033378,
+   "sum_qty": 298.0
+  },
+  {
+   "o_totalprice": 455582.74,
+   "o_orderdate": {
+    "$date": "1996-02-22T00:00:00Z"
+   },
+   "c_name": "Customer#000137554",
+   "c_custkey": 137554,
+   "o_orderkey": 5247169,
+   "sum_qty": 271.0
+  },
+  {
+   "o_totalprice": 455464.61,
+   "o_orderdate": {
+    "$date": "1992-02-08T00:00:00Z"
+   },
+   "c_name": "Customer#000145234",
+   "c_custkey": 145234,
+   "o_orderkey": 824384,
+   "sum_qty": 282.0
+  },
+  {
+   "o_totalprice": 455143.29,
+   "o_orderdate": {
+    "$date": "1996-10-23T00:00:00Z"
+   },
+   "c_name": "Customer#000042665",
+   "c_custkey": 42665,
+   "o_orderkey": 1344772,
+   "sum_qty": 289.0
+  },
+  {
+   "o_totalprice": 455066.81,
+   "o_orderdate": {
+    "$date": "1992-04-12T00:00:00Z"
+   },
+   "c_name": "Customer#000051509",
+   "c_custkey": 51509,
+   "o_orderkey": 2769248,
+   "sum_qty": 276.0
+  },
+  {
+   "o_totalprice": 454578.42,
+   "o_orderdate": {
+    "$date": "1994-12-22T00:00:00Z"
+   },
+   "c_name": "Customer#000043708",
+   "c_custkey": 43708,
+   "o_orderkey": 4329223,
+   "sum_qty": 244.0
+  },
+  {
+   "o_totalprice": 454465.63,
+   "o_orderdate": {
+    "$date": "1994-03-27T00:00:00Z"
+   },
+   "c_name": "Customer#000131482",
+   "c_custkey": 131482,
+   "o_orderkey": 1406914,
+   "sum_qty": 262.0
+  },
+  {
+   "o_totalprice": 453681.48,
+   "o_orderdate": {
+    "$date": "1996-09-26T00:00:00Z"
+   },
+   "c_name": "Customer#000117496",
+   "c_custkey": 117496,
+   "o_orderkey": 5610209,
+   "sum_qty": 256.0
+  },
+  {
+   "o_totalprice": 453436.16,
+   "o_orderdate": {
+    "$date": "1992-08-07T00:00:00Z"
+   },
+   "c_name": "Customer#000066098",
+   "c_custkey": 66098,
+   "o_orderkey": 5007490,
+   "sum_qty": 304.0
+  },
+  {
+   "o_totalprice": 453198.1,
+   "o_orderdate": {
+    "$date": "1995-10-04T00:00:00Z"
+   },
+   "c_name": "Customer#000109156",
+   "c_custkey": 109156,
+   "o_orderkey": 1232449,
+   "sum_qty": 250.0
+  },
+  {
+   "o_totalprice": 452708.15,
+   "o_orderdate": {
+    "$date": "1993-07-21T00:00:00Z"
+   },
+   "c_name": "Customer#000052384",
+   "c_custkey": 52384,
+   "o_orderkey": 4217668,
+   "sum_qty": 276.0
+  },
+  {
+   "o_totalprice": 452527.04,
+   "o_orderdate": {
+    "$date": "1992-04-19T00:00:00Z"
+   },
+   "c_name": "Customer#000120922",
+   "c_custkey": 120922,
+   "o_orderkey": 2639430,
+   "sum_qty": 287.0
+  },
+  {
+   "o_totalprice": 452388.8,
+   "o_orderdate": {
+    "$date": "1994-12-19T00:00:00Z"
+   },
+   "c_name": "Customer#000014471",
+   "c_custkey": 14471,
+   "o_orderkey": 469733,
+   "sum_qty": 297.0
+  },
+  {
+   "o_totalprice": 452235.32,
+   "o_orderdate": {
+    "$date": "1993-08-05T00:00:00Z"
+   },
+   "c_name": "Customer#000080078",
+   "c_custkey": 80078,
+   "o_orderkey": 5474977,
+   "sum_qty": 286.0
+  },
+  {
+   "o_totalprice": 452069.81,
+   "o_orderdate": {
+    "$date": "1993-05-17T00:00:00Z"
+   },
+   "c_name": "Customer#000125776",
+   "c_custkey": 125776,
+   "o_orderkey": 790534,
+   "sum_qty": 271.0
+  },
+  {
+   "o_totalprice": 451987.99,
+   "o_orderdate": {
+    "$date": "1998-05-26T00:00:00Z"
+   },
+   "c_name": "Customer#000042982",
+   "c_custkey": 42982,
+   "o_orderkey": 5422311,
+   "sum_qty": 287.0
+  },
+  {
+   "o_totalprice": 451901.36,
+   "o_orderdate": {
+    "$date": "1994-03-28T00:00:00Z"
+   },
+   "c_name": "Customer#000069326",
+   "c_custkey": 69326,
+   "o_orderkey": 632996,
+   "sum_qty": 277.0
+  },
+  {
+   "o_totalprice": 451753.55,
+   "o_orderdate": {
+    "$date": "1994-01-16T00:00:00Z"
+   },
+   "c_name": "Customer#000038773",
+   "c_custkey": 38773,
+   "o_orderkey": 2334433,
+   "sum_qty": 249.0
+  },
+  {
+   "o_totalprice": 451723.0,
+   "o_orderdate": {
+    "$date": "1998-02-01T00:00:00Z"
+   },
+   "c_name": "Customer#000119966",
+   "c_custkey": 119966,
+   "o_orderkey": 2699520,
+   "sum_qty": 282.0
+  },
+  {
+   "o_totalprice": 450189.38,
+   "o_orderdate": {
+    "$date": "1995-02-23T00:00:00Z"
+   },
+   "c_name": "Customer#000019063",
+   "c_custkey": 19063,
+   "o_orderkey": 1310209,
+   "sum_qty": 278.0
+  },
+  {
+   "o_totalprice": 449746.22,
+   "o_orderdate": {
+    "$date": "1998-01-30T00:00:00Z"
+   },
+   "c_name": "Customer#000094663",
+   "c_custkey": 94663,
+   "o_orderkey": 601696,
+   "sum_qty": 274.0
+  },
+  {
+   "o_totalprice": 449725.35,
+   "o_orderdate": {
+    "$date": "1998-01-16T00:00:00Z"
+   },
+   "c_name": "Customer#000085918",
+   "c_custkey": 85918,
+   "o_orderkey": 2098983,
+   "sum_qty": 270.0
+  },
+  {
+   "o_totalprice": 449342.92,
+   "o_orderdate": {
+    "$date": "1993-06-17T00:00:00Z"
+   },
+   "c_name": "Customer#000032143",
+   "c_custkey": 32143,
+   "o_orderkey": 470436,
+   "sum_qty": 261.0
+  },
+  {
+   "o_totalprice": 447288.34,
+   "o_orderdate": {
+    "$date": "1993-01-23T00:00:00Z"
+   },
+   "c_name": "Customer#000104321",
+   "c_custkey": 104321,
+   "o_orderkey": 1652645,
+   "sum_qty": 272.0
+  },
+  {
+   "o_totalprice": 447034.52,
+   "o_orderdate": {
+    "$date": "1995-06-16T00:00:00Z"
+   },
+   "c_name": "Customer#000110239",
+   "c_custkey": 110239,
+   "o_orderkey": 4653283,
+   "sum_qty": 278.0
+  },
+  {
+   "o_totalprice": 446697.68,
+   "o_orderdate": {
+    "$date": "1995-02-09T00:00:00Z"
+   },
+   "c_name": "Customer#000142297",
+   "c_custkey": 142297,
+   "o_orderkey": 301315,
+   "sum_qty": 250.0
+  },
+  {
+   "o_totalprice": 446378.28,
+   "o_orderdate": {
+    "$date": "1993-11-17T00:00:00Z"
+   },
+   "c_name": "Customer#000056764",
+   "c_custkey": 56764,
+   "o_orderkey": 371271,
+   "sum_qty": 282.0
+  },
+  {
+   "o_totalprice": 446355.49,
+   "o_orderdate": {
+    "$date": "1996-07-22T00:00:00Z"
+   },
+   "c_name": "Customer#000025745",
+   "c_custkey": 25745,
+   "o_orderkey": 5663200,
+   "sum_qty": 263.0
+  },
+  {
+   "o_totalprice": 446344.78,
+   "o_orderdate": {
+    "$date": "1992-11-19T00:00:00Z"
+   },
+   "c_name": "Customer#000110636",
+   "c_custkey": 110636,
+   "o_orderkey": 884066,
+   "sum_qty": 270.0
+  },
+  {
+   "o_totalprice": 446277.3,
+   "o_orderdate": {
+    "$date": "1996-07-13T00:00:00Z"
+   },
+   "c_name": "Customer#000082952",
+   "c_custkey": 82952,
+   "o_orderkey": 4748834,
+   "sum_qty": 291.0
+  },
+  {
+   "o_totalprice": 446146.97,
+   "o_orderdate": {
+    "$date": "1992-12-28T00:00:00Z"
+   },
+   "c_name": "Customer#000111949",
+   "c_custkey": 111949,
+   "o_orderkey": 611203,
+   "sum_qty": 272.0
+  },
+  {
+   "o_totalprice": 445769.65,
+   "o_orderdate": {
+    "$date": "1994-06-22T00:00:00Z"
+   },
+   "c_name": "Customer#000087097",
+   "c_custkey": 87097,
+   "o_orderkey": 3116512,
+   "sum_qty": 270.0
+  },
+  {
+   "o_totalprice": 444734.98,
+   "o_orderdate": {
+    "$date": "1992-03-11T00:00:00Z"
+   },
+   "c_name": "Customer#000128087",
+   "c_custkey": 128087,
+   "o_orderkey": 5884640,
+   "sum_qty": 271.0
+  },
+  {
+   "o_totalprice": 444706.02,
+   "o_orderdate": {
+    "$date": "1996-12-08T00:00:00Z"
+   },
+   "c_name": "Customer#000110228",
+   "c_custkey": 110228,
+   "o_orderkey": 3968004,
+   "sum_qty": 269.0
+  },
+  {
+   "o_totalprice": 444581.53,
+   "o_orderdate": {
+    "$date": "1997-03-15T00:00:00Z"
+   },
+   "c_name": "Customer#000021920",
+   "c_custkey": 21920,
+   "o_orderkey": 5583110,
+   "sum_qty": 250.0
+  },
+  {
+   "o_totalprice": 444201.56,
+   "o_orderdate": {
+    "$date": "1995-04-28T00:00:00Z"
+   },
+   "c_name": "Customer#000099698",
+   "c_custkey": 99698,
+   "o_orderkey": 4928515,
+   "sum_qty": 276.0
+  },
+  {
+   "o_totalprice": 444159.28,
+   "o_orderdate": {
+    "$date": "1997-12-23T00:00:00Z"
+   },
+   "c_name": "Customer#000107990",
+   "c_custkey": 107990,
+   "o_orderkey": 5258978,
+   "sum_qty": 265.0
+  },
+  {
+   "o_totalprice": 443398.36,
+   "o_orderdate": {
+    "$date": "1995-06-26T00:00:00Z"
+   },
+   "c_name": "Customer#000057883",
+   "c_custkey": 57883,
+   "o_orderkey": 2174146,
+   "sum_qty": 277.0
+  },
+  {
+   "o_totalprice": 443059.9,
+   "o_orderdate": {
+    "$date": "1994-03-01T00:00:00Z"
+   },
+   "c_name": "Customer#000070511",
+   "c_custkey": 70511,
+   "o_orderkey": 220354,
+   "sum_qty": 267.0
+  },
+  {
+   "o_totalprice": 442973.14,
+   "o_orderdate": {
+    "$date": "1997-10-31T00:00:00Z"
+   },
+   "c_name": "Customer#000018805",
+   "c_custkey": 18805,
+   "o_orderkey": 1264517,
+   "sum_qty": 274.0
+  },
+  {
+   "o_totalprice": 442751.52,
+   "o_orderdate": {
+    "$date": "1992-10-06T00:00:00Z"
+   },
+   "c_name": "Customer#000032689",
+   "c_custkey": 32689,
+   "o_orderkey": 5720199,
+   "sum_qty": 299.0
+  },
+  {
+   "o_totalprice": 442635.47,
+   "o_orderdate": {
+    "$date": "1995-06-25T00:00:00Z"
+   },
+   "c_name": "Customer#000044486",
+   "c_custkey": 44486,
+   "o_orderkey": 5873442,
+   "sum_qty": 287.0
+  },
+  {
+   "o_totalprice": 442551.11,
+   "o_orderdate": {
+    "$date": "1994-07-01T00:00:00Z"
+   },
+   "c_name": "Customer#000016768",
+   "c_custkey": 16768,
+   "o_orderkey": 1831463,
+   "sum_qty": 282.0
+  },
+  {
+   "o_totalprice": 442524.96,
+   "o_orderdate": {
+    "$date": "1994-11-23T00:00:00Z"
+   },
+   "c_name": "Customer#000043882",
+   "c_custkey": 43882,
+   "o_orderkey": 2867748,
+   "sum_qty": 264.0
+  },
+  {
+   "o_totalprice": 442381.93,
+   "o_orderdate": {
+    "$date": "1997-10-19T00:00:00Z"
+   },
+   "c_name": "Customer#000131983",
+   "c_custkey": 131983,
+   "o_orderkey": 4237602,
+   "sum_qty": 293.0
+  },
+  {
+   "o_totalprice": 442355.16,
+   "o_orderdate": {
+    "$date": "1992-10-11T00:00:00Z"
+   },
+   "c_name": "Customer#000040070",
+   "c_custkey": 40070,
+   "o_orderkey": 2051552,
+   "sum_qty": 250.0
+  },
+  {
+   "o_totalprice": 441538.71,
+   "o_orderdate": {
+    "$date": "1994-01-17T00:00:00Z"
+   },
+   "c_name": "Customer#000111619",
+   "c_custkey": 111619,
+   "o_orderkey": 2523108,
+   "sum_qty": 261.0
+  }
+ ],
+ "q1": [
+  {
+   "_id": {
+    "l_returnflag": "A",
+    "l_linestatus": "F"
+   },
+   "sum_qty": 137545.0,
+   "sum_base_price": 205474240.24,
+   "sum_disc_price": 195226351.4457,
+   "sum_charge": 203041374.229737,
+   "avg_qty": 25.372624976941523,
+   "avg_price": 37903.38318391441,
+   "avg_disc": 0.05000922339051836,
+   "count_order": 5421
+  },
+  {
+   "_id": {
+    "l_returnflag": "R",
+    "l_linestatus": "F"
+   },
+   "sum_qty": 138452.0,
+   "sum_base_price": 206379657.27,
+   "sum_disc_price": 196002787.7812,
+   "sum_charge": 203818272.360132,
+   "avg_qty": 25.544649446494464,
+   "avg_price": 38077.427540590405,
+   "avg_disc": 0.05048339483394834,
+   "count_order": 5420
+  }
+ ],
+ "q1v2": [
+  {
+   "sum_qty": 37734107.0,
+   "sum_base_price": 56586554400.73,
+   "sum_disc_price": 53758257134.87,
+   "sum_charge": 55909065222.82769,
+   "avg_qty": 25.522005853257337,
+   "avg_price": 38273.129734621674,
+   "avg_disc": 0.049985295838397614,
+   "count_order": 1478493,
+   "l_returnflag": "A",
+   "l_linestatus": "F"
+  },
+  {
+   "sum_qty": 991417.0,
+   "sum_base_price": 1487504710.38,
+   "sum_disc_price": 1413082168.0541,
+   "sum_charge": 1469649223.194375,
+   "avg_qty": 25.516471920522985,
+   "avg_price": 38284.4677608483,
+   "avg_disc": 0.0500934266742163,
+   "count_order": 38854,
+   "l_returnflag": "N",
+   "l_linestatus": "F"
+  },
+  {
+   "sum_qty": 74476040.0,
+   "sum_base_price": 111701729697.74,
+   "sum_disc_price": 106118230307.60559,
+   "sum_charge": 110367043872.49701,
+   "avg_qty": 25.50222676958499,
+   "avg_price": 38249.11798890827,
+   "avg_disc": 0.049996586053704085,
+   "count_order": 2920374,
+   "l_returnflag": "N",
+   "l_linestatus": "O"
+  },
+  {
+   "sum_qty": 37719753.0,
+   "sum_base_price": 56568041380.9,
+   "sum_disc_price": 53741292684.604,
+   "sum_charge": 55889619119.83193,
+   "avg_qty": 25.50579361269077,
+   "avg_price": 38250.85462609966,
+   "avg_disc": 0.05000940583012706,
+   "count_order": 1478870,
+   "l_returnflag": "R",
+   "l_linestatus": "F"
+  }
+ ],
+ "q1v3": [
+  {
+   "sum_qty": 837079.0,
+   "sum_base_price": 1257158162.11,
+   "sum_disc_price": 1194491688.9280999,
+   "sum_charge": 1242432486.7326021,
+   "avg_qty": 25.471776770227915,
+   "avg_price": 38254.51608526306,
+   "avg_disc": 0.049799774822748985,
+   "count_order": 32863,
+   "l_shipmode": "AIR"
+  },
+  {
+   "sum_qty": 835818.0,
+   "sum_base_price": 1257090519.14,
+   "sum_disc_price": 1194411040.7461,
+   "sum_charge": 1242576672.854226,
+   "avg_qty": 25.58678748545889,
+   "avg_price": 38483.14820118778,
+   "avg_disc": 0.05003183738443642,
+   "count_order": 32666,
+   "l_shipmode": "FOB"
+  },
+  {
+   "sum_qty": 831826.0,
+   "sum_base_price": 1245733472.89,
+   "sum_disc_price": 1183159898.7251,
+   "sum_charge": 1230411111.617429,
+   "avg_qty": 25.393064289639174,
+   "avg_price": 38028.37392056902,
+   "avg_disc": 0.050232614933756636,
+   "count_order": 32758,
+   "l_shipmode": "MAIL"
+  },
+  {
+   "sum_qty": 824788.0,
+   "sum_base_price": 1237648719.81,
+   "sum_disc_price": 1175596545.9471,
+   "sum_charge": 1222833104.233501,
+   "avg_qty": 25.41406298145067,
+   "avg_price": 38135.475436309855,
+   "avg_disc": 0.05007425895113084,
+   "count_order": 32454,
+   "l_shipmode": "RAIL"
+  },
+  {
+   "sum_qty": 844235.0,
+   "sum_base_price": 1267025799.5,
+   "sum_disc_price": 1203610760.2969,
+   "sum_charge": 1251449542.879133,
+   "avg_qty": 25.525639475116407,
+   "avg_price": 38308.81657797666,
+   "avg_disc": 0.05014573380903429,
+   "count_order": 33074,
+   "l_shipmode": "REG AIR"
+  },
+  {
+   "sum_qty": 839633.0,
+   "sum_base_price": 1259448157.58,
+   "sum_disc_price": 1196196704.0733,
+   "sum_charge": 1244272972.316245,
+   "avg_qty": 25.43571644956074,
+   "avg_price": 38153.53400727052,
+   "avg_disc": 0.050119963647379584,
+   "count_order": 33010,
+   "l_shipmode": "SHIP"
+  },
+  {
+   "sum_qty": 850900.0,
+   "sum_base_price": 1274207408.68,
+   "sum_disc_price": 1210219805.4666,
+   "sum_charge": 1258649301.67043,
+   "avg_qty": 25.634923025939205,
+   "avg_price": 38387.83504594342,
+   "avg_disc": 0.05025878950381105,
+   "count_order": 33193,
+   "l_shipmode": "TRUCK"
+  }
+ ],
+ "q22": [
+  {
+   "_id": "10",
+   "numcust": 883,
+   "totacctbal": 6611074.25
+  },
+  {
+   "_id": "15",
+   "numcust": 897,
+   "totacctbal": 6722433.33
+  },
+  {
+   "_id": "17",
+   "numcust": 863,
+   "totacctbal": 6470565.7
+  },
+  {
+   "_id": "21",
+   "numcust": 956,
+   "totacctbal": 7240827.75
+  },
+  {
+   "_id": "22",
+   "numcust": 894,
+   "totacctbal": 6636740.03
+  },
+  {
+   "_id": "25",
+   "numcust": 878,
+   "totacctbal": 6516753.23
+  },
+  {
+   "_id": "30",
+   "numcust": 910,
+   "totacctbal": 6813438.36
+  }
+ ],
+ "q22v2": [
+  {
+   "numcust": 883,
+   "totacctbal": 6611074.25,
+   "cntrycode": "10"
+  },
+  {
+   "numcust": 897,
+   "totacctbal": 6722433.33,
+   "cntrycode": "15"
+  },
+  {
+   "numcust": 863,
+   "totacctbal": 6470565.7,
+   "cntrycode": "17"
+  },
+  {
+   "numcust": 956,
+   "totacctbal": 7240827.75,
+   "cntrycode": "21"
+  },
+  {
+   "numcust": 894,
+   "totacctbal": 6636740.03,
+   "cntrycode": "22"
+  },
+  {
+   "numcust": 878,
+   "totacctbal": 6516753.23,
+   "cntrycode": "25"
+  },
+  {
+   "numcust": 910,
+   "totacctbal": 6813438.36,
+   "cntrycode": "30"
+  }
+ ],
+ "q3v1": [
+  {
+   "_id": {
+    "l_orderkey": 1186308,
+    "o_orderdate": {
+     "$date": "1992-01-01T00:00:00Z"
+    },
+    "o_shippriority": 0
+   },
+   "revenue": 438359.7255
+  },
+  {
+   "_id": {
+    "l_orderkey": 5902817,
+    "o_orderdate": {
+     "$date": "1992-01-01T00:00:00Z"
+    },
+    "o_shippriority": 0
+   },
+   "revenue": 360281.3186
+  },
+  {
+   "_id": {
+    "l_orderkey": 1185794,
+    "o_orderdate": {
+     "$date": "1992-01-01T00:00:00Z"
+    },
+    "o_shippriority": 0
+   },
+   "revenue": 347801.1774
+  },
+  {
+   "_id": {
+    "l_orderkey": 857472,
+    "o_orderdate": {
+     "$date": "1992-01-01T00:00:00Z"
+    },
+    "o_shippriority": 0
+   },
+   "revenue": 334686.87080000003
+  },
+  {
+   "_id": {
+    "l_orderkey": 1913443,
+    "o_orderdate": {
+     "$date": "1992-01-01T00:00:00Z"
+    },
+    "o_shippriority": 0
+   },
+   "revenue": 325957.5854
+  },
+  {
+   "_id": {
+    "l_orderkey": 339300,
+    "o_orderdate": {
+     "$date": "1992-01-01T00:00:00Z"
+    },
+    "o_shippriority": 0
+   },
+   "revenue": 303769.556
+  },
+  {
+   "_id": {
+    "l_orderkey": 721893,
+    "o_orderdate": {
+     "$date": "1992-01-01T00:00:00Z"
+    },
+    "o_shippriority": 0
+   },
+   "revenue": 290580.4612
+  },
+  {
+   "_id": {
+    "l_orderkey": 302497,
+    "o_orderdate": {
+     "$date": "1992-01-01T00:00:00Z"
+    },
+    "o_shippriority": 0
+   },
+   "revenue": 280071.19700000004
+  },
+  {
+   "_id": {
+    "l_orderkey": 5316032,
+    "o_orderdate": {
+     "$date": "1992-01-01T00:00:00Z"
+    },
+    "o_shippriority": 0
+   },
+   "revenue": 273059.6747
+  },
+  {
+   "_id": {
+    "l_orderkey": 1794374,
+    "o_orderdate": {
+     "$date": "1992-01-01T00:00:00Z"
+    },
+    "o_shippriority": 0
+   },
+   "revenue": 271413.47829999996
+  }
+ ],
+ "q3v2": [
+  {
+   "_id": {
+    "l_orderkey": 1186308,
+    "o_orderdate": {
+     "$date": "1992-01-01T00:00:00Z"
+    },
+    "o_shippriority": 0
+   },
+   "revenue": 438359.7255
+  },
+  {
+   "_id": {
+    "l_orderkey": 5902817,
+    "o_orderdate": {
+     "$date": "1992-01-01T00:00:00Z"
+    },
+    "o_shippriority": 0
+   },
+   "revenue": 360281.3186
+  },
+  {
+   "_id": {
+    "l_orderkey": 1185794,
+    "o_orderdate": {
+     "$date": "1992-01-01T00:00:00Z"
+    },
+    "o_shippriority": 0
+   },
+   "revenue": 347801.1774
+  },
+  {
+   "_id": {
+    "l_orderkey": 857472,
+    "o_orderdate": {
+     "$date": "1992-01-01T00:00:00Z"
+    },
+    "o_shippriority": 0
+   },
+   "revenue": 334686.87080000003
+  },
+  {
+   "_id": {
+    "l_orderkey": 1913443,
+    "o_orderdate": {
+     "$date": "1992-01-01T00:00:00Z"
+    },
+    "o_shippriority": 0
+   },
+   "revenue": 325957.5854
+  },
+  {
+   "_id": {
+    "l_orderkey": 339300,
+    "o_orderdate": {
+     "$date": "1992-01-01T00:00:00Z"
+    },
+    "o_shippriority": 0
+   },
+   "revenue": 303769.556
+  },
+  {
+   "_id": {
+    "l_orderkey": 721893,
+    "o_orderdate": {
+     "$date": "1992-01-01T00:00:00Z"
+    },
+    "o_shippriority": 0
+   },
+   "revenue": 290580.4612
+  },
+  {
+   "_id": {
+    "l_orderkey": 302497,
+    "o_orderdate": {
+     "$date": "1992-01-01T00:00:00Z"
+    },
+    "o_shippriority": 0
+   },
+   "revenue": 280071.19700000004
+  },
+  {
+   "_id": {
+    "l_orderkey": 5316032,
+    "o_orderdate": {
+     "$date": "1992-01-01T00:00:00Z"
+    },
+    "o_shippriority": 0
+   },
+   "revenue": 273059.6747
+  },
+  {
+   "_id": {
+    "l_orderkey": 1794374,
+    "o_orderdate": {
+     "$date": "1992-01-01T00:00:00Z"
+    },
+    "o_shippriority": 0
+   },
+   "revenue": 271413.47829999996
+  }
+ ],
+ "q3v4": [
+  {
+   "revenue": 405838.69889999996,
+   "l_orderkey": 3459808,
+   "o_orderdate": {
+    "$date": "1995-03-04T00:00:00Z"
+   },
+   "o_shippriority": 0
+  },
+  {
+   "revenue": 384537.9359,
+   "l_orderkey": 1188320,
+   "o_orderdate": {
+    "$date": "1995-03-09T00:00:00Z"
+   },
+   "o_shippriority": 0
+  },
+  {
+   "revenue": 378673.0558,
+   "l_orderkey": 2435712,
+   "o_orderdate": {
+    "$date": "1995-02-26T00:00:00Z"
+   },
+   "o_shippriority": 0
+  },
+  {
+   "revenue": 378376.7952,
+   "l_orderkey": 4878020,
+   "o_orderdate": {
+    "$date": "1995-03-12T00:00:00Z"
+   },
+   "o_shippriority": 0
+  },
+  {
+   "revenue": 375153.9215,
+   "l_orderkey": 5521732,
+   "o_orderdate": {
+    "$date": "1995-03-13T00:00:00Z"
+   },
+   "o_shippriority": 0
+  },
+  {
+   "revenue": 373133.3094,
+   "l_orderkey": 2628192,
+   "o_orderdate": {
+    "$date": "1995-02-22T00:00:00Z"
+   },
+   "o_shippriority": 0
+  },
+  {
+   "revenue": 371407.4595,
+   "l_orderkey": 993600,
+   "o_orderdate": {
+    "$date": "1995-03-05T00:00:00Z"
+   },
+   "o_shippriority": 0
+  },
+  {
+   "revenue": 367371.1452,
+   "l_orderkey": 2300070,
+   "o_orderdate": {
+    "$date": "1995-03-13T00:00:00Z"
+   },
+   "o_shippriority": 0
+  },
+  {
+   "revenue": 365967.4424,
+   "l_orderkey": 1166660,
+   "o_orderdate": {
+    "$date": "1995-02-27T00:00:00Z"
+   },
+   "o_shippriority": 0
+  },
+  {
+   "revenue": 365184.4922,
+   "l_orderkey": 1083941,
+   "o_orderdate": {
+    "$date": "1995-02-21T00:00:00Z"
+   },
+   "o_shippriority": 0
+  }
+ ],
+ "q3v5": [
+  {
+   "revenue": 350549.0789,
+   "l_orderkey": 4463334,
+   "o_orderdate": {
+    "$date": "1995-03-14T00:00:00Z"
+   },
+   "o_shippriority": 0
+  },
+  {
+   "revenue": 337349.8889,
+   "l_orderkey": 754912,
+   "o_orderdate": {
+    "$date": "1995-02-14T00:00:00Z"
+   },
+   "o_shippriority": 0
+  },
+  {
+   "revenue": 336896.6323,
+   "l_orderkey": 3328709,
+   "o_orderdate": {
+    "$date": "1995-03-09T00:00:00Z"
+   },
+   "o_shippriority": 0
+  },
+  {
+   "revenue": 329213.9977,
+   "l_orderkey": 1586850,
+   "o_orderdate": {
+    "$date": "1995-03-10T00:00:00Z"
+   },
+   "o_shippriority": 0
+  },
+  {
+   "revenue": 325488.0979,
+   "l_orderkey": 4225253,
+   "o_orderdate": {
+    "$date": "1995-02-28T00:00:00Z"
+   },
+   "o_shippriority": 0
+  },
+  {
+   "revenue": 317585.0749,
+   "l_orderkey": 1881824,
+   "o_orderdate": {
+    "$date": "1995-01-27T00:00:00Z"
+   },
+   "o_shippriority": 0
+  },
+  {
+   "revenue": 317181.99319999997,
+   "l_orderkey": 1708417,
+   "o_orderdate": {
+    "$date": "1995-03-05T00:00:00Z"
+   },
+   "o_shippriority": 0
+  },
+  {
+   "revenue": 304232.9069,
+   "l_orderkey": 3194598,
+   "o_orderdate": {
+    "$date": "1995-03-05T00:00:00Z"
+   },
+   "o_shippriority": 0
+  },
+  {
+   "revenue": 303848.6412,
+   "l_orderkey": 1616518,
+   "o_orderdate": {
+    "$date": "1995-02-25T00:00:00Z"
+   },
+   "o_shippriority": 0
+  },
+  {
+   "revenue": 303709.6736,
+   "l_orderkey": 3721319,
+   "o_orderdate": {
+    "$date": "1995-02-10T00:00:00Z"
+   },
+   "o_shippriority": 0
+  }
+ ],
+ "q4": [
+  {
+   "_id": "1-URGENT",
+   "order_count": 10372
+  },
+  {
+   "_id": "2-HIGH",
+   "order_count": 10413
+  },
+  {
+   "_id": "3-MEDIUM",
+   "order_count": 10421
+  },
+  {
+   "_id": "4-NOT SPECIFIED",
+   "order_count": 10529
+  },
+  {
+   "_id": "5-LOW",
+   "order_count": 10267
+  }
+ ],
+ "q4v2": [
+  {
+   "order_count": 10594,
+   "o_orderpriority": "1-URGENT"
+  },
+  {
+   "order_count": 10476,
+   "o_orderpriority": "2-HIGH"
+  }
+ ],
+ "q4v3": [
+  {
+   "order_count": 277,
+   "o_orderpriority": "1-URGENT"
+  },
+  {
+   "order_count": 259,
+   "o_orderpriority": "2-HIGH"
+  },
+  {
+   "order_count": 287,
+   "o_orderpriority": "3-MEDIUM"
+  },
+  {
+   "order_count": 267,
+   "o_orderpriority": "4-NOT SPECIFIED"
+  },
+  {
+   "order_count": 300,
+   "o_orderpriority": "5-LOW"
+  }
+ ],
+ "q4v4": [
+  {
+   "order_count": 14402,
+   "o_orderpriority": "1-URGENT"
+  },
+  {
+   "order_count": 14374,
+   "o_orderpriority": "2-HIGH"
+  },
+  {
+   "order_count": 14325,
+   "o_orderpriority": "3-MEDIUM"
+  },
+  {
+   "order_count": 14280,
+   "o_orderpriority": "4-NOT SPECIFIED"
+  },
+  {
+   "order_count": 14461,
+   "o_orderpriority": "5-LOW"
+  }
+ ],
+ "q6": [
+  {
+   "revenue": 123141078.2283
+  }
+ ]
+}

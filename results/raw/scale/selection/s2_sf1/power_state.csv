@@ -1,0 +1,25 @@
+step,finished,at_start,at_end,valid
+configuration:aa_r1,2026-12-11 19:49:38,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,yes
+configuration:set06_r1,2026-12-11 20:18:33,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,yes
+configuration:set07_r1,2026-12-11 20:48:45,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,yes
+configuration:set08_r1,2026-12-11 21:18:26,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,yes
+configuration:set09_r1,2026-12-11 21:47:40,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,yes
+configuration:set12_r1,2026-12-12 01:28:01,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,yes
+configuration:set13_r1,2026-12-12 01:55:29,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,yes
+configuration:all_r1,2026-12-12 02:24:04,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,yes
+configuration:aa_r2,2026-12-12 02:50:49,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,yes
+configuration:set06_r2,2026-12-12 03:18:44,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,yes
+configuration:set07_r2,2026-12-12 03:46:24,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,yes
+configuration:set08_r2,2026-12-12 04:14:23,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,yes
+configuration:set09_r2,2026-12-12 04:41:37,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,yes
+configuration:set12_r2,2026-12-12 05:08:41,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,yes
+configuration:set13_r2,2026-12-12 05:36:01,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,yes
+configuration:all_r2,2026-12-12 06:04:38,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,yes
+configuration:aa_r3,2026-12-12 06:31:30,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,yes
+configuration:set06_r3,2026-12-12 06:59:27,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,yes
+configuration:set07_r3,2026-12-12 07:27:06,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,yes
+configuration:set08_r3,2026-12-12 07:55:08,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,yes
+configuration:set09_r3,2026-12-12 08:22:22,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,yes
+configuration:set12_r3,2026-12-12 08:49:25,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,yes
+configuration:set13_r3,2026-12-12 09:16:44,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,yes
+configuration:all_r3,2026-12-12 09:45:23,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in,yes

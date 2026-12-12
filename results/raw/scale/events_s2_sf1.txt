@@ -1,0 +1,85 @@
+Events during the S2 scale factor 1 run (hand-written record, not tool output)
+==============================================================================
+
+Run started 2026-12-11 18:14:36 (harness/run_scale.py --design s2 --sf 1
+--root results/raw/scale). Measured rounds started 19:22:52.
+
+2026-12-11, about 20:55 to 20:58: another program opened for a short time
+-------------------------------------------------------------------------
+- Reported by the user at about 20:58: the Antigravity IDE was opened "for a
+  second" and closed again. The exact time was not recorded.
+- Run in progress: set08_r1 (started 20:48:45, after config_set07_r1.csv was
+  written).
+- Checked at 20:58:59: no Antigravity process running; the pipeline process
+  was alive; the error log was empty.
+- Decision: the run is kept as measured and is not repeated. The frozen
+  protocol makes a run invalid only when the power state changes, and it did
+  not. The A/A control of each round shows the noise level.
+- The user also said at about 20:50 that light browser use would start.
+
+2026-12-11, about 20:20 to 21:20: timings disturbed by other use of the laptop
+------------------------------------------------------------------------------
+- The user said afterwards that other Claude Code sessions (another
+  assignment) and a browser were in use during the evening.
+- Seen in the stored runs: noise of the even-weight total is 20.37 s in
+  set07_r1 (20:18 to 20:48) and 9.35 s in set08_r1 (20:48 to 21:18), against
+  1.32 s (aa_r1), 2.95 s (set06_r1) and 3.57 s (set09_r1).
+- Largest single effects: q13 base runs of set07_r1 were 40.4, 34.7, 28.8,
+  26.9, 27.2 s (SD 5.85 s); q12 with set07 has SD 7.83 s; q13 in set08_r1 has
+  SD 3.41 s (base) and 2.44 s (with set).
+- The base total also rises through the round: 130.7, 135.2, 138.3, 136.3,
+  141.0 s.
+- No result check failed and every power-state row is valid.
+- Decision: all five runs are kept as measured; nothing is repeated or
+  removed. Totals use the median of five timed runs.
+
+2026-12-11 22:07:40: run stopped at the user's request (laptop to be closed)
+----------------------------------------------------------------------------
+- Stopped: the driver, selectors/validate.py and the run in progress
+  (set12_r1, started 21:47:40, nothing written).
+- Stored for round 1: aa, set06, set07, set08, set09. Still to run in round 1:
+  set12, set13, all. Rounds 2 and 3 not started.
+- Database put back to the base configuration with measure.to_base and
+  checked: only _id and the two base lookup indexes; no operation in progress.
+- Round 1 will therefore be measured in two sittings. Each run measures its
+  own base total (paired, hidden indexes), so runs are comparable across
+  sittings; the A/A run of round 1 belongs to the first sitting.
+
+2026-12-11 22:19 to 2026-12-12 00:57: laptop shut down, run resumed
+-------------------------------------------------------------------
+- The user shut the laptop down at 22:19:17 (system log) and started it again
+  at 00:45:45. The shutdown closed the MongoDB server without a clean exit;
+  it was idle and the database had been at base since 22:07:40.
+- MongoDB started again at 00:53:06 with the same config file (4 GB cache);
+  WiredTiger recovery finished without an error.
+- Checked at 00:53:16: document counts, indexes and validators of all six
+  databases equal the snapshot taken after the SF 0.3 run.
+- A game (Roblox) was open from 00:49 until about 00:56; the run was not
+  started until it was closed.
+- Pre-start checks at 00:56:50: Turbo, charger in, no other pipeline process.
+- Run started again at 00:57:08 with the same command. It ran the warm pass
+  (cache was cold after the restart), skipped the finished steps and the five
+  stored runs, and began set12_r1 at 00:59:37.
+- The MongoDB server process is therefore a different one for the runs after
+  this point than for aa, set06, set07, set08 and set09 of round 1.
+
+2026-12-12 09:45:23: run finished; note on round 1
+--------------------------------------------------
+- 24 configuration runs (3 complete rounds of A/A, six sets, build-all),
+  40,219 s in total, 1,676 s per run. No result check failed; all 24
+  power-state rows are valid (Turbo, charger in).
+- Round 1 was measured in two sittings: aa, set06, set07, set08, set09 on
+  11 Dec 19:23 to 21:47; set12, set13, all on 12 Dec 00:59 to 02:24, after
+  the MongoDB restart.
+- Round 1 is noisier than rounds 2 and 3. Noise of the even-weight total (s):
+  round 1: aa 1.32, set06 2.95, set07 20.37, set08 9.35, set09 3.57,
+  set12 8.27, set13 7.87, all 1.48; rounds 2 and 3: 0.67 to 1.96 in every run.
+- Largest effect on a result: set12 saves -0.03 s in round 1 against 7.36 s
+  and 6.99 s in rounds 2 and 3, so its mean is 4.77 s with SD 4.17 s.
+  set08 saves +1.49 s in round 1 against -1.66 s and -1.28 s.
+- Whether the laptop was in use between 00:59 and 01:55 on 12 Dec is not
+  known.
+- Decision: all three rounds are kept as measured; nothing is repeated or
+  removed. The frozen protocol has no rule that removes a noisy run.
+- Database checked at 09:47: counts, indexes and validators of all six
+  databases equal the snapshot; tpch_s2_sf1 is at the base configuration.

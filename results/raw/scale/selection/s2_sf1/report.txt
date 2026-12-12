@@ -1,0 +1,70 @@
+candidates: 17, total size 574509056 bytes
+budgets (bytes): 25% = 143627264, 50% = 287254528, 75% = 430881792
+
+noise filter: 32 (query, index) pairs count with their signed saving
+pairs with |delta_s| > 0.1 s set to 0: 0
+
+gap to exact in model saving, % (naive greedy / greedy), by share:
+  optimistic even: 10%: 30.68 / 30.68; 20%: 0.00 / 0.00; 25%: 23.85 / 9.00; 30%: 22.26 / 3.35; 40%: 14.59 / 8.23; 50%: 5.20 / 10.73; 60%: 3.97 / 3.93; 70%: 9.72 / 7.77; 75%: 9.54 / 2.40; 80%: 10.77 / 1.84; 90%: 1.87 / 0.48
+  optimistic skewed: 10%: 1.40 / 0.30; 20%: 6.72 / 6.67; 25%: 6.63 / 0.16; 30%: 8.65 / 2.10; 40%: 6.75 / 2.67; 50%: 1.10 / 1.10; 60%: 6.12 / 5.70; 70%: 8.87 / 8.27; 75%: 9.02 / 1.16; 80%: 9.56 / 1.38; 90%: 0.57 / 0.57
+  harm_aware even: 10%: 25.27 / 25.27; 20%: 0.00 / 0.00; 25%: 0.00 / 0.00; 30%: 0.00 / 0.00; 40%: 2.20 / 0.00; 50%: 7.44 / 6.11; 60%: 18.20 / 0.00; 70%: 3.63 / 0.00; 75%: 1.16 / 0.00; 80%: 3.24 / 0.00; 90%: 3.24 / 0.00
+  harm_aware skewed: 10%: 0.00 / 0.00; 20%: 7.12 / 7.12; 25%: 0.00 / 0.00; 30%: 14.78 / 0.00; 40%: 10.04 / 1.15; 50%: 1.64 / 1.64; 60%: 8.84 / 0.94; 70%: 11.24 / 3.71; 75%: 12.50 / 1.40; 80%: 13.56 / 1.62; 90%: 1.37 / 0.41
+
+shares at which the methods do not all choose the same set:
+  optimistic even: 10% (sweep), 25%, 30% (sweep), 40% (sweep), 50%, 60% (sweep), 70% (sweep), 75%, 80% (sweep), 90% (sweep)
+  optimistic skewed: 10% (sweep), 20% (sweep), 25%, 30% (sweep), 40% (sweep), 50%, 60% (sweep), 70% (sweep), 75%, 80% (sweep), 90% (sweep)
+  harm_aware even: 10% (sweep), 40% (sweep), 50%, 60% (sweep), 70% (sweep), 75%, 80% (sweep), 90% (sweep)
+  harm_aware skewed: 20% (sweep), 30% (sweep), 40% (sweep), 50%, 60% (sweep), 70% (sweep), 75%, 80% (sweep), 90% (sweep)
+
+shares that give the same set (per method):
+  optimistic even naive_greedy: none
+  optimistic even greedy: none
+  optimistic even exact: none
+  optimistic skewed naive_greedy: none
+  optimistic skewed greedy: none
+  optimistic skewed exact: none
+  harm_aware even naive_greedy: 80%=90%
+  harm_aware even greedy: 75%=80%=90%
+  harm_aware even exact: 75%=80%=90%
+  harm_aware skewed naive_greedy: 70%=75%=80%
+  harm_aware skewed greedy: none
+  harm_aware skewed exact: none
+
+distinct sets among the deployed selections: 21 (of 36 selections)
+
+exact, optimistic against harm_aware (indexes only one of them chooses):
+  even 10%: only optimistic: combine_match_l_shipdate_idx | only harm_aware: combine_match_l_linestatus_l_shipdate_idx
+  even 20%: only optimistic: combine_match_l_shipdate_idx, combine_match_o_orderpriority_idx | only harm_aware: combine_match_l_returnflag_l_receiptdate_idx
+  even 25%: only optimistic: combine_match_l_shipdate_l_discount_l_quantity_idx, combine_match_o_clerk_idx | only harm_aware: combine_match_c_mktsegment_c_acctbal_idx, combine_match_l_receiptdate_l_commitdate_idx
+  even 30%: only optimistic: combine_match_l_shipdate_l_discount_l_quantity_idx, combine_match_o_orderpriority_idx | only harm_aware: combine_match_l_receiptdate_l_commitdate_idx
+  even 40%: only optimistic: combine_match_l_shipdate_l_discount_l_quantity_idx, combine_match_o_orderpriority_idx | only harm_aware: combine_match_c_mktsegment_c_acctbal_idx, combine_match_o_orderpriority_o_orderdate_idx, combine_match_o_orderstatus_o_orderdate_idx, combine_sort_o_totalprice_o_orderdate_idx
+  even 50%: only optimistic: combine_match_c_mktsegment_c_acctbal_idx, combine_match_l_shipdate_l_discount_l_quantity_idx, combine_match_o_orderstatus_o_orderdate_idx, combine_sort_o_totalprice_o_orderdate_idx | only harm_aware: combine_match_l_shipmode_l_receiptdate_l_commitdate_l_shipdate_idx, combine_match_o_orderpriority_idx
+  even 60%: only optimistic: combine_match_l_shipdate_l_discount_l_quantity_idx, combine_match_o_orderpriority_idx | only harm_aware: combine_match_c_mktsegment_c_acctbal_idx, combine_match_o_clerk_idx, combine_match_o_orderstatus_o_orderdate_idx, combine_sort_o_totalprice_o_orderdate_idx
+  even 70%: only optimistic: combine_match_l_shipdate_l_discount_l_quantity_idx, combine_match_o_orderpriority_idx, combine_match_o_orderpriority_o_orderdate_idx | only harm_aware: combine_match_l_returnflag_l_receiptdate_idx, combine_sort_o_totalprice_o_orderdate_idx
+  even 75%: only optimistic: combine_match_l_shipdate_l_discount_l_quantity_idx | only harm_aware: combine_match_l_returnflag_l_receiptdate_idx
+  even 80%: only optimistic: combine_match_l_shipdate_l_discount_l_quantity_idx | only harm_aware: combine_match_o_orderpriority_o_orderdate_idx
+  even 90%: only optimistic: combine_match_l_shipdate_l_discount_l_quantity_idx | only harm_aware: -
+  skewed 10%: only optimistic: combine_match_l_shipdate_idx | only harm_aware: combine_match_c_mktsegment_c_acctbal_idx, combine_match_o_orderdate_idx, combine_match_o_orderstatus_o_orderdate_idx
+  skewed 20%: only optimistic: - | only harm_aware: -
+  skewed 25%: only optimistic: combine_match_l_linestatus_l_shipdate_idx, combine_match_l_shipdate_l_discount_l_quantity_idx | only harm_aware: combine_match_l_returnflag_l_receiptdate_idx, combine_match_l_shipdate_idx, combine_match_o_orderstatus_o_orderdate_idx
+  skewed 30%: only optimistic: combine_match_l_returnflag_l_receiptdate_idx, combine_match_l_shipdate_l_discount_l_quantity_idx | only harm_aware: combine_match_l_receiptdate_l_commitdate_idx, combine_match_l_shipdate_idx
+  skewed 40%: only optimistic: combine_match_o_orderpriority_idx | only harm_aware: combine_match_c_mktsegment_c_acctbal_idx
+  skewed 50%: only optimistic: - | only harm_aware: -
+  skewed 60%: only optimistic: - | only harm_aware: -
+  skewed 70%: only optimistic: combine_match_o_orderpriority_idx | only harm_aware: -
+  skewed 75%: only optimistic: combine_match_l_returnflag_l_receiptdate_idx, combine_match_o_orderpriority_idx | only harm_aware: combine_match_o_orderpriority_o_orderdate_idx, combine_sort_o_totalprice_o_orderdate_idx
+  skewed 80%: only optimistic: - | only harm_aware: -
+  skewed 90%: only optimistic: - | only harm_aware: -
+
+indexes harm_aware never chooses (any method, share, weights): 3
+  combine_match_c_acctbal_idx
+  combine_match_c_mktsegment_idx
+  combine_match_c_nationkey_c_acctbal_idx
+
+time to select, ms (min / median / max over all selections):
+  naive_greedy: 0.263 / 0.345 / 0.629
+  greedy: 0.744 / 2.280 / 3.807
+  exact: 4.647 / 12.280 / 82.100
+  CP-SAT's own time: 3.411 / 11.029 / 80.739; status OPTIMAL in 44 of 44
+
+enumeration check: exact equals the best of 131072 subsets in 44 of 44 cases
