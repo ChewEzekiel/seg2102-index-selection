@@ -10,7 +10,7 @@ named next to it. Every table value is recomputed from the raw files by
 
 | Run | Design, SF | Dates | Raw files |
 |---|---|---|---|
-| Baseline, benefit matrix, selections, measured check (shares 25, 50, 75; both weight mixes) | S2 and S3, 0.1 | before 11 Dec 2026 | `results/raw/measurement/`, `results/raw/selection/` |
+| Baseline, benefit matrix, selections, measured check (shares 25, 50, 75; both weight mixes) | S2 and S3, 0.1 | 10 Dec 2026, and 11 Dec 2026 until 07:00 | `results/raw/measurement/`, `results/raw/selection/` |
 | Integrity and access control | S2 and S3 | before 11 Dec 2026 | `results/raw/security/` |
 | Baseline, matrix, selections, measured check (50% share, even weights) | S2, 0.3 | 11 Dec 2026 | `results/raw/scale/` |
 | Same | S2, 1 | 11 and 12 Dec 2026 | `results/raw/scale/` |

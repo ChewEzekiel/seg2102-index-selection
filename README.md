@@ -258,8 +258,8 @@ Times are from the study machine.
 
    - Output in `..\rerun\selection\s2_sf0_1\`: `validation.csv`, `validation_report.txt`.
 
-8. Write cost of whole sets (about 3 minutes at SF 0.1, about 27 minutes for S2 at SF 1). Needs
-   the DuckDB file from step 1 and the selection from step 6.
+8. Write cost of whole sets (S2 at SF 0.1: 231 s; S2 at SF 1 with `--weights even`: 2,377 s,
+   about 40 minutes). Needs the DuckDB file from step 1 and the selection from step 6.
 
    ```
    python harness/write_cost_sets.py --design s2 --sf 0.1 --root ..\rerun
@@ -287,7 +287,8 @@ Times are from the study machine.
     Run each `mongod` line in its own terminal. Expected: every operation `as_expected = yes`
     (25 operations: 13 completed, 12 denied with code 13).
 
-11. Larger scale factors in one command (load first with `loader/load_tpch.py --sf 0.3`).
+11. Larger scale factors in one command (load first with
+    `python loader/load_tpch.py --sf 0.3 --design s2`).
     Baseline 222 s, matrix 923 s, 27 runs of about 456 s at SF 0.3. Baseline 788 s, matrix
     3,146 s, 24 runs of about 1,676 s at SF 1 (about 11 hours of timing).
 
@@ -314,7 +315,7 @@ Times are from the study machine.
 | Document counts | Every time in seconds, build times |
 | Candidate indexes: 19 per design, 17 selectable in S2, 18 in S3 | The benefit matrix |
 | Every result check `ok`, and the answer check | Wall times, `power_state.csv` |
-| CP-SAT `OPTIMAL`, enumeration check equal | Index sizes on disk (can differ slightly between builds) |
+| CP-SAT `OPTIMAL`, enumeration check equal | Index sizes on disk (can differ between builds) |
 | Integrity: 100 of 100 rejected, 100 of 100 accepted | The chosen sets and their labels (`set01`, ...) |
 | Access control: 25 of 25 | |
 
@@ -325,6 +326,8 @@ Times are from the study machine.
   `run_scale.py` accepts `--uri` but uses it only for its own warm pass.
 - On another port, do their steps by hand, in this order: `measure.py`, `benefit_matrix.py`,
   `run_selection.py`, one `run_configuration.py` call per label, then `validate.py --no-run`.
+- Labels to run for `--shares 50 --weights even`: every row of `deployed_sets.csv` whose
+  `stands_for` cell contains `/even/50/`, plus the row `all`.
 - `--root` may be relative; the tools resolve it against the current folder.
 - The `indexes` column of `deployed_sets.csv` holds index names separated by `;` with no spaces.
   `run_configuration.py --indexes` takes them as separate arguments.
@@ -365,7 +368,7 @@ python selectors/validate.py --design s2 --sf 0.1 --root ..\rerun --shares 50 --
 | `selectors/run_selection.py`, `validate.py` | `results/raw/selection/<design>_sf<tag>/` | `--root` |
 | `harness/write_cost_sets.py` | `results/raw/write_cost/<design>_sf<tag>/` | `--root` |
 | `harness/run_scale.py` | `ROOT/measurement`, `ROOT/selection` | `--root` (required) |
-| `selectors/selection_time.py` | `results/raw/selection_time/` | `--out` (refuses an existing folder) |
+| `selectors/selection_time.py` | `results/raw/selection_time/` | `--out` (it refuses an existing folder, so without `--out` it stops and rewrites nothing) |
 | `harness/hidden_check.py`, `noise_check.py`, `additivity.py`, `write_cost.py` | `results/raw/measurement/<design>_sf<tag>/` | none (fixed folder) |
 | `selectors/visible_overhead.py` | `results/raw/selection/<design>_sf<tag>/` | none (fixed folder) |
 | `security/apply_validators.py`, `integrity_check.py`, `access_check.py` | `results/raw/security/` | none (fixed folder) |
@@ -446,16 +449,16 @@ Followed from a fresh clone of this repository on 12 Dec 2026, on the machine of
 |---|---|---|
 | Setup | Steps 1 to 3 with the `venv` variant, `npm ci` | The conda variant, other operating systems |
 | Level A | Steps 1 to 7 | Step 8 (selection time) |
-| Level B | Steps 1 to 6 for S2 at SF 0.1, each with `--uri mongodb://localhost:27018` | Steps 8 to 13, S3, SF 0.3, SF 1 |
+| Level B | Steps 1 to 6 for S2 at SF 0.1; steps 1 to 5 each with `--uri mongodb://localhost:27018` (step 6 does not connect) | Steps 8 to 13, S3, SF 0.3, SF 1 |
 | Measured check | One round by the route of "Another port or host": A/A control, the sets chosen at the 50% budget with even weights, build-all (7 runs of about 150 s), then `validate.py --no-run` | `validate.py` without `--no-run` and `run_scale.py`, because they do not pass `--uri` on |
 
 ## Tags
 
 | Tag | Commit | Meaning |
 |---|---|---|
-| `pre-experiments` | `3331297` | State before the experiment runs of 11 and 12 Dec 2026. Files that existed then were not changed by those runs. |
-| `v1-frozen` | `9926e5d` | Code and parameters (`config.yaml`) frozen before those runs. |
-| `v1.0-paper` | `git rev-parse v1.0-paper` | State cited in the paper: the frozen code and results, plus this README, the notices, the tables and the figures. |
+| `pre-experiments` | `3331297` | State before the scale, write-cost and selection-time runs (after 11 Dec 2026 14:22, until 12 Dec 2026). Holds the SF 0.1 runs (10 Dec, and 11 Dec until 07:00). Files that existed then were not changed by the later runs. |
+| `v1-frozen` | `9926e5d` | Code and parameters (`config.yaml`) frozen before the scale, write-cost and selection-time runs. |
+| `v1.0-paper` | `a5e3c17` | State cited in the paper: the frozen code and results, plus this README, the notices, the tables and the figures. Documentation corrections after it: `git log v1.0-paper..main`. |
 
 ## Documentation
 
