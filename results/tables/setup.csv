@@ -1,0 +1,62 @@
+group,parameter,value,source
+environment,OS,Windows 11 Home (build 10.0.26200),docs/setup.md
+environment,CPU,AMD Ryzen 5 7535HS,docs/setup.md
+environment,RAM,24 GB nominal (23.3 GB usable),docs/setup.md
+environment,MongoDB Community Server,"9.0.8, standalone, WiredTiger cache 4 GB",docs/setup.md
+environment,mongosh,2.14.1,docs/setup.md
+environment,Node.js,24.19.0,docs/setup.md
+environment,mongodb-auto-index,1.1.0,docs/setup.md
+environment,Python,3.12.16 (conda env seg2102),docs/setup.md
+environment,pymongo,4.20.1,docs/setup.md
+environment,duckdb,2.0.1,docs/setup.md
+environment,ortools,9.15.6755,docs/setup.md
+environment,pandas,3.1.1,docs/setup.md
+environment,matplotlib,3.11.2,docs/setup.md
+environment,Git,2.53.0.windows.3,docs/setup.md
+parameter,runs,5,config.yaml
+parameter,warmup,1,config.yaml
+parameter,batch_share,0.01,config.yaml
+parameter,output_root,results/raw/measurement,config.yaml
+parameter,rounds,3,config.yaml
+parameter,deployed_shares,"[25, 50, 75]",config.yaml
+parameter,sweep_shares,"[10, 20, 30, 40, 50, 60, 70, 80, 90]",config.yaml
+parameter,sensitivity_without,"['q12', 'q13', 'q22']",config.yaml
+parameter,noise_rule,abs(T0 - T) > 2 * sqrt(sd0^2 + sd^2),config.yaml
+parameter,real_rule,abs(mean saving) > largest abs(A/A saving) of the session,config.yaml
+parameter,real_rule_strict,abs(mean saving) - SD > largest abs(A/A saving) of the session,config.yaml
+parameter,retention_rule,"saving(set) / saving(build-all), only if the build-all saving is positive and real",config.yaml
+parameter,batch_rule,orders with o_orderkey % (1 / batch_share) = 0 with their line items; order key + 1000000000,config.yaml
+parameter,write_cost_share,50,config.yaml
+parameter,scale.shares,[50],config.yaml
+parameter,scale.weights,['even'],config.yaml
+parameter,scale.minimize_at,[0.3],config.yaml
+parameter,selection_time.repeats,30,config.yaml
+parameter,selection_time.share,50,config.yaml
+parameter,selection_time.seed,20261211,config.yaml
+parameter,selection_time.subset_sizes,"[4, 6, 8, 10, 12, 14, 16, 17]",config.yaml
+parameter,selection_time.subsets_per_size,20,config.yaml
+parameter,selection_time.synthetic_sizes,"[25, 50, 100, 200]",config.yaml
+parameter,selection_time.synthetic_per_size,20,config.yaml
+parameter,selection_time.synthetic_jitter,0.2,config.yaml
+parameter,selection_time.repeats_per_instance,5,config.yaml
+data,tpch_s2_sf0_1.customer documents,15000,results/raw/security/conformance.csv
+data,tpch_s2_sf0_1.orders documents,150000,results/raw/security/conformance.csv
+data,tpch_s2_sf0_1.lineitem documents,600572,results/raw/security/conformance.csv
+data,tpch_s2_sf0_3.customer documents,45000,results/raw/security/conformance.csv
+data,tpch_s2_sf0_3.orders documents,450000,results/raw/security/conformance.csv
+data,tpch_s2_sf0_3.lineitem documents,1800093,results/raw/security/conformance.csv
+data,tpch_s2_sf1.customer documents,150000,results/raw/security/conformance.csv
+data,tpch_s2_sf1.orders documents,1500000,results/raw/security/conformance.csv
+data,tpch_s2_sf1.lineitem documents,6001215,results/raw/security/conformance.csv
+data,tpch_s3_sf0_1.customer documents,15000,results/raw/security/conformance.csv
+data,tpch_s3_sf0_1.orders-lineitem documents,150000,results/raw/security/conformance.csv
+data,tpch_s3_sf0_3.customer documents,45000,results/raw/security/conformance.csv
+data,tpch_s3_sf0_3.orders-lineitem documents,450000,results/raw/security/conformance.csv
+data,tpch_s3_sf1.customer documents,150000,results/raw/security/conformance.csv
+data,tpch_s3_sf1.orders-lineitem documents,1500000,results/raw/security/conformance.csv
+workload,s2 queries,21,results/raw/measurement/s2_sf0_1/baseline.csv
+workload,s2 candidate indexes,17,results/raw/measurement/s2_sf0_1/candidates.csv
+workload,s2 size of all candidates at SF 0.1 (bytes),67153920,results/raw/measurement/s2_sf0_1/candidates.csv
+workload,s3 queries,21,results/raw/measurement/s3_sf0_1/baseline.csv
+workload,s3 candidate indexes,18,results/raw/measurement/s3_sf0_1/candidates.csv
+workload,s3 size of all candidates at SF 0.1 (bytes),64720896,results/raw/measurement/s3_sf0_1/candidates.csv
