@@ -54,7 +54,7 @@ environment active.
    ```
    conda create -n seg2102 python=3.12
    conda activate seg2102
-   pip install -r requirements.txt
+   python -m pip install -r requirements.txt
    ```
 
    Alternative without conda:
@@ -62,8 +62,14 @@ environment active.
    ```
    python -m venv .venv
    .venv\Scripts\Activate.ps1
-   pip install -r requirements.txt
+   python -m pip install -r requirements.txt
    ```
+
+   - Use `python -m pip`, not `pip`: `requirements.txt` pins pip itself, and plain `pip` stops
+     with `ERROR: To modify pip, please run ...` and installs nothing.
+   - If PowerShell refuses to run `Activate.ps1`, skip it and write `.venv\Scripts\python.exe`
+     in place of `python`.
+   - About 70 s.
 
 3. Node packages for the generator (installs `mongodb-auto-index` 1.1.0 from `package-lock.json`).
 
@@ -172,7 +178,7 @@ environment active.
    python -m ruff format --check .
    ```
 
-   Expected: `56 passed`.
+   Expected: `57 passed`.
 
 8. Not part of the quick level A: selection time. No database, about 20 minutes. It refuses an
    existing folder.
@@ -431,12 +437,25 @@ python selectors/validate.py --design s2 --sf 0.1 --root ..\rerun --shares 50 --
   `results/raw/b2_workload`.
 - `results/raw/scale/*.log` captures are git-ignored and not in the repository.
 
+## Reproduction check
+
+Followed from a fresh clone of this repository on 12 Dec 2026, on the machine of
+[docs/setup.md](docs/setup.md), with a new virtual environment and a second mongod on port 27018.
+
+| Part | Tested | Not tested |
+|---|---|---|
+| Setup | Steps 1 to 3 with the `venv` variant, `npm ci` | The conda variant, other operating systems |
+| Level A | Steps 1 to 7 | Step 8 (selection time) |
+| Level B | Steps 1 to 6 for S2 at SF 0.1, each with `--uri mongodb://localhost:27018` | Steps 8 to 13, S3, SF 0.3, SF 1 |
+| Measured check | One round by the route of "Another port or host": A/A control, the sets chosen at the 50% budget with even weights, build-all (7 runs of about 150 s), then `validate.py --no-run` | `validate.py` without `--no-run` and `run_scale.py`, because they do not pass `--uri` on |
+
 ## Tags
 
 | Tag | Commit | Meaning |
 |---|---|---|
 | `pre-experiments` | `3331297` | State before the experiment runs of 11 and 12 Dec 2026. Files that existed then were not changed by those runs. |
 | `v1-frozen` | `9926e5d` | Code and parameters (`config.yaml`) frozen before those runs. |
+| `v1.0-paper` | `git rev-parse v1.0-paper` | State cited in the paper: the frozen code and results, plus this README, the notices, the tables and the figures. |
 
 ## Documentation
 
