@@ -1,0 +1,7 @@
+configuration,rounds,n_indexes,size_bytes,docs,docs_per_s_mean,docs_per_s_sd,slowdown_pct_mean,slowdown_pct_sd,aa_max_abs_pct,above_aa,above_aa_strict
+none,3,0,0,1500,20882.2,652.9,0.000,0.000,5.343,,
+set04,3,6,18771968,1500,13500.0,141.1,54.681,4.452,5.343,yes,yes
+set05,3,6,18800640,1500,13583.7,125.9,53.708,3.412,5.343,yes,yes
+set06,3,7,22859776,1500,12820.0,126.8,62.906,5.670,5.343,yes,yes
+all,3,18,64720896,1500,6272.2,145.4,233.143,16.038,5.343,yes,yes
+none_again,3,0,0,1500,21273.0,152.4,-1.836,3.061,5.343,,
