@@ -2,7 +2,7 @@
 
 Source of truth: the 29 pipelines in `workloads/espona` (Espona et al., ADBIS 2023). Every field below
 is one those pipelines read. The loader still stores **all** TPC-H columns of the three tables, so the
-extended workload (B2) can filter on more fields without reloading.
+extended workload can filter on more fields without reloading.
 
 ## Databases
 
@@ -47,14 +47,15 @@ Decimal choice, double over Decimal128:
   and all literals (`37500`, `-10`, `0.0`) are plain numbers; both types would work.
 - Double is 8 bytes vs 16 for Decimal128, so index sizes (the memory budget) are not inflated by a
   type choice the paper does not make.
-- Cost: tiny rounding in sums. B3's result-hash check must round numeric results (e.g. to 2 decimals).
+- Cost: tiny rounding in sums. The result-hash check of the measurement harness must round numeric
+  results (e.g. to 2 decimals).
 
-## Known problems in the original pipelines (for B1.4 / B1.5)
+## Known problems in the original pipelines (for the smoke test and the date-literal fix)
 
 1. **String date literals (expected zero rows).** These compare a BSON date with the string
    `"ISODate('...')"` inside `$match`. Query comparison only matches within one BSON type, so nothing
    matches: `s2/tpch/q3v2`, `s2/tpch/q3v3`, `s2/tpch/q4`, `s3/tpch/q3v1`, `s3/tpch/q3v2`, `s3/tpch/q4`.
-   Confirm in B1.4.
+   Confirm in the smoke test (`harness/run_pipelines.py`).
 2. **`q5v2` filter never filters** (s2 and s3 pqe): `"cond": { "gt": [...] }` lacks the `$`, so the
    condition is an object literal, which is always true. Returns all orders, unlike q5v1.
 3. **`q13` regex is literal** (s2 and s3 tpch): `"$regex": "/.*express.*packages.*/"` is a string, so the
@@ -64,11 +65,11 @@ Decimal choice, double over Decimal128:
 5. `pqe/q4v1`, `q4v2`, `q4v3` are identical (same `$match` on `c_acctbal`).
 
 Problems 2-5 return rows, so they do not block the measurements; they are recorded, not fixed, unless
-B1.5 decides otherwise.
+the date-literal fix decides otherwise.
 
-## Note for B2
+## Note for the extended workload
 
 The planned extra queries Q5, Q7, Q14, Q19 need `supplier`, `nation`, `region` or `part`, which this
-layout (and the paper) does not load. Q10 needs `nation` only for `n_name`. B2 must either add those
-collections or use variants that stay within customer, orders and lineitem (e.g. Q6, Q10 without
-`n_name`, Q12/Q4/Q3 parameter variants, Q18).
+layout (and the paper) does not load. Q10 needs `nation` only for `n_name`. The extended workload
+must either add those collections or use variants that stay within customer, orders and lineitem
+(e.g. Q6, Q10 without `n_name`, Q12/Q4/Q3 parameter variants, Q18).

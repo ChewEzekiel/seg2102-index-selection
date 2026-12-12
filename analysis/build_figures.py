@@ -337,20 +337,16 @@ def scale_factor():
             mean, sd = percent(ref[sf, "build_all"])
             ax.text(
                 sf,
-                0.99 - 0.06 * i,
+                1.01 + 0.06 * i,
                 f"build-all at SF {sf:g}: {mean:.1f}% (SD {sd:.1f}%)",
                 transform=ax.get_xaxis_transform(),
                 ha="center",
-                va="top",
+                va="bottom",
                 fontsize="x-small",
-                bbox={
-                    "facecolor": "white",
-                    "edgecolor": "none",
-                    "alpha": 0.85,
-                    "pad": 1,
-                },
             )
     for ax in axes:
+        # same title height in all panels, with room for the text above the axes
+        ax.set_title(ax.get_title(), pad=6 + 9 * len(outside))
         ax.set_xlabel("Scale factor")
         ax.set_xticks(sfs)
         ax.set_xticklabels([f"{sf:g}" for sf in sfs])
@@ -378,15 +374,23 @@ def visible_overhead():
             )
             x = [int(r["visible_indexes"]) for r in mine]
             y = [float(r["slowdown_s"]) for r in mine]
-            ax.plot(x, y, color=colour, linestyle=line, label=f"{name} pass")
-            for xi, yi, r in zip(x, y, mine, strict=True):  # filled: above the noise
-                ax.plot(
-                    xi,
-                    yi,
-                    color=colour,
-                    marker=marker,
-                    markerfacecolor=colour if r["above_noise"] == "yes" else "white",
-                )
+            ax.plot(
+                x,
+                y,
+                color=colour,
+                linestyle=line,
+                marker=marker,
+                markerfacecolor="white",
+                label=f"{name} pass",
+            )
+            above = [r["above_noise"] == "yes" for r in mine]  # filled: above the noise
+            ax.plot(
+                [xi for xi, a in zip(x, above, strict=True) if a],
+                [yi for yi, a in zip(y, above, strict=True) if a],
+                color=colour,
+                marker=marker,
+                linestyle="none",
+            )
         ax.set_xticks(sorted({int(r["visible_indexes"]) for r in rows}))
     axes[0].set_ylabel("Slowdown (s)")
     for name, face in (
