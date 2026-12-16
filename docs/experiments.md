@@ -256,8 +256,12 @@ named next to it. Every table value is recomputed from the raw files by
 - Index sizes in the figures are in MiB (2^20 bytes); the tables give bytes.
 - Scatter figures use open markers of falling size: methods that chose the same set show as
   nested shapes.
-- `figures/scale_factor_s2`: y-axis limited to the range of the selected sets; build-all at SF 0.3
-  lies outside and is printed as text (value and SD from `o3_s2_scale.csv`).
+- `figures/scale_factor_s2`: y-axis limited to the range of the selected sets. Left panel: baseline
+  runs (sum of `median_s` in each `baseline.csv` under `results/raw/`, filled circles with line)
+  and measured-check sessions (`o3_s2_scale.csv`, open circles). Build-all is a star with its SD bar;
+  where mean plus or minus SD lies outside the y-axis (SF 0.3), each round is drawn as its own open
+  star (`saving_even_s` / `base_even_s` of `all_r1` to `all_r3` in `configurations.csv`), and a
+  round above the axis is marked by an arrow at the top edge with its value.
 
 ## 9. Commands
 

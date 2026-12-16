@@ -1,7 +1,8 @@
 """Draw every figure of the paper from the tables in results/tables/. Nothing is measured here.
 
 Reads only the CSV tables written by analysis/build_tables.py (checked against the raw files by
-analysis/check_tables.py) and writes each figure to figures/ as PNG and PDF.
+analysis/check_tables.py) and writes each figure to figures/ as PNG and PDF. The scale figure also
+reads the baseline totals and the single build-all rounds from results/raw/.
 
     python analysis/build_figures.py                      # all figures
     python analysis/build_figures.py selection_time       # only these
@@ -21,6 +22,7 @@ import matplotlib.pyplot as plt
 
 REPO = Path(__file__).resolve().parents[1]
 TABLES = REPO / "results/tables"
+RAW = REPO / "results/raw"
 MIB = 2**20
 # fixed order and fixed look: name in the legend, colour, marker, line style
 METHODS = {
@@ -54,6 +56,11 @@ plt.rcParams.update(
 
 def table(name):
     with (TABLES / f"{name}.csv").open(newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def raw(*path):
+    with RAW.joinpath(*path).open(newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
 
@@ -265,12 +272,35 @@ def scale_factor():
     sfs = sorted({float(r["sf"]) for r in rows})
     fig, axes = plt.subplots(1, 3, figsize=(7.16, 2.9), layout="constrained")
     ref = {(float(r["sf"]), r["method"]): r for r in rows if not r["model"]}
+
+    def raw_run(sf, kind, file):
+        """Rows of results/raw/[scale/]<kind>/s2_sf<sf>/<file> (SF 0.1 is not under scale/)."""
+        return raw(
+            *["scale"] * (sf != 0.1), kind, "s2_sf" + f"{sf:g}".replace(".", "_"), file
+        )
+
+    axes[0].plot(
+        sfs,
+        [
+            sum(
+                float(r["median_s"]) for r in raw_run(sf, "measurement", "baseline.csv")
+            )
+            for sf in sfs
+        ],
+        color="black",
+        marker="o",
+        label="baseline run",
+    )
     axes[0].plot(
         sfs,
         [float(ref[sf, "aa_control"]["base_total_s"]) for sf in sfs],
         color="black",
         marker="o",
-    )  # base total of the A/A control runs
+        markerfacecolor="none",
+        linestyle="none",
+        label="measured check",
+    )  # base total of the measured-check sessions
+    axes[0].legend(loc="upper left")
     axes[0].set_title("No extra index")
     axes[0].set_ylabel("Workload time (s)")
     axes[0].set_xscale("log")
@@ -305,23 +335,10 @@ def scale_factor():
             )
             spread += [m - d for m, d in map(percent, mine.values())]
             spread += [m + d for m, d in map(percent, mine.values())]
-        ax.errorbar(
-            sfs,
-            [percent(ref[sf, "build_all"])[0] for sf in sfs],
-            yerr=[percent(ref[sf, "build_all"])[1] for sf in sfs],
-            color="black",
-            marker="*",
-            markersize=7,
-            linestyle="-.",
-            linewidth=1,
-            elinewidth=0.8,
-            zorder=1.5,  # behind the selected sets: its error bar can span the whole panel
-            label="build-all",
-        )
         ax.set_xscale("log")
     axes[1].set_ylabel("Measured saving (% of workload time)")
     axes[2].sharey(axes[1])
-    # y-limits from the selected sets only (always with 0); build-all is cut by them
+    # y-limits from the selected sets only (always with 0); build-all is outside them at some SF
     low, high = min(spread + [0]), max(spread + [0])
     pad = 0.08 * (high - low)
     axes[1].set_ylim(low - pad, high + pad)
@@ -332,21 +349,64 @@ def scale_factor():
         if percent(ref[sf, "build_all"])[0] + percent(ref[sf, "build_all"])[1] > top
         or percent(ref[sf, "build_all"])[0] - percent(ref[sf, "build_all"])[1] < bottom
     ]
+    # build-all: star and SD bar where inside the limits, else each round as a small open star
+    rounds = {
+        sf: [
+            100 * float(r["saving_even_s"]) / float(r["base_even_s"])
+            for r in raw_run(sf, "selection", "configurations.csv")
+            if r["label"].startswith("all_r")
+        ]
+        for sf in outside
+    }
+    inside = [sf for sf in sfs if sf not in outside]
     for ax in axes[1:]:
-        for i, sf in enumerate(outside):
-            mean, sd = percent(ref[sf, "build_all"])
-            ax.text(
-                sf,
-                1.01 + 0.06 * i,
-                f"build-all at SF {sf:g}: {mean:.1f}% (SD {sd:.1f}%)",
-                transform=ax.get_xaxis_transform(),
-                ha="center",
-                va="bottom",
-                fontsize="x-small",
-            )
+        ax.errorbar(
+            inside,
+            [percent(ref[sf, "build_all"])[0] for sf in inside],
+            yerr=[percent(ref[sf, "build_all"])[1] for sf in inside],
+            color="black",
+            marker="*",
+            markersize=7,
+            linestyle="none",
+            elinewidth=0.8,
+            label=f"build-all (SF {', '.join(f'{sf:g}' for sf in outside)}: each round)",
+        )
+        for sf, values in rounds.items():
+            for n, v in enumerate(values, 1):
+                if v <= top:
+                    ax.plot(
+                        sf,
+                        v,
+                        color="black",
+                        marker="*",
+                        markersize=4,
+                        markerfacecolor="none",
+                    )
+                else:  # outside the axes: arrow up at the top edge, value as text
+                    ax.annotate(
+                        "",
+                        xy=(sf, 1),
+                        xytext=(sf, 0.955),
+                        xycoords=ax.get_xaxis_transform(),
+                        arrowprops={
+                            "arrowstyle": "-|>",
+                            "color": "black",
+                            "shrinkA": 0,
+                            "shrinkB": 0,
+                            "mutation_scale": 7,
+                        },
+                    )
+                    ax.annotate(
+                        f"round {n}: {v:.1f}%",
+                        xy=(sf, 0.978),
+                        xycoords=ax.get_xaxis_transform(),
+                        xytext=(-4, 0),
+                        textcoords="offset points",
+                        ha="right",
+                        va="center",
+                        fontsize="x-small",
+                    )
     for ax in axes:
-        # same title height in all panels, with room for the text above the axes
-        ax.set_title(ax.get_title(), pad=6 + 9 * len(outside))
         ax.set_xlabel("Scale factor")
         ax.set_xticks(sfs)
         ax.set_xticklabels([f"{sf:g}" for sf in sfs])
