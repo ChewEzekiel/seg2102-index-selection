@@ -372,21 +372,26 @@ def scale_factor():
             label=f"build-all (SF {', '.join(f'{sf:g}' for sf in outside)}: each round)",
         )
         for sf, values in rounds.items():
+            x = (
+                sf * 1.12
+            )  # a little right of the SF, so the stars do not hide behind other markers
             for n, v in enumerate(values, 1):
                 if v <= top:
                     ax.plot(
-                        sf,
+                        x,
                         v,
                         color="black",
                         marker="*",
-                        markersize=4,
-                        markerfacecolor="none",
+                        markersize=6.5,
+                        markerfacecolor="white",
+                        linestyle="none",
+                        zorder=5,
                     )
                 else:  # outside the axes: arrow up at the top edge, value as text
                     ax.annotate(
                         "",
-                        xy=(sf, 1),
-                        xytext=(sf, 0.955),
+                        xy=(x, 1),
+                        xytext=(x, 0.955),
                         xycoords=ax.get_xaxis_transform(),
                         arrowprops={
                             "arrowstyle": "-|>",
@@ -398,13 +403,13 @@ def scale_factor():
                     )
                     ax.annotate(
                         f"round {n}: {v:.1f}%",
-                        xy=(sf, 0.978),
+                        xy=(x, 0.978),
                         xycoords=ax.get_xaxis_transform(),
                         xytext=(-4, 0),
                         textcoords="offset points",
                         ha="right",
                         va="center",
-                        fontsize="x-small",
+                        fontsize=7,
                     )
     for ax in axes:
         ax.set_xlabel("Scale factor")
