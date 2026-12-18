@@ -1,0 +1,59 @@
+﻿# 2026-12-19 00:08:32  repo HEAD df78d5e  Python 3.12.16  node v24.19.0  mongod db version v9.0.8
+# native commands run as: cmd /c "<command> 2>&1" (stderr merged); full output also logged to 10a_benefit_matrix_s2.txt
+
+PS D:\sunway\bachelor\dbms\seg2102-index-selection> python harness/benefit_matrix.py --design s2 --sf 0.1 --root ..\rerun_1218
+combine_match_c_acctbal_idx: 282624 bytes, built in 0.036 s
+  q22    T0 1.589853  T 1.581973  delta +0.008  no  ok
+  q22v2  T0 0.453069  T 0.471875  delta -0.019  no  ok
+  q3v5   T0 0.213543  T 0.208471  delta +0.005  no  ok
+combine_match_c_mktsegment_c_acctbal_idx: 286720 bytes, built in 0.038 s
+  q3v2   T0 0.339960  T 0.343942  delta -0.004  no  ok
+  q3v5   T0 0.212711  T 0.204891  delta +0.008  no  ok
+combine_match_c_mktsegment_idx: 102400 bytes, built in 0.035 s
+  q3v2   T0 0.336726  T 0.335986  delta +0.001  no  ok
+  q3v5   T0 0.207393  T 0.210772  delta -0.003  no  ok
+combine_match_c_nationkey_c_acctbal_idx: 274432 bytes, built in 0.035 s
+  q22v2  T0 0.448989  T 0.448541  delta +0.000  no  ok
+combine_match_l_linestatus_l_shipdate_idx: 6791168 bytes, built in 1.210 s
+  q1v3   T0 0.327140  T 0.060053  delta +0.267  yes ok
+combine_match_l_receiptdate_l_commitdate_idx: 7782400 bytes, built in 1.348 s
+  q10v2  T0 0.727476  T 0.530259  delta +0.197  yes ok
+  q12v2  T0 0.425809  T 0.366516  delta +0.059  yes ok
+  q4v4   T0 0.517782  T 0.335463  delta +0.182  yes ok
+combine_match_l_returnflag_l_receiptdate_idx: 6905856 bytes, built in 1.213 s
+  q10v2  T0 0.737776  T 0.508250  delta +0.230  yes ok
+combine_match_l_shipdate_l_discount_l_quantity_idx: 7704576 bytes, built in 1.263 s
+  q1     T0 0.335634  T 0.005236  delta +0.330  yes ok
+  q1v2   T0 0.742022  T 1.466409  delta -0.724  yes ok
+  q1v3   T0 0.325413  T 0.546243  delta -0.221  yes ok
+  q6     T0 0.263590  T 0.024599  delta +0.239  yes ok
+combine_match_l_shipdate_idx: 6791168 bytes, built in 1.108 s
+  q1     T0 0.333926  T 0.004986  delta +0.329  yes ok
+  q1v2   T0 0.750729  T 1.895080  delta -1.144  yes ok
+  q1v3   T0 0.331569  T 0.528191  delta -0.197  yes ok
+  q6     T0 0.256864  T 0.141683  delta +0.115  yes ok
+combine_match_l_shipmode_l_receiptdate_l_commitdate_l_shipdate_idx: 14622720 bytes, built in 1.551 s
+  q12v2  T0 0.426004  T 0.210849  delta +0.215  yes ok
+combine_match_o_clerk_idx: 1445888 bytes, built in 0.287 s
+  q4v3   T0 0.051419  T 0.003489  delta +0.048  yes ok
+combine_match_o_orderdate_idx: 1699840 bytes, built in 0.321 s
+  q10    T0 0.889405  T 0.839521  delta +0.050  yes ok
+  q3v1   T0 0.118291  T 0.005706  delta +0.113  yes ok
+  q3v4   T0 0.090961  T 0.147764  delta -0.057  yes ok
+  q4     T0 0.193050  T 0.148374  delta +0.045  yes ok
+  q4v2   T0 0.120754  T 0.072549  delta +0.048  yes ok
+combine_match_o_orderpriority_o_orderdate_idx: 1814528 bytes, built in 0.440 s
+  q18v2  T0 0.085449  T 0.071053  delta +0.014  no  ok
+  q4v2   T0 0.168029  T 0.054269  delta +0.114  yes ok
+combine_sort_match_o_orderpriority_o_totalprice_o_orderdate_idx: 4059136 bytes, built in 0.652 s
+  q18v2  T0 0.085084  T 0.010188  delta +0.075  yes ok
+  q4v2   T0 0.119279  T 0.153963  delta -0.035  yes ok
+combine_match_o_orderpriority_idx: 798720 bytes, built in 0.362 s
+  q18v2  T0 0.084039  T 0.059317  delta +0.025  yes ok
+  q4v2   T0 0.118798  T 0.125535  delta -0.007  no  ok
+combine_match_o_orderstatus_o_orderdate_idx: 1703936 bytes, built in 0.360 s
+  q3v4   T0 0.099377  T 0.025840  delta +0.074  yes ok
+combine_sort_o_totalprice_o_orderdate_idx: 4087808 bytes, built in 0.379 s
+  q18v2  T0 0.084199  T 0.010858  delta +0.073  yes ok
+benefit_matrix: wall time 341 s, power state 27fa6203-3987-4dcc-918d-748559d549ec  (Performance) | charger in
+[exit code 0, 341 s, finished 00:14:14]

@@ -1,0 +1,28 @@
+﻿# 2026-12-19 00:06:53  repo HEAD df78d5e  Python 3.12.16  node v24.19.0  mongod db version v9.0.8
+# native commands run as: cmd /c "<command> 2>&1" (stderr merged); full output also logged to 08_measure_baseline_s2.txt
+
+PS D:\sunway\bachelor\dbms\seg2102-index-selection> python harness/measure.py --design s2 --sf 0.1 --root ..\rerun_1218
+q10      20 rows  median   0.691 s  sd 0.060  ok
+q10v2    20 rows  median   0.751 s  sd 0.033  ok
+q12       2 rows  median   2.228 s  sd 0.027  ok
+q12v2     2 rows  median   0.424 s  sd 0.003  ok
+q13      36 rows  median   2.949 s  sd 0.242  ok
+q18       5 rows  median   0.681 s  sd 0.080  ok
+q18v2   100 rows  median   0.069 s  sd 0.007  ok
+q1        2 rows  median   0.406 s  sd 0.038  ok
+q1v2      4 rows  median   0.944 s  sd 0.035  ok
+q1v3      7 rows  median   0.444 s  sd 0.032  ok
+q22       7 rows  median   1.558 s  sd 0.029  ok
+q22v2     7 rows  median   0.459 s  sd 0.034  ok
+q3v1     10 rows  median   0.087 s  sd 0.007  ok
+q3v2     10 rows  median   0.353 s  sd 0.023  ok
+q3v4     10 rows  median   0.068 s  sd 0.002  ok
+q3v5     10 rows  median   0.214 s  sd 0.003  ok
+q4        5 rows  median   0.146 s  sd 0.007  ok
+q4v2      2 rows  median   0.092 s  sd 0.014  ok
+q4v3      5 rows  median   0.052 s  sd 0.002  ok
+q4v4      5 rows  median   0.524 s  sd 0.008  ok
+q6        1 rows  median   0.262 s  sd 0.026  ok
+baseline: wall time 84 s, power state 27fa6203-3987-4dcc-918d-748559d549ec  (Performance) | charger in
+s2 sf0_1 base: sum of medians 13.401 s
+[exit code 0, 85 s, finished 00:08:18]

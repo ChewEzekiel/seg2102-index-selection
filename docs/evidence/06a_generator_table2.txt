@@ -1,0 +1,75 @@
+﻿# 2026-12-19 00:05:42  repo HEAD df78d5e  Python 3.12.16  node v24.19.0  mongod db version v9.0.8
+# native commands run as: cmd /c "<command> 2>&1" (stderr merged); full output also logged to 06a_generator_table2.txt
+
+PS D:\sunway\bachelor\dbms\seg2102-index-selection> node generator/reproduce_table2.js
+
+S2-pqe  minimize=false  3 indexes  MATCHES Table 2
+   customer {"c_acctbal":1}
+   lineitem {"_id.l_orderkey":1}
+   orders {"o_custkey":1}
+
+S2-pqe  minimize=true  3 indexes  MATCHES Table 2
+   customer {"c_acctbal":1}
+   lineitem {"_id.l_orderkey":1}
+   orders {"o_custkey":1}
+ * INFO: Fixed ISODate  1992-01-02T00:00:00.000Z
+ * INFO: Fixed ISODate  1992-01-02T00:00:00.000Z
+ * INFO: Fixed ISODate  1992-01-02T00:00:00.000Z
+ * INFO: Fixed ISODate  1992-01-01T00:00:00.000Z
+ * INFO: Fixed ISODate  1992-04-01T00:00:00.000Z
+	 ! Replacing alias  cntrycode to undefined
+
+S2-tpch  minimize=false  6 indexes  MATCHES Table 2
+   customer {"c_acctbal":1}
+   customer {"c_mktsegment":1}
+   lineitem {"_id.l_orderkey":1}
+   lineitem {"l_shipdate":1}
+   orders {"o_custkey":1}
+   orders {"o_orderdate":1}
+ * INFO: Fixed ISODate  1992-01-02T00:00:00.000Z
+ * INFO: Fixed ISODate  1992-01-02T00:00:00.000Z
+ * INFO: Fixed ISODate  1992-01-02T00:00:00.000Z
+ * INFO: Fixed ISODate  1992-01-01T00:00:00.000Z
+ * INFO: Fixed ISODate  1992-04-01T00:00:00.000Z
+	 ! Replacing alias  cntrycode to undefined
+
+S2-tpch  minimize=true  6 indexes  MATCHES Table 2
+   customer {"c_acctbal":1}
+   customer {"c_mktsegment":1}
+   lineitem {"_id.l_orderkey":1}
+   lineitem {"l_shipdate":1}
+   orders {"o_custkey":1}
+   orders {"o_orderdate":1}
+
+S3-pqe  minimize=false  1 indexes  MATCHES Table 2
+   orders-lineitem {"o_custkey":1}
+
+S3-pqe  minimize=true  1 indexes  MATCHES Table 2
+   orders-lineitem {"o_custkey":1}
+ * INFO: Fixed ISODate  1992-01-02T00:00:00.000Z
+ * INFO: Fixed ISODate  1992-01-02T00:00:00.000Z
+ * INFO: Fixed ISODate  1992-01-02T00:00:00.000Z
+ * INFO: Fixed ISODate  1992-01-01T00:00:00.000Z
+ * INFO: Fixed ISODate  1992-04-01T00:00:00.000Z
+	 ! Replacing alias  cntrycode to undefined
+
+S3-tpch  minimize=false  4 indexes  MATCHES Table 2
+   customer {"c_acctbal":1}
+   customer {"c_mktsegment":1}
+   orders-lineitem {"o_custkey":1}
+   orders-lineitem {"o_orderdate":1}
+ * INFO: Fixed ISODate  1992-01-02T00:00:00.000Z
+ * INFO: Fixed ISODate  1992-01-02T00:00:00.000Z
+ * INFO: Fixed ISODate  1992-01-02T00:00:00.000Z
+ * INFO: Fixed ISODate  1992-01-01T00:00:00.000Z
+ * INFO: Fixed ISODate  1992-04-01T00:00:00.000Z
+	 ! Replacing alias  cntrycode to undefined
+
+S3-tpch  minimize=true  4 indexes  MATCHES Table 2
+   customer {"c_acctbal":1}
+   customer {"c_mktsegment":1}
+   orders-lineitem {"o_custkey":1}
+   orders-lineitem {"o_orderdate":1}
+
+All sets match Table 2.
+[exit code 0, 1 s, finished 00:05:43]

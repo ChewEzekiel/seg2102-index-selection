@@ -1,0 +1,15 @@
+﻿# 2026-12-19 00:03:01  repo HEAD df78d5e  Python 3.12.16  node v24.19.0  mongod db version v9.0.8
+# native commands run as: cmd /c "<command> 2>&1" (stderr merged); full output also logged to 03_pytest_ruff.txt
+
+PS D:\sunway\bachelor\dbms\seg2102-index-selection> python -m pytest -q
+.........................................................                [100%]
+57 passed in 3.11s
+[exit code 0, 4 s, finished 00:03:05]
+
+PS D:\sunway\bachelor\dbms\seg2102-index-selection> python -m ruff check .
+All checks passed!
+[exit code 0, 1 s, finished 00:03:07]
+
+PS D:\sunway\bachelor\dbms\seg2102-index-selection> python -m ruff format --check .
+55 files already formatted
+[exit code 0, 0 s, finished 00:03:07]

@@ -1,0 +1,28 @@
+﻿# 2026-12-19 00:36:28  repo HEAD df78d5e  Python 3.12.16  node v24.19.0  mongod db version v9.0.8
+# native commands run as: cmd /c "<command> 2>&1" (stderr merged); full output also logged to 11b_validation_report_part1.txt
+
+PS D:\sunway\bachelor\dbms\seg2102-index-selection> Get-Content ..\rerun_1218\selection\s2_sf0_1\validation_report.txt | Select-Object -First 23
+=== queries: all ===
+
+[even] A/A savings: 0.100329 s; largest absolute 0.100329 s
+[even] all: saving 0.580082 s (SD 0.000000), real yes
+[even] selected sets with a real saving: 4 of 5 (4 faster than base, 0 slower)
+[even] best selected set: set12, saving 0.848909 s (SD 0.000000), real yes, minus build-all 0.268827 s, minus minimize not run, retention 1.4634
+[even] selected sets above all by more than the largest A/A saving: 2 of 5
+[even] optimistic: mean |predicted - measured| 1.041370 s, largest 1.405277 s, over 6 sets
+[even] harm_aware: mean |predicted - measured| 0.227111 s, largest 0.441061 s, over 6 sets
+[even] measured saving of each selection (mean of 1, s):
+  optimistic 50%: naive_greedy set08 +0.070 (not real); greedy set07 +0.479 (real); exact set11 +0.517 (real)
+  harm_aware 50%: naive_greedy set12 +0.849 (real); greedy set12 +0.849 (real); exact set09 +0.756 (real)
+
+[skewed] A/A savings: 0.019398 s; largest absolute 0.019398 s
+[skewed] all: saving 0.332902 s (SD 0.000000), real yes
+[skewed] selected sets with a real saving: 5 of 5 (5 faster than base, 0 slower)
+[skewed] best selected set: set11, saving 0.301004 s (SD 0.000000), real yes, minus build-all -0.031898 s, minus minimize not run, retention 0.9042
+[skewed] selected sets above all by more than the largest A/A saving: 0 of 5
+[skewed] optimistic: mean |predicted - measured| 0.095494 s, largest 0.115686 s, over 6 sets
+[skewed] harm_aware: mean |predicted - measured| 0.033411 s, largest 0.053663 s, over 6 sets
+
+=== queries: without q12 q13 q22 ===
+
+[done 00:36:29]
