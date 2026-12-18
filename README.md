@@ -19,6 +19,59 @@ indexes.
 | A | no database | Re-check and rebuild tables, figures and selections from the committed raw files | minutes |
 | B | MongoDB | Load TPC-H and measure again | hours; timings differ by machine |
 
+## Execution evidence
+
+Screenshots of real runs, taken on 19 Dec 2026 between 00:02 and 00:36 on the study machine
+([docs/setup.md](docs/setup.md)) at commit `df78d5e`. They are in [docs/evidence/](docs/evidence/).
+
+- Each PNG is a capture of the console window that ran the commands.
+- The first line in the window gives the date, time, commit and the Python, Node and MongoDB
+  versions. Each command ends with a line `[exit code N, seconds, finished time]`.
+- The full output of each window is in the `.txt` file with the same name.
+
+### Part 1: the numbers in the report, reproduced from the stored raw files
+
+These commands read the committed raw result files of the paper's runs. The values they print are
+the values in the report.
+
+| Screenshot | Command | Result shown | In the report |
+|---|---|---|---|
+| [01](docs/evidence/01_check_tables.png) | `python analysis/check_tables.py` | `all 4488 values agree with the raw files` | All result tables |
+| [02](docs/evidence/02_build_tables_figures.png) | `build_tables.py`, `build_figures.py`, `git status --short` | 11 tables and 10 figures rebuilt; no file changed | All result tables and figures |
+| [03](docs/evidence/03_pytest_ruff.png) | `python -m pytest -q`, `ruff check`, `ruff format --check` | `57 passed`, `All checks passed!` | |
+| [04a](docs/evidence/04a_run_selection_s2.png), [04b](docs/evidence/04b_run_selection_s3.png) | `python selectors/run_selection.py --design s2/s3 --sf 0.1` | CP-SAT `OPTIMAL in 44 of 44`; exact equals the best of all 131,072 (S2) and 262,144 (S3) subsets in 44 of 44 cases | Selection method; selection time |
+| [05a](docs/evidence/05a_validate_s2_no_run_top.png) ([end](docs/evidence/05a_validate_s2_no_run.png)) | `python selectors/validate.py --design s2 --sf 0.1 --no-run` | Build-all saving 0.949788 s; best selected set 1.277483 s; largest A/A 0.167180 s; 72 runs | Table "Measured Saving of the Selected Sets, S2 (Linked), SF 0.1" |
+| [05b](docs/evidence/05b_validate_s3_no_run_top.png) ([end](docs/evidence/05b_validate_s3_no_run.png)) | `python selectors/validate.py --design s3 --sf 0.1 --no-run` | Build-all saving -2.984134 s; best selected set 0.231077 s; 27 runs | Table "Measured Saving of the Selected Sets, S3 (Embedded), SF 0.1" |
+| [06a](docs/evidence/06a_generator_table2.png), [06b](docs/evidence/06b_generator_candidates_compare.png), [06c](docs/evidence/06c_generator_git_line_endings.png) | `node generator/reproduce_table2.js`, `candidates.js`, `compare_fixed.js` | `All sets match Table 2.`; 19 candidates per design (17 selectable in S2, 18 in S3); `SAME` on every line | Candidate indexes; reproduction of the base paper |
+
+### Part 2: a new live run on MongoDB
+
+MongoDB 9.0.8 with the loaded TPC-H databases, S2 at SF 0.1. Everything was written to a new folder
+outside the repository and then copied to
+[docs/evidence/live_run_2026-12-19/](docs/evidence/live_run_2026-12-19/). The committed results
+were not changed.
+
+| Screenshot | Command | Result shown |
+|---|---|---|
+| [07a](docs/evidence/07a_mongod_window.png), [07b](docs/evidence/07b_mongosh_databases_counts.png) | `mongod --config ...`, `mongosh` | mongod running; 6 TPC-H databases; customer 15,000, orders 150,000, lineitem 600,572; on the charger, Performance mode |
+| [08](docs/evidence/08_measure_baseline_s2.png) | `python harness/measure.py --design s2 --sf 0.1 --root ..\rerun_1218` | 21 queries `ok`; sum of medians 13.401 s |
+| [09](docs/evidence/09_check_answers_s2.png) | `python harness/check_answers.py --sf 0.1 --dir workloads/extended/s2` | 14 pipelines, MongoDB answers equal DuckDB answers (`ok`) |
+| [10a](docs/evidence/10a_benefit_matrix_s2.png) | `python harness/benefit_matrix.py --design s2 --sf 0.1 --root ..\rerun_1218` | Each candidate built and measured; 341 s |
+| [10b](docs/evidence/10b_run_selection_rerun_s2.png) | `python selectors/run_selection.py --design s2 --sf 0.1 --root ..\rerun_1218` | CP-SAT `OPTIMAL in 44 of 44`; enumeration equal in 44 of 44 |
+| [11a](docs/evidence/11a_validate_short_rerun_s2.png), [11b](docs/evidence/11b_validation_report_part1.png), [11c](docs/evidence/11c_validation_report_part2.png), [11d](docs/evidence/11d_power_state_rerun_files.png) | `python selectors/validate.py --design s2 --sf 0.1 --root ..\rerun_1218 --shares 50 --weights even --rounds 1 --no-minimize` | 7 runs, 159 s per run, `result check failed in: none`, all power states valid |
+
+How the live run compares with the paper's runs:
+
+- Times differ, as expected on a new session. Example: baseline sum of medians 13.401 s; 159 s per
+  configuration run against 210 s in the paper's runs.
+- New measurements also give a new benefit matrix, so the set labels differ.
+- One round only, so it has no SD and does not replace the paper's three rounds.
+- The pattern is the same. All queries, even weights, 50% budget:
+  - the harm-aware sets saved 0.849 s (greedy) and 0.756 s (exact)
+  - build-all saved 0.580 s with all 17 candidates
+  - the largest A/A difference was 0.100 s
+- In the paper's runs: 1.082 and 1.277 s against 0.950 s for build-all.
+
 ## Prerequisites
 
 | Item | Version |
@@ -395,6 +448,7 @@ python selectors/validate.py --design s2 --sf 0.1 --root ..\rerun --shares 50 --
 | `analysis/` | Table, figure and consistency-check scripts |
 | `config.yaml` | Measurement and experiment parameters |
 | `docs/` | Method notes |
+| `docs/evidence/` | Execution screenshots, their full output, and the raw files of the 19 Dec 2026 live run |
 | `figures/` | The 10 figures, PNG and PDF |
 | `generator/` | Node scripts around the `mongodb-auto-index` candidate generator |
 | `harness/` | Measurement tools and their tests |

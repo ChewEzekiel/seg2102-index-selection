@@ -1,0 +1,8 @@
+step,finished,at_start,at_end,valid
+configuration:aa_r1,2026-12-19 00:18:07,27fa6203-3987-4dcc-918d-748559d549ec  (Performance) | charger in,27fa6203-3987-4dcc-918d-748559d549ec  (Performance) | charger in,yes
+configuration:set07_r1,2026-12-19 00:20:45,27fa6203-3987-4dcc-918d-748559d549ec  (Performance) | charger in,27fa6203-3987-4dcc-918d-748559d549ec  (Performance) | charger in,yes
+configuration:set08_r1,2026-12-19 00:23:27,27fa6203-3987-4dcc-918d-748559d549ec  (Performance) | charger in,27fa6203-3987-4dcc-918d-748559d549ec  (Performance) | charger in,yes
+configuration:set09_r1,2026-12-19 00:26:04,27fa6203-3987-4dcc-918d-748559d549ec  (Performance) | charger in,27fa6203-3987-4dcc-918d-748559d549ec  (Performance) | charger in,yes
+configuration:set11_r1,2026-12-19 00:28:41,27fa6203-3987-4dcc-918d-748559d549ec  (Performance) | charger in,27fa6203-3987-4dcc-918d-748559d549ec  (Performance) | charger in,yes
+configuration:set12_r1,2026-12-19 00:31:17,27fa6203-3987-4dcc-918d-748559d549ec  (Performance) | charger in,27fa6203-3987-4dcc-918d-748559d549ec  (Performance) | charger in,yes
+configuration:all_r1,2026-12-19 00:34:07,27fa6203-3987-4dcc-918d-748559d549ec  (Performance) | charger in,27fa6203-3987-4dcc-918d-748559d549ec  (Performance) | charger in,yes

@@ -1,0 +1,19 @@
+﻿# 2026-12-19 00:08:20  repo HEAD df78d5e  Python 3.12.16  node v24.19.0  mongod db version v9.0.8
+# native commands run as: cmd /c "<command> 2>&1" (stderr merged); full output also logged to 09_check_answers_s2.txt
+
+PS D:\sunway\bachelor\dbms\seg2102-index-selection> python harness/check_answers.py --sf 0.1 --dir workloads/extended/s2
+q10_mongo_s2.json          20 rows  ok
+q10v2_mongo_s2.json        20 rows  ok
+q12v2_mongo_s2.json         2 rows  ok
+q18_mongo_s2.json           5 rows  ok
+q18v2_mongo_s2.json       100 rows  ok
+q1v2_mongo_s2.json          4 rows  ok
+q1v3_mongo_s2.json          7 rows  ok
+q22v2_mongo_s2.json         7 rows  ok
+q3v4_mongo_s2.json         10 rows  ok
+q3v5_mongo_s2.json         10 rows  ok
+q4v2_mongo_s2.json          2 rows  ok
+q4v3_mongo_s2.json          5 rows  ok
+q4v4_mongo_s2.json          5 rows  ok
+q6_mongo_s2.json            1 rows  ok
+[exit code 0, 7 s, finished 00:08:26]

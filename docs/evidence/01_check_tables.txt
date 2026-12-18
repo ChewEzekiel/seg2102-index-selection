@@ -1,0 +1,17 @@
+﻿# 2026-12-19 00:02:42  repo HEAD df78d5e  Python 3.12.16  node v24.19.0  mongod db version v9.0.8
+# native commands run as: cmd /c "<command> 2>&1" (stderr merged); full output also logged to 01_check_tables.txt
+
+PS D:\sunway\bachelor\dbms\seg2102-index-selection> python analysis/check_tables.py
+candidates_s2_sf0_1.csv: 154 values checked
+candidates_s3_sf0_1.csv: 163 values checked
+o1_s2_sf0_1.csv: 799 values checked
+o1_s3_sf0_1.csv: 799 values checked
+o2_write_cost.csv: 365 values checked
+o3_s2_scale.csv: 1087 values checked
+o4_security.csv: 97 values checked
+selection_time_candidates.csv: 433 values checked
+selection_time_measured.csv: 145 values checked
+setup.csv: 61 values checked
+visible_overhead_s2_sf0_1.csv: 385 values checked
+all 4488 values agree with the raw files
+[exit code 0, 1 s, finished 00:02:43]

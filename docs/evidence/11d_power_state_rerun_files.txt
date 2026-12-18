@@ -1,0 +1,44 @@
+﻿# 2026-12-19 00:36:33  repo HEAD df78d5e  Python 3.12.16  node v24.19.0  mongod db version v9.0.8
+# native commands run as: cmd /c "<command> 2>&1" (stderr merged); full output also logged to 11d_power_state_rerun_files.txt
+
+PS D:\sunway\bachelor\dbms\seg2102-index-selection> Get-Content ..\rerun_1218\selection\s2_sf0_1\power_state.csv
+step,finished,at_start,at_end,valid
+configuration:aa_r1,2026-12-19 00:18:07,27fa6203-3987-4dcc-918d-748559d549ec  (Performance) | charger in,27fa6203-3987-4dcc-918d-748559d549ec  (Performance) | charger in,yes
+configuration:set07_r1,2026-12-19 00:20:45,27fa6203-3987-4dcc-918d-748559d549ec  (Performance) | charger in,27fa6203-3987-4dcc-918d-748559d549ec  (Performance) | charger in,yes
+configuration:set08_r1,2026-12-19 00:23:27,27fa6203-3987-4dcc-918d-748559d549ec  (Performance) | charger in,27fa6203-3987-4dcc-918d-748559d549ec  (Performance) | charger in,yes
+configuration:set09_r1,2026-12-19 00:26:04,27fa6203-3987-4dcc-918d-748559d549ec  (Performance) | charger in,27fa6203-3987-4dcc-918d-748559d549ec  (Performance) | charger in,yes
+configuration:set11_r1,2026-12-19 00:28:41,27fa6203-3987-4dcc-918d-748559d549ec  (Performance) | charger in,27fa6203-3987-4dcc-918d-748559d549ec  (Performance) | charger in,yes
+configuration:set12_r1,2026-12-19 00:31:17,27fa6203-3987-4dcc-918d-748559d549ec  (Performance) | charger in,27fa6203-3987-4dcc-918d-748559d549ec  (Performance) | charger in,yes
+configuration:all_r1,2026-12-19 00:34:07,27fa6203-3987-4dcc-918d-748559d549ec  (Performance) | charger in,27fa6203-3987-4dcc-918d-748559d549ec  (Performance) | charger in,yes
+[done 00:36:34]
+
+PS D:\sunway\bachelor\dbms\seg2102-index-selection> Get-ChildItem ..\rerun_1218 -Recurse -File | Select-Object -ExpandProperty FullName
+D:\sunway\bachelor\dbms\rerun_1218\measurement\s2_sf0_1\baseline.csv
+D:\sunway\bachelor\dbms\rerun_1218\measurement\s2_sf0_1\baseline_rows.json
+D:\sunway\bachelor\dbms\rerun_1218\measurement\s2_sf0_1\benefit_matrix.csv
+D:\sunway\bachelor\dbms\rerun_1218\measurement\s2_sf0_1\candidates.csv
+D:\sunway\bachelor\dbms\rerun_1218\measurement\s2_sf0_1\explain_bounds.csv
+D:\sunway\bachelor\dbms\rerun_1218\measurement\s2_sf0_1\power_state.csv
+D:\sunway\bachelor\dbms\rerun_1218\measurement\s2_sf0_1\runs.csv
+D:\sunway\bachelor\dbms\rerun_1218\measurement\s2_sf0_1\wall_time.csv
+D:\sunway\bachelor\dbms\rerun_1218\selection\s2_sf0_1\configurations.csv
+D:\sunway\bachelor\dbms\rerun_1218\selection\s2_sf0_1\config_aa_r1.csv
+D:\sunway\bachelor\dbms\rerun_1218\selection\s2_sf0_1\config_all_r1.csv
+D:\sunway\bachelor\dbms\rerun_1218\selection\s2_sf0_1\config_set07_r1.csv
+D:\sunway\bachelor\dbms\rerun_1218\selection\s2_sf0_1\config_set08_r1.csv
+D:\sunway\bachelor\dbms\rerun_1218\selection\s2_sf0_1\config_set09_r1.csv
+D:\sunway\bachelor\dbms\rerun_1218\selection\s2_sf0_1\config_set11_r1.csv
+D:\sunway\bachelor\dbms\rerun_1218\selection\s2_sf0_1\config_set12_r1.csv
+D:\sunway\bachelor\dbms\rerun_1218\selection\s2_sf0_1\deployed_sets.csv
+D:\sunway\bachelor\dbms\rerun_1218\selection\s2_sf0_1\enumeration_check.csv
+D:\sunway\bachelor\dbms\rerun_1218\selection\s2_sf0_1\power_state.csv
+D:\sunway\bachelor\dbms\rerun_1218\selection\s2_sf0_1\report.txt
+D:\sunway\bachelor\dbms\rerun_1218\selection\s2_sf0_1\runs.csv
+D:\sunway\bachelor\dbms\rerun_1218\selection\s2_sf0_1\selections.csv
+D:\sunway\bachelor\dbms\rerun_1218\selection\s2_sf0_1\validation.csv
+D:\sunway\bachelor\dbms\rerun_1218\selection\s2_sf0_1\validation_report.txt
+D:\sunway\bachelor\dbms\rerun_1218\selection\s2_sf0_1\wall_time.csv
+[done 00:36:34]
+
+PS D:\sunway\bachelor\dbms\seg2102-index-selection> git status --short
+[exit code 0, 0 s, finished 00:36:34]

@@ -1,0 +1,42 @@
+﻿# 2026-12-19 00:06:39  repo HEAD df78d5e  Python 3.12.16  node v24.19.0  mongod db version v9.0.8
+# native commands run as: cmd /c "<command> 2>&1" (stderr merged); full output also logged to 07b_mongosh_databases_counts.txt
+
+PS D:\sunway\bachelor\dbms\seg2102-index-selection> Get-Process mongod | Select-Object Id, StartTime, Path | Format-Table -AutoSize
+
+   Id StartTime              Path                                              
+   -- ---------              ----                                              
+13108 19/12/2026 12:06:07 AM C:\Program Files\MongoDB\Server\9.0\bin\mongod.exe
+
+
+[done 00:06:39]
+
+PS D:\sunway\bachelor\dbms\seg2102-index-selection> mongosh --quiet --eval "db.adminCommand({listDatabases:1}).databases.forEach(d=>print(d.name, d.sizeOnDisk))"
+admin Long('180224')
+config Long('73728')
+local Long('73728')
+tpch_s2_sf0_1 Long('92844032')
+tpch_s2_sf0_3 Long('276017152')
+tpch_s2_sf1 Long('938602496')
+tpch_s3_sf0_1 Long('96399360')
+tpch_s3_sf0_3 Long('275120128')
+tpch_s3_sf1 Long('910372864')
+[exit code 0, 0 s, finished 00:06:39]
+
+PS D:\sunway\bachelor\dbms\seg2102-index-selection> mongosh --quiet tpch_s2_sf0_1 --eval "db.getCollectionNames().sort().forEach(c=>print(c, db.getCollection(c).countDocuments({})))"
+customer 15000
+lineitem 600572
+orders 150000
+[exit code 0, 1 s, finished 00:06:40]
+
+PS D:\sunway\bachelor\dbms\seg2102-index-selection> Get-CimInstance Win32_Battery | Select-Object BatteryStatus, EstimatedChargeRemaining | Format-Table -AutoSize
+
+BatteryStatus EstimatedChargeRemaining
+------------- ------------------------
+            2                       79
+
+
+[done 00:06:41]
+
+PS D:\sunway\bachelor\dbms\seg2102-index-selection> powercfg /getactivescheme
+Power Scheme GUID: 27fa6203-3987-4dcc-918d-748559d549ec  (Performance)
+[exit code 0, 0 s, finished 00:06:41]

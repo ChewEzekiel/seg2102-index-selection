@@ -1,0 +1,32 @@
+﻿# 2026-12-19 00:02:45  repo HEAD df78d5e  Python 3.12.16  node v24.19.0  mongod db version v9.0.8
+# native commands run as: cmd /c "<command> 2>&1" (stderr merged); full output also logged to 02_build_tables_figures.txt
+
+PS D:\sunway\bachelor\dbms\seg2102-index-selection> python analysis/build_tables.py
+setup.csv: 61 rows
+candidates_s2_sf0_1.csv: 17 rows
+candidates_s3_sf0_1.csv: 18 rows
+o1_s2_sf0_1.csv: 42 rows
+o1_s3_sf0_1.csv: 42 rows
+o2_write_cost.csv: 26 rows
+o3_s2_scale.csv: 52 rows
+o4_security.csv: 32 rows
+visible_overhead_s2_sf0_1.csv: 32 rows
+selection_time_measured.csv: 24 rows
+selection_time_candidates.csv: 72 rows
+[exit code 0, 4 s, finished 00:02:50]
+
+PS D:\sunway\bachelor\dbms\seg2102-index-selection> python analysis/build_figures.py
+saving_vs_budget_s2.png, saving_vs_budget_s2.pdf
+saving_vs_budget_s3.png, saving_vs_budget_s3.pdf
+saving_vs_memory_s2.png, saving_vs_memory_s2.pdf
+saving_vs_memory_s3.png, saving_vs_memory_s3.pdf
+predicted_vs_measured_s2.png, predicted_vs_measured_s2.pdf
+predicted_vs_measured_s3.png, predicted_vs_measured_s3.pdf
+insert_throughput.png, insert_throughput.pdf
+scale_factor_s2.png, scale_factor_s2.pdf
+visible_overhead_s2.png, visible_overhead_s2.pdf
+selection_time.png, selection_time.pdf
+[exit code 0, 9 s, finished 00:02:59]
+
+PS D:\sunway\bachelor\dbms\seg2102-index-selection> git status --short
+[exit code 0, 0 s, finished 00:02:59]

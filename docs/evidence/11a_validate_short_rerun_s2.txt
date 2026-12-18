@@ -1,0 +1,217 @@
+﻿# 2026-12-19 00:15:30  repo HEAD df78d5e  Python 3.12.16  node v24.19.0  mongod db version v9.0.8
+# native commands run as: cmd /c "<command> 2>&1" (stderr merged); full output also logged to 11a_validate_short_rerun_s2.txt
+
+PS D:\sunway\bachelor\dbms\seg2102-index-selection> python selectors/validate.py --design s2 --sf 0.1 --root ..\rerun_1218 --shares 50 --weights even --rounds 1 --no-minimize
+--- aa_r1
+q10    base 0.933965  with 0.785724  saving +0.148  no  ok
+q10v2  base 0.736579  with 0.725906  saving +0.011  no  ok
+q12    base 2.155672  with 2.214762  saving -0.059  no  ok
+q12v2  base 0.433241  with 0.424809  saving +0.008  no  ok
+q13    base 2.650574  with 2.682120  saving -0.032  no  ok
+q18    base 0.535001  with 0.531378  saving +0.004  no  ok
+q18v2  base 0.063570  with 0.065197  saving -0.002  no  ok
+q1     base 0.344952  with 0.336163  saving +0.009  no  ok
+q1v2   base 0.745595  with 0.742022  saving +0.004  no  ok
+q1v3   base 0.330412  with 0.323634  saving +0.007  no  ok
+q22    base 1.508332  with 1.511173  saving -0.003  no  ok
+q22v2  base 0.440660  with 0.439231  saving +0.001  no  ok
+q3v1   base 0.104911  with 0.100955  saving +0.004  no  ok
+q3v2   base 0.337418  with 0.341269  saving -0.004  no  ok
+q3v4   base 0.069923  with 0.071770  saving -0.002  no  ok
+q3v5   base 0.221526  with 0.226940  saving -0.005  no  ok
+q4     base 0.156344  with 0.157398  saving -0.001  no  ok
+q4v2   base 0.089766  with 0.088435  saving +0.001  no  ok
+q4v3   base 0.051718  with 0.052794  saving -0.001  no  ok
+q4v4   base 0.515918  with 0.518158  saving -0.002  no  ok
+q6     base 0.266543  with 0.252453  saving +0.014  no  ok
+configuration:aa_r1: wall time 156 s, power state 27fa6203-3987-4dcc-918d-748559d549ec  (Performance) | charger in
+aa_r1: 0 indexes, 0.00 MB; even: base 12.692620 with 12.592291 saving 0.100329 noise 0.531828 outside noise no
+--- set07_r1
+q10    base 0.660979  with 0.645315  saving +0.016  no  ok
+q10v2  base 0.729781  with 0.534217  saving +0.196  yes ok
+q12    base 2.218351  with 2.169741  saving +0.049  no  ok
+q12v2  base 0.425901  with 0.349939  saving +0.076  yes ok
+q13    base 2.648224  with 2.826262  saving -0.178  yes ok
+q18    base 0.528750  with 0.538068  saving -0.009  no  ok
+q18v2  base 0.064978  with 0.041167  saving +0.024  no  ok
+q1     base 0.343144  with 0.004342  saving +0.339  yes ok
+q1v2   base 0.753790  with 1.539937  saving -0.786  yes ok
+q1v3   base 0.328965  with 0.058419  saving +0.271  yes ok
+q22    base 1.543229  with 1.666986  saving -0.124  yes ok
+q22v2  base 0.443358  with 0.476023  saving -0.033  yes ok
+q3v1   base 0.086308  with 0.004366  saving +0.082  yes ok
+q3v2   base 0.341075  with 0.366941  saving -0.026  yes ok
+q3v4   base 0.067693  with 0.020167  saving +0.048  yes ok
+q3v5   base 0.211831  with 0.226128  saving -0.014  no  ok
+q4     base 0.147424  with 0.112233  saving +0.035  yes ok
+q4v2   base 0.090665  with 0.041979  saving +0.049  yes ok
+q4v3   base 0.051486  with 0.003494  saving +0.048  yes ok
+q4v4   base 0.516696  with 0.330146  saving +0.187  yes ok
+q6     base 0.256318  with 0.024236  saving +0.232  yes ok
+configuration:set07_r1: wall time 157 s, power state 27fa6203-3987-4dcc-918d-748559d549ec  (Performance) | charger in
+set07_r1: 8 indexes, 29.74 MB; even: base 12.458946 with 11.980106 saving 0.478840 noise 0.658343 outside noise no
+--- set08_r1
+q10    base 0.651729  with 0.655668  saving -0.004  no  ok
+q10v2  base 0.724754  with 0.525145  saving +0.200  yes ok
+q12    base 2.222231  with 2.218337  saving +0.004  no  ok
+q12v2  base 0.492013  with 0.350346  saving +0.142  no  ok
+q13    base 2.644669  with 2.865751  saving -0.221  yes ok
+q18    base 0.530261  with 0.546776  saving -0.017  no  ok
+q18v2  base 0.065338  with 0.042502  saving +0.023  no  ok
+q1     base 0.334153  with 0.004256  saving +0.330  yes ok
+q1v2   base 0.744236  with 1.454222  saving -0.710  yes ok
+q1v3   base 0.326114  with 0.537839  saving -0.212  no  ok
+q22    base 1.663424  with 1.679655  saving -0.016  no  ok
+q22v2  base 0.448994  with 0.511329  saving -0.062  no  ok
+q3v1   base 0.088529  with 0.005602  saving +0.083  yes ok
+q3v2   base 0.332323  with 0.362124  saving -0.030  yes ok
+q3v4   base 0.066841  with 0.021065  saving +0.046  yes ok
+q3v5   base 0.208369  with 0.220948  saving -0.013  no  ok
+q4     base 0.144862  with 0.114111  saving +0.031  yes ok
+q4v2   base 0.088281  with 0.052474  saving +0.036  yes ok
+q4v3   base 0.051553  with 0.003482  saving +0.048  yes ok
+q4v4   base 0.518633  with 0.337961  saving +0.181  yes ok
+q6     base 0.256669  with 0.024349  saving +0.232  yes ok
+configuration:set08_r1: wall time 161 s, power state 27fa6203-3987-4dcc-918d-748559d549ec  (Performance) | charger in
+set08_r1: 8 indexes, 29.74 MB; even: base 12.603976 with 12.533942 saving 0.070034 noise 0.747522 outside noise no
+--- set09_r1
+q10    base 0.674925  with 0.654633  saving +0.020  no  ok
+q10v2  base 0.718932  with 0.512702  saving +0.206  yes ok
+q12    base 2.226479  with 2.193356  saving +0.033  no  ok
+q12v2  base 0.430925  with 0.359219  saving +0.072  yes ok
+q13    base 2.672674  with 2.838302  saving -0.166  no  ok
+q18    base 0.532039  with 0.540683  saving -0.009  no  ok
+q18v2  base 0.064393  with 0.008360  saving +0.056  yes ok
+q1     base 0.339621  with 0.333342  saving +0.006  no  ok
+q1v2   base 0.747848  with 0.726229  saving +0.022  no  ok
+q1v3   base 0.333507  with 0.059624  saving +0.274  yes ok
+q22    base 1.582091  with 1.721278  saving -0.139  yes ok
+q22v2  base 0.449989  with 0.479737  saving -0.030  no  ok
+q3v1   base 0.090019  with 0.004351  saving +0.086  yes ok
+q3v2   base 0.343750  with 0.362727  saving -0.019  no  ok
+q3v4   base 0.066817  with 0.029464  saving +0.037  yes ok
+q3v5   base 0.212709  with 0.223658  saving -0.011  yes ok
+q4     base 0.143405  with 0.118571  saving +0.025  no  ok
+q4v2   base 0.089760  with 0.042969  saving +0.047  yes ok
+q4v3   base 0.050690  with 0.003649  saving +0.047  yes ok
+q4v4   base 0.522314  with 0.331429  saving +0.191  yes ok
+q6     base 0.263220  with 0.255752  saving +0.007  no  ok
+configuration:set09_r1: wall time 156 s, power state 27fa6203-3987-4dcc-918d-748559d549ec  (Performance) | charger in
+set09_r1: 8 indexes, 32.23 MB; even: base 12.556107 with 11.800035 saving 0.756072 noise 0.832404 outside noise no
+--- set11_r1
+q10    base 0.673900  with 0.657848  saving +0.016  no  ok
+q10v2  base 0.718260  with 0.531169  saving +0.187  yes ok
+q12    base 2.209870  with 2.215852  saving -0.006  no  ok
+q12v2  base 0.429898  with 0.357275  saving +0.073  no  ok
+q13    base 2.665736  with 2.827492  saving -0.162  yes ok
+q18    base 0.545339  with 0.567419  saving -0.022  no  ok
+q18v2  base 0.068874  with 0.007848  saving +0.061  yes ok
+q1     base 0.334910  with 0.004342  saving +0.331  yes ok
+q1v2   base 0.748779  with 1.471449  saving -0.723  yes ok
+q1v3   base 0.332298  with 0.060398  saving +0.272  yes ok
+q22    base 1.533496  with 1.661160  saving -0.128  yes ok
+q22v2  base 0.444740  with 0.487244  saving -0.043  yes ok
+q3v1   base 0.092935  with 0.004183  saving +0.089  yes ok
+q3v2   base 0.348981  with 0.362465  saving -0.013  no  ok
+q3v4   base 0.068363  with 0.019720  saving +0.049  yes ok
+q3v5   base 0.210629  with 0.221608  saving -0.011  no  ok
+q4     base 0.147051  with 0.117566  saving +0.029  yes ok
+q4v2   base 0.090410  with 0.043311  saving +0.047  yes ok
+q4v3   base 0.054907  with 0.003561  saving +0.051  yes ok
+q4v4   base 0.518719  with 0.336903  saving +0.182  yes ok
+q6     base 0.261720  with 0.024264  saving +0.237  yes ok
+configuration:set11_r1: wall time 157 s, power state 27fa6203-3987-4dcc-918d-748559d549ec  (Performance) | charger in
+set11_r1: 8 indexes, 33.00 MB; even: base 12.499815 with 11.983077 saving 0.516738 noise 0.539747 outside noise no
+--- set12_r1
+q10    base 0.665345  with 0.656114  saving +0.009  no  ok
+q10v2  base 0.739873  with 0.512409  saving +0.227  yes ok
+q12    base 2.168639  with 2.222365  saving -0.054  no  ok
+q12v2  base 0.421122  with 0.353707  saving +0.067  yes ok
+q13    base 2.637117  with 2.828316  saving -0.191  yes ok
+q18    base 0.526334  with 0.523363  saving +0.003  no  ok
+q18v2  base 0.063450  with 0.008568  saving +0.055  yes ok
+q1     base 0.342270  with 0.338572  saving +0.004  no  ok
+q1v2   base 0.730025  with 0.725083  saving +0.005  no  ok
+q1v3   base 0.320386  with 0.059111  saving +0.261  yes ok
+q22    base 1.817110  with 1.688756  saving +0.128  no  ok
+q22v2  base 0.442839  with 0.478265  saving -0.035  yes ok
+q3v1   base 0.086516  with 0.004441  saving +0.082  yes ok
+q3v2   base 0.336119  with 0.368183  saving -0.032  yes ok
+q3v4   base 0.066876  with 0.020927  saving +0.046  yes ok
+q3v5   base 0.210655  with 0.225029  saving -0.014  yes ok
+q4     base 0.150224  with 0.111621  saving +0.039  yes ok
+q4v2   base 0.090269  with 0.042613  saving +0.048  yes ok
+q4v3   base 0.052566  with 0.003769  saving +0.049  yes ok
+q4v4   base 0.525089  with 0.339868  saving +0.185  yes ok
+q6     base 0.264029  with 0.296864  saving -0.033  no  ok
+configuration:set12_r1: wall time 156 s, power state 27fa6203-3987-4dcc-918d-748559d549ec  (Performance) | charger in
+set12_r1: 9 indexes, 33.03 MB; even: base 12.656853 with 11.807944 saving 0.848909 noise 0.696776 outside noise yes
+--- all_r1
+q10    base 0.680526  with 0.721129  saving -0.041  no  ok
+q10v2  base 0.722698  with 0.525561  saving +0.197  yes ok
+q12    base 2.436889  with 2.178601  saving +0.258  yes ok
+q12v2  base 0.428540  with 0.212335  saving +0.216  yes ok
+q13    base 2.657203  with 2.895892  saving -0.239  no  ok
+q18    base 0.583605  with 0.551161  saving +0.032  no  ok
+q18v2  base 0.071188  with 0.012393  saving +0.059  yes ok
+q1     base 0.377685  with 0.005698  saving +0.372  yes ok
+q1v2   base 0.883297  with 1.621065  saving -0.738  yes ok
+q1v3   base 0.354180  with 0.059806  saving +0.294  yes ok
+q22    base 1.614875  with 2.037368  saving -0.422  no  ok
+q22v2  base 0.492832  with 0.538263  saving -0.045  no  ok
+q3v1   base 0.092858  with 0.004368  saving +0.088  yes ok
+q3v2   base 0.338515  with 0.378795  saving -0.040  yes ok
+q3v4   base 0.072628  with 0.020451  saving +0.052  yes ok
+q3v5   base 0.218592  with 0.229212  saving -0.011  yes ok
+q4     base 0.143421  with 0.112190  saving +0.031  yes ok
+q4v2   base 0.093601  with 0.042641  saving +0.051  yes ok
+q4v3   base 0.052075  with 0.004824  saving +0.047  yes ok
+q4v4   base 0.523217  with 0.339238  saving +0.184  yes ok
+q6     base 0.263493  with 0.030845  saving +0.233  yes ok
+configuration:all_r1: wall time 169 s, power state 27fa6203-3987-4dcc-918d-748559d549ec  (Performance) | charger in
+all_r1: 17 indexes, 67.15 MB; even: base 13.101918 with 12.521836 saving 0.580082 noise 0.925036 outside noise no
+=== queries: all ===
+
+[even] A/A savings: 0.100329 s; largest absolute 0.100329 s
+[even] all: saving 0.580082 s (SD 0.000000), real yes
+[even] selected sets with a real saving: 4 of 5 (4 faster than base, 0 slower)
+[even] best selected set: set12, saving 0.848909 s (SD 0.000000), real yes, minus build-all 0.268827 s, minus minimize not run, retention 1.4634
+[even] selected sets above all by more than the largest A/A saving: 2 of 5
+[even] optimistic: mean |predicted - measured| 1.041370 s, largest 1.405277 s, over 6 sets
+[even] harm_aware: mean |predicted - measured| 0.227111 s, largest 0.441061 s, over 6 sets
+[even] measured saving of each selection (mean of 1, s):
+  optimistic 50%: naive_greedy set08 +0.070 (not real); greedy set07 +0.479 (real); exact set11 +0.517 (real)
+  harm_aware 50%: naive_greedy set12 +0.849 (real); greedy set12 +0.849 (real); exact set09 +0.756 (real)
+
+[skewed] A/A savings: 0.019398 s; largest absolute 0.019398 s
+[skewed] all: saving 0.332902 s (SD 0.000000), real yes
+[skewed] selected sets with a real saving: 5 of 5 (5 faster than base, 0 slower)
+[skewed] best selected set: set11, saving 0.301004 s (SD 0.000000), real yes, minus build-all -0.031898 s, minus minimize not run, retention 0.9042
+[skewed] selected sets above all by more than the largest A/A saving: 0 of 5
+[skewed] optimistic: mean |predicted - measured| 0.095494 s, largest 0.115686 s, over 6 sets
+[skewed] harm_aware: mean |predicted - measured| 0.033411 s, largest 0.053663 s, over 6 sets
+
+=== queries: without q12 q13 q22 ===
+
+[even] A/A savings: 0.193806 s; largest absolute 0.193806 s
+[even] all: saving 0.982976 s (SD 0.000000), real yes
+[even] selected sets with a real saving: 5 of 5 (5 faster than base, 0 slower)
+[even] best selected set: set09, saving 1.027764 s (SD 0.000000), real yes, minus build-all 0.044788 s, minus minimize not run, retention 1.0456
+[even] selected sets above all by more than the largest A/A saving: 0 of 5
+[even] optimistic: mean |predicted - measured| 0.779176 s, largest 1.171858 s, over 6 sets
+[even] harm_aware: mean |predicted - measured| 0.195779 s, largest 0.458902 s, over 6 sets
+[even] measured saving of each selection (mean of 1, s):
+  optimistic 50%: naive_greedy set08 +0.303 (real); greedy set07 +0.732 (real); exact set11 +0.812 (real)
+  harm_aware 50%: naive_greedy set12 +0.965 (real); greedy set12 +0.965 (real); exact set09 +1.028 (real)
+
+[skewed] A/A savings: 0.024251 s; largest absolute 0.024251 s
+[skewed] all: saving 0.356093 s (SD 0.000000), real yes
+[skewed] selected sets with a real saving: 5 of 5 (5 faster than base, 0 slower)
+[skewed] best selected set: set11, saving 0.316913 s (SD 0.000000), real yes, minus build-all -0.039180 s, minus minimize not run, retention 0.8900
+[skewed] selected sets above all by more than the largest A/A saving: 0 of 5
+[skewed] optimistic: mean |predicted - measured| 0.081480 s, largest 0.103882 s, over 6 sets
+[skewed] harm_aware: mean |predicted - measured| 0.024259 s, largest 0.046543 s, over 6 sets
+
+configuration runs: 7, 1112 s in total, 159 s per run
+result check failed in: none
+[exit code 0, 1118 s, finished 00:34:07]

@@ -1,0 +1,28 @@
+﻿# 2026-12-19 00:05:45  repo HEAD df78d5e  Python 3.12.16  node v24.19.0  mongod db version v9.0.8
+# native commands run as: cmd /c "<command> 2>&1" (stderr merged); full output also logged to 06b_generator_candidates_compare.txt
+
+PS D:\sunway\bachelor\dbms\seg2102-index-selection> node generator/candidates.js
+s2: 19 indexes, 2 base, 17 selectable, 15 with minimize=true
+s3: 19 indexes, 1 base, 18 selectable, 15 with minimize=true
+[exit code 0, 0 s, finished 00:05:45]
+
+PS D:\sunway\bachelor\dbms\seg2102-index-selection> node generator/compare_fixed.js
+s2/pqe  SAME  3: customer {"c_acctbal":1} | lineitem {"_id.l_orderkey":1} | orders {"o_custkey":1}
+ * INFO: Fixed ISODate  1992-01-02T00:00:00.000Z
+ * INFO: Fixed ISODate  1992-01-02T00:00:00.000Z
+ * INFO: Fixed ISODate  1992-01-02T00:00:00.000Z
+ * INFO: Fixed ISODate  1992-01-01T00:00:00.000Z
+ * INFO: Fixed ISODate  1992-04-01T00:00:00.000Z
+	 ! Replacing alias  cntrycode to undefined
+	 ! Replacing alias  cntrycode to undefined
+s2/tpch  SAME  6: customer {"c_acctbal":1} | customer {"c_mktsegment":1} | lineitem {"_id.l_orderkey":1} | lineitem {"l_shipdate":1} | orders {"o_custkey":1} | orders {"o_orderdate":1}
+s3/pqe  SAME  1: orders-lineitem {"o_custkey":1}
+ * INFO: Fixed ISODate  1992-01-02T00:00:00.000Z
+ * INFO: Fixed ISODate  1992-01-02T00:00:00.000Z
+ * INFO: Fixed ISODate  1992-01-02T00:00:00.000Z
+ * INFO: Fixed ISODate  1992-01-01T00:00:00.000Z
+ * INFO: Fixed ISODate  1992-04-01T00:00:00.000Z
+	 ! Replacing alias  cntrycode to undefined
+	 ! Replacing alias  cntrycode to undefined
+s3/tpch  SAME  4: customer {"c_acctbal":1} | customer {"c_mktsegment":1} | orders-lineitem {"o_custkey":1} | orders-lineitem {"o_orderdate":1}
+[exit code 0, 0 s, finished 00:05:45]

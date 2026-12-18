@@ -1,0 +1,42 @@
+﻿# 2026-12-19 00:04:54  repo HEAD df78d5e  Python 3.12.16  node v24.19.0  mongod db version v9.0.8
+# native commands run as: cmd /c "<command> 2>&1" (stderr merged); full output also logged to 05a_validate_s2_no_run_top.txt
+
+PS D:\sunway\bachelor\dbms\seg2102-index-selection> python selectors/validate.py --design s2 --sf 0.1 --no-run | Select-Object -First 34
+=== queries: all ===
+
+[even] A/A savings: 0.044742, 0.167180, -0.148277 s; largest absolute 0.167180 s
+[even] all: saving 0.949788 s (SD 0.036488), real yes
+[even] minimize: saving 0.984639 s (SD 0.110341), real yes
+[even] selected sets with a real saving: 18 of 21 (14 faster than base, 4 slower)
+[even] best selected set: set09, saving 1.277483 s (SD 0.175518), real yes, minus build-all 0.327695 s, minus minimize 0.292843 s, retention 1.3450
+[even] selected sets above all by more than the largest A/A saving: 2 of 21
+[even] selected sets above minimize by more than the largest A/A saving: 1 of 21
+[even] optimistic: mean |predicted - measured| 0.903945 s, largest 1.511945 s, over 23 sets
+[even] harm_aware: mean |predicted - measured| 0.418858 s, largest 1.012895 s, over 23 sets
+[even] measured saving of each selection (mean of 3, s):
+  optimistic 25%: naive_greedy set06 -0.384 (real); greedy set05 +0.200 (real); exact set05 +0.200 (real)
+  optimistic 50%: naive_greedy set10 +0.824 (real); greedy set13 +0.682 (real); exact set15 +0.722 (real)
+  optimistic 75%: naive_greedy set18 +0.608 (real); greedy set20 +0.996 (real); exact set21 +0.824 (real)
+  harm_aware 25%: naive_greedy set03 +1.065 (real); greedy set03 +1.065 (real); exact set03 +1.065 (real)
+  harm_aware 50%: naive_greedy set08 +1.082 (real); greedy set08 +1.082 (real); exact set09 +1.277 (real)
+  harm_aware 75%: naive_greedy set17 +1.142 (real); greedy set17 +1.142 (real); exact set17 +1.142 (real)
+
+[skewed] A/A savings: -0.011077, 0.009494, -0.040915 s; largest absolute 0.040915 s
+[skewed] all: saving 0.466392 s (SD 0.030533), real yes
+[skewed] minimize: saving 0.452641 s (SD 0.001987), real yes
+[skewed] selected sets with a real saving: 21 of 21 (21 faster than base, 0 slower)
+[skewed] best selected set: set20, saving 0.459744 s (SD 0.020788), real yes, minus build-all -0.006648 s, minus minimize 0.007103 s, retention 0.9857
+[skewed] selected sets above all by more than the largest A/A saving: 0 of 21
+[skewed] selected sets above minimize by more than the largest A/A saving: 0 of 21
+[skewed] optimistic: mean |predicted - measured| 0.023137 s, largest 0.060140 s, over 23 sets
+[skewed] harm_aware: mean |predicted - measured| 0.081267 s, largest 0.151347 s, over 23 sets
+[skewed] measured saving of each selection (mean of 3, s):
+  optimistic 25%: naive_greedy set06 +0.227 (real); greedy set02 +0.275 (real); exact set07 +0.286 (real)
+  optimistic 50%: naive_greedy set14 +0.358 (real); greedy set13 +0.400 (real); exact set15 +0.404 (real)
+  optimistic 75%: naive_greedy set18 +0.397 (real); greedy set20 +0.460 (real); exact set21 +0.444 (real)
+  harm_aware 25%: naive_greedy set01 +0.278 (real); greedy set07 +0.286 (real); exact set04 +0.289 (real)
+  harm_aware 50%: naive_greedy set12 +0.362 (real); greedy set11 +0.398 (real); exact set11 +0.398 (real)
+[done 00:04:56]
+
+PS D:\sunway\bachelor\dbms\seg2102-index-selection> git status --short
+[exit code 0, 0 s, finished 00:04:56]
