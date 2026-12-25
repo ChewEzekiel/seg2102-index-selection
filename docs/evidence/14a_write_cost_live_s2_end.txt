@@ -1,0 +1,18 @@
+﻿# 2026-12-26 04:20:39  repo HEAD b447e5b  Python 3.12.16  node v24.19.0  mongod db version v9.0.8
+# native commands run as: cmd /c "<command> 2>&1" (stderr merged); full output also logged to 14a_write_cost_live_s2_end.txt
+
+PS D:\sunway\bachelor\dbms\seg2102-index-selection> Import-Csv ..\rerun_1226\write_cost\s2_sf0_1\write_summary.csv | Format-Table configuration, n_indexes, docs, docs_per_s_mean, docs_per_s_sd, slowdown_pct_mean, slowdown_pct_sd, aa_max_abs_pct -AutoSize
+
+configuration n_indexes docs docs_per_s_mean docs_per_s_sd slowdown_pct_mean slowdown_pct_sd aa_max_abs_pct
+------------- --------- ---- --------------- ------------- ----------------- --------------- --------------
+none          0         7557 60842.8         9423.6        0.000             0.000           26.625        
+set08         8         7557 36462.0         4427.5        66.385            6.523           26.625        
+set09         5         7557 36366.2         5989.3        67.508            1.891           26.625        
+set10         7         7557 33680.3         3401.6        80.258            17.259          26.625        
+set13         9         7557 37493.9         2949.3        63.983            35.606          26.625        
+set15         9         7557 34526.2         8076.7        86.603            69.136          26.625        
+all           17        7557 26679.2         823.8         128.621           39.527          26.625        
+none_again    0         7557 66628.5         1582.2        -8.474            15.754          26.625        
+
+
+[done 04:20:39]

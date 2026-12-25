@@ -1,6 +1,6 @@
 # Integrity and access control (method notes)
 
-Notes as points for the Methodology and Results; not finished text. Every number is in
+Every number is in
 `results/raw/security/`. Code: `security/`.
 
 ## 1. Schema validation
@@ -120,8 +120,9 @@ python security/access_check.py --plain-check
 
 ## 4. Limitations
 
-- Timings (O1-O3) were taken with authorization off, and the write-cost timings before the
-  validators were set; neither overhead is measured.
+- Timings (O1-O3) were taken with authorization off. The whole-set write cost (O2) was timed with
+  the validators on; the earlier test of single indexes (`write_cost.py`) was timed before they were
+  set. Neither overhead is measured on its own.
 - No referential integrity: MongoDB has no foreign keys, so `o_custkey` or a line item's order key
   may point at nothing.
 - No date ranges and no cross-field rules (for example receipt date after ship date) in the schemas.
@@ -137,7 +138,7 @@ python security/access_check.py --plain-check
 - Operation counts are small (about 10 per role): a check that the roles behave as defined, not a
   security audit.
 
-## 5. Sources (MongoDB documentation only; check the page title before citing)
+## 5. Sources (MongoDB documentation only)
 
 - Schema validation, `$jsonSchema`, `collMod`: MongoDB Manual, "Schema Validation"; "$jsonSchema";
   "collMod".

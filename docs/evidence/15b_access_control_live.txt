@@ -1,0 +1,38 @@
+﻿# 2026-12-26 04:18:57  repo HEAD b447e5b  Python 3.12.16  node v24.19.0  mongod db version v9.0.8
+# native commands run as: cmd /c "<command> 2>&1" (stderr merged); full output also logged to 15b_access_control_live.txt
+
+PS D:\sunway\bachelor\dbms\seg2102-index-selection> python security/access_check.py
+none (no credentials)  find                   tpch_s2_sf0_1.customer         denied     13  yes
+indexTuner             find                   tpch_s2_sf0_1.customer         completed      yes
+indexTuner             find                   tpch_s3_sf0_1.orders-lineitem  completed      yes
+indexTuner             collStats              tpch_s2_sf0_1.customer         completed      yes
+indexTuner             aggregate $indexStats  tpch_s2_sf0_1.customer         completed      yes
+indexTuner             listIndexes            tpch_s2_sf0_1.customer         completed      yes
+indexTuner             createIndex            tpch_s2_sf0_1.customer         completed      yes
+indexTuner             dropIndex              tpch_s2_sf0_1.customer         completed      yes
+indexTuner             insert                 tpch_s2_sf0_1.customer         denied     13  yes
+indexTuner             update                 tpch_s2_sf0_1.customer         denied     13  yes
+indexTuner             delete                 tpch_s2_sf0_1.customer         denied     13  yes
+indexTuner             collMod (validator)    tpch_s2_sf0_1.customer         denied     13  yes
+indexTuner             collMod (hide index)   tpch_s2_sf0_1.customer         denied     13  yes
+indexTuner             find                   tpch_s2_sf0_3.customer         denied     13  yes
+appWriter              find                   tpch_s2_sf0_1.customer         completed      yes
+appWriter              insert                 tpch_s2_sf0_1.customer         completed      yes
+appWriter              update                 tpch_s2_sf0_1.customer         completed      yes
+appWriter              delete                 tpch_s2_sf0_1.customer         completed      yes
+appWriter              insert                 tpch_s3_sf0_1.customer         completed      yes
+appWriter              delete                 tpch_s3_sf0_1.customer         completed      yes
+appWriter              createIndex            tpch_s2_sf0_1.customer         denied     13  yes
+appWriter              dropIndex              tpch_s2_sf0_1.customer         denied     13  yes
+appWriter              collMod (validator)    tpch_s2_sf0_1.customer         denied     13  yes
+appWriter              collMod (hide index)   tpch_s2_sf0_1.customer         denied     13  yes
+appWriter              find                   tpch_s2_sf0_3.customer         denied     13  yes
+none (no credentials)  denied (code 13)  1 of 1 (100.0 %)
+indexTuner             completed         7 of 7 (100.0 %)
+indexTuner             denied (code 13)  6 of 6 (100.0 %)
+appWriter              completed         6 of 6 (100.0 %)
+appWriter              denied (code 13)  5 of 5 (100.0 %)
+[exit code 0, 2 s, finished 04:18:59]
+
+PS D:\sunway\bachelor\dbms\seg2102-index-selection> git status --short results
+[exit code 0, 0 s, finished 04:18:59]

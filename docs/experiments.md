@@ -1,4 +1,4 @@
-# Experiments (points, not finished text)
+# Experiments
 
 What was run for O1 to O4, with which rules, and what limits the results. Measurement method:
 `docs/measurement.md`. Selection method: `docs/selection.md`. Security method:
@@ -107,7 +107,10 @@ named next to it. Every table value is recomputed from the raw files by
 - Above SF 0.1 only the 50% share with even weights was built and timed.
 - Reason: one run of one set takes 456 s at SF 0.3 and 1,676 s at SF 1; the three rounds at
   SF 1 took 11.2 hours of timing on a laptop that must stay untouched. All shares, both weight
-  mixes and both designs at three scale factors did not fit before the deadline.
+  mixes and both designs at three scale factors did not fit before the deadline. The full plan at
+  SF 1 was estimated at about 89 hours: the SF 0.1 time of the 99 configuration runs
+  (`wall_time.csv`: 15,145 s for S2, 4,958 s for S3) times the measured growth from SF 0.1 to SF 1
+  (18.3 for S2, 8.7 for S3).
 - O1 uses the SF 0.1 data measured earlier; O4 uses the security data measured earlier.
 
 ## 5. Observations (points for the paper; source table in brackets)
@@ -280,5 +283,5 @@ python analysis/build_figures.py    # results/tables/ -> figures/
     summary files again, and with other options (`--rounds`, `--shares`, `--weights`) they
     would change or extend committed files. `selection_time.py` refuses an existing folder.
   - for a new run give a new folder: `--root <new folder>` (`--out` for `selection_time.py`).
-  - these tools are frozen at `v1-frozen`; a refusal to write into an existing folder is a
-    follow-up for after the paper.
+  - these tools are frozen at `v1-frozen`; they do not refuse to write into an existing
+    folder.

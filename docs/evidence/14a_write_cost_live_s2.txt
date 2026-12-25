@@ -1,0 +1,52 @@
+﻿# 2026-12-26 04:14:53  repo HEAD b447e5b  Python 3.12.16  node v24.19.0  mongod db version v9.0.8
+# native commands run as: cmd /c "<command> 2>&1" (stderr merged); full output also logged to 14a_write_cost_live_s2.txt
+
+PS D:\sunway\bachelor\dbms\seg2102-index-selection> New-Item -ItemType Directory -Force ..\rerun_1226\selection\s2_sf0_1 | Out-Null; Copy-Item results\raw\selection\s2_sf0_1\deployed_sets.csv ..\rerun_1226\selection\s2_sf0_1\
+[done 04:14:53]
+
+PS D:\sunway\bachelor\dbms\seg2102-index-selection> python harness/write_cost_sets.py --design s2 --sf 0.1 --weights even --root ..\rerun_1226
+{'orders': 1500, 'lineitem': 6057} ['none', 'set08', 'set09', 'set10', 'set13', 'set15', 'all', 'none_again']
+r1 none        0 indexes  median 0.1512 s  sd 0.0183
+r1 set08       8 indexes  median 0.2409 s  sd 0.0202
+r1 set09       5 indexes  median 0.2565 s  sd 0.0246
+r1 set10       7 indexes  median 0.2488 s  sd 0.0146
+r1 set13       9 indexes  median 0.1886 s  sd 0.0045
+r1 set15       9 indexes  median 0.1901 s  sd 0.0154
+r1 all        17 indexes  median 0.2774 s  sd 0.0155
+r1 none_again  0 indexes  median 0.1110 s  sd 0.0018
+write_sets_r1: wall time 66 s, power state 6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in
+r2 none        0 indexes  median 0.1136 s  sd 0.0075
+r2 set08       8 indexes  median 0.1955 s  sd 0.0072
+r2 set09       5 indexes  median 0.1885 s  sd 0.0054
+r2 set10       7 indexes  median 0.2257 s  sd 0.0449
+r2 set13       9 indexes  median 0.2205 s  sd 0.0277
+r2 set15       9 indexes  median 0.1957 s  sd 0.0037
+r2 all        17 indexes  median 0.2793 s  sd 0.0248
+r2 none_again  0 indexes  median 0.1131 s  sd 0.0046
+write_sets_r2: wall time 59 s, power state 6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in
+r3 none        0 indexes  median 0.1145 s  sd 0.0026
+r3 set08       8 indexes  median 0.1920 s  sd 0.0034
+r3 set09       5 indexes  median 0.1911 s  sd 0.0095
+r3 set10       7 indexes  median 0.2033 s  sd 0.0049
+r3 set13       9 indexes  median 0.1982 s  sd 0.0098
+r3 set15       9 indexes  median 0.2996 s  sd 0.0565
+r3 all        17 indexes  median 0.2937 s  sd 0.0105
+r3 none_again  0 indexes  median 0.1163 s  sd 0.0088
+write_sets_r3: wall time 59 s, power state 6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo) | charger in
+[exit code 0, 186 s, finished 04:17:59]
+
+PS D:\sunway\bachelor\dbms\seg2102-index-selection> Import-Csv ..\rerun_1226\write_cost\s2_sf0_1\write_summary.csv | Format-Table configuration, n_indexes, docs, docs_per_s_mean, docs_per_s_sd, slowdown_pct_mean, slowdown_pct_sd, aa_max_abs_pct -AutoSize
+
+configuration n_indexes docs docs_per_s_mean docs_per_s_sd slowdown_pct_mean slowdown_pct_sd aa_max_abs_pct
+------------- --------- ---- --------------- ------------- ----------------- --------------- --------------
+none          0         7557 60842.8         9423.6        0.000             0.000           26.625        
+set08         8         7557 36462.0         4427.5        66.385            6.523           26.625        
+set09         5         7557 36366.2         5989.3        67.508            1.891           26.625        
+set10         7         7557 33680.3         3401.6        80.258            17.259          26.625        
+set13         9         7557 37493.9         2949.3        63.983            35.606          26.625        
+set15         9         7557 34526.2         8076.7        86.603            69.136          26.625        
+all           17        7557 26679.2         823.8         128.621           39.527          26.625        
+none_again    0         7557 66628.5         1582.2        -8.474            15.754          26.625        
+
+
+[done 04:18:00]
