@@ -112,8 +112,8 @@ Inputs (not edited): `results/raw/measurement/<design>_sf<sf>/candidates.csv` an
 - Savings come from single-index measurements; with several indexes present the planner may
   choose differently (savings are not additive: `additivity.csv` of the measurement step).
 - No write-cost term: the measured write cost `w_s` at SF 0.1 is inside the noise, so it cannot
-  rank indexes; the write cost of the chosen sets is not measured (`write_cost.py` times
-  single candidates only).
+  rank indexes. The write cost of the chosen sets is measured separately
+  (`harness/write_cost_sets.py`) and is not in the model.
 - Visible-index overhead (section 8) is in neither model.
 - Savings inside the noise count as 0; a real but small effect can be lost, a large effect with
   a noisy block too (listed in `report.txt`).

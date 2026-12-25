@@ -112,7 +112,7 @@ runs at SF 0.3 and SF 1 use `--root results/raw/scale`; the SF 1 pilot stays in
 
 - Benefit matrix and configurations: the rows of the configuration block are compared with the
   rows of its own base block, and the base block with the rows stored by the baseline run
-  (`baseline_rows.json`) when that file exists (not at SF 1: no baseline run there). The second
+  (`baseline_rows.json`) when that file exists (not for the SF 1 pilot: no baseline run there). The second
   comparison was added after the runs reported here; for them the stored hashes show the same
   thing (every `hash` in `config_*.csv` at SF 0.1 equals the one in `baseline.csv`).
 - Comparison = `diff` from `harness/check_answers.py`: columns matched by name, rows as a set
@@ -218,7 +218,8 @@ runs at SF 0.3 and SF 1 use `--root results/raw/scale`; the SF 1 pilot stays in
 - **Small write batch**: at SF 0.1 the batch inserts in under 0.1 s; the base insert time itself
   moved from 0.067 s to 0.109 s within the S2 run, more than most `w_i`.
 - **Single build per index**: build time is one observation.
-- **SF 1 is a pilot**: one paired build-all run per design, no matrix, no noise check at SF 1.
+- **SF 1 in this folder is a pilot** (`results/raw/measurement/*_sf1/`): one paired build-all run per
+  design, no matrix, no noise check. The full S2 runs at SF 0.3 and SF 1 are in `results/raw/scale/`.
 - **Single-index benefits are not additive**: two indexes that serve the same query overlap; the
   planner uses one per collection access. In `additivity.csv` compare `saving_all` with
   `best_single_scaled` (single-index savings rescaled to the base times of the build-all run).

@@ -242,7 +242,7 @@ S3 selectable (18); `ol.` stands for `o_lineitems.`:
 
 Notes on the lists:
 
-- The counts are provisional: the measurement step confirms that MongoDB builds and uses each one.
+- The measurement step built every index and recorded which queries used it (`benefit_matrix.csv`).
 - In S2, `l_commitdate` and `l_shipdate` at the end of the q12v2 and q4v4 keys come from field-to-field
   comparisons. They narrow nothing and only make the index larger. The S3 twins do not have them, so
   index sizes are not like for like across the two designs.
@@ -324,8 +324,9 @@ a different pipeline from Espona's, and Espona's pipelines are used as they are.
 - **Limitation to carry into the measurements.** Without `$elemMatch`, MongoDB's documented rule for
   array fields is that an index can use only one end of a range on such a field, and cannot bound a
   second field of the same array in a compound key. This affects S3 q6, q4v4, q10v2, q12v2 and q1v3,
-  so their index gains are expected to be smaller than in S2. Not yet confirmed with `explain` (no such
-  index exists yet); the measurement step checks it.
+  so their index gains are smaller than in S2. `explain` confirms it: in
+  `results/raw/measurement/s3_sf0_1/explain_bounds.csv` only one end of the date range is bounded and
+  the other fields of the key are open.
 - These indexes are multikey (one entry per line item). A compound key may hold several fields of the
   one array `o_lineitems`; no candidate mixes two arrays.
 

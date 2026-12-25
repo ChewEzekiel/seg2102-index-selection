@@ -272,6 +272,7 @@ named next to it. Every table value is recomputed from the raw files by
 python analysis/build_tables.py     # raw files -> results/tables/
 python analysis/check_tables.py     # recompute every table value from the raw files
 python analysis/build_figures.py    # results/tables/ -> figures/
+python analysis/report_numbers.py   # report numbers that are in no table
 ```
 
 - The runs were made with these commands (they need the databases):
