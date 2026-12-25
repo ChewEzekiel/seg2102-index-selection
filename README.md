@@ -22,14 +22,14 @@ indexes.
 ## Execution evidence
 
 Screenshots of real runs on the study machine ([docs/setup.md](docs/setup.md)): 01 to 11 on
-19 Dec 2026 at commit `df78d5e`, 12 to 16 on 26 Dec 2026. They are in
+19 Dec 2026 at commit `df78d5e`, 12 to 16 on 26 Dec 2026 at commit `b447e5b`. They are in
 [docs/evidence/](docs/evidence/).
 
 | Objective of the report | Evidence |
 |---|---|
-| O1 index selection quality | 04, 05, 08 to 12 |
+| O1 index selection quality | 08 to 11 (live), 04, 05 and 12 (stored) |
 | O2 write cost | 14a (live), 14b (stored) |
-| O3 scalability | 13a (SF 1), 13b (SF 0.3), 12 |
+| O3 scalability | 13a (SF 1), 13b (SF 0.3) and 12, all stored; SF 1 takes 11.2 hours and was not run again |
 | O4 integrity and access control | 15a, 15b (live) |
 | Tables and graphs | 01, 02, 16 and [the figures below](#the-main-graphs) |
 
@@ -103,13 +103,14 @@ file changed. The raw files of 14a are in
 
 | Screenshot | Command | Result shown | In the report |
 |---|---|---|---|
-| [14a](docs/evidence/14a_write_cost_live_s2.png) ([end](docs/evidence/14a_write_cost_live_s2_end.png)) | `python harness/write_cost_sets.py --design s2 --sf 0.1 --weights even --root ..\rerun_1226` | Three rounds of inserts for the 50% sets, build-all and the control; 186 s | New times for Table XIV, see below |
+| [14a](docs/evidence/14a_write_cost_live_s2.png) ([summary](docs/evidence/14a_write_cost_live_s2_end.png), printed again in a second window) | `python harness/write_cost_sets.py --design s2 --sf 0.1 --weights even --root ..\rerun_1226`, after copying `deployed_sets.csv` into that folder | Three rounds of inserts for the 50% sets, build-all and the control; 186 s | New times for Table XIV, see below |
 | [15a](docs/evidence/15a_integrity_live.png) | `python security/integrity_check.py --design s2` and `s3` | 100 of 100 invalid documents rejected and 100 of 100 valid documents accepted per design | Table XVI, same counts |
-| [15b](docs/evidence/15b_access_control_live.png) | `mongod --config ... --auth`, then `python security/access_check.py` | 25 of 25 operations as expected: 13 completed, 12 denied with code 13 | Table XVI, same counts |
+| [15b](docs/evidence/15b_access_control_live.png) | `python security/access_check.py`, with mongod started with `--auth` in another window (not shown) | 25 of 25 operations as expected: 13 completed, 12 denied with code 13 | Table XVI, same counts |
 
 How the insert run compares with the paper's run (S2, SF 0.1):
 
-- Same pattern: every selected set is slower than no extra index, and build-all is the slowest.
+- Same pattern in the means: every selected set is slower than no extra index, and build-all is the
+  slowest. In round 3, set15 was slower than build-all, and set15 does not pass the strict rule here.
 - The values differ. Selected sets 64% to 87% slower here, 54% to 71% in the paper; build-all 129%
   here, 158% in the paper.
 - This run was noisier: the control differed by up to 26.6% (15.7% in the paper), because the first
@@ -512,7 +513,7 @@ python selectors/validate.py --design s2 --sf 0.1 --root ..\rerun --shares 50 --
 | `analysis/` | Table, figure and consistency-check scripts |
 | `config.yaml` | Measurement and experiment parameters |
 | `docs/` | Method notes |
-| `docs/evidence/` | Execution screenshots, their full output, and the raw files of the 19 Dec 2026 live run |
+| `docs/evidence/` | Execution screenshots, their full output, and the raw files of the live runs of 19 and 26 Dec 2026 |
 | `figures/` | The 10 figures, PNG and PDF |
 | `generator/` | Node scripts around the `mongodb-auto-index` candidate generator |
 | `harness/` | Measurement tools and their tests |
@@ -578,7 +579,8 @@ Followed from a fresh clone of this repository on 12 Dec 2026, on the machine of
 | `v1-frozen` | `9926e5d` | Measurement and selection code and the parameters (`config.yaml`), frozen before the scale and write-cost runs. `selectors/selection_time.py` and `analysis/` were added later. |
 | `v1.0-paper` | `a5e3c17` | First paper version: the frozen code and results, plus this README, the notices, the tables and the figures. |
 | `v1.1-submission` | see the tag | The same results, with corrected figures and the first execution evidence. |
-| `v1.2-submission` | see the tag | State cited in the submitted report: the same results, with evidence for all four objectives and `analysis/report_numbers.py`. Changes since the first version: `git log v1.0-paper..v1.2-submission`. |
+| `v1.2-submission` | see the tag | The same results, with evidence for all four objectives and `analysis/report_numbers.py`. |
+| `v1.3-submission` | see the tag | State cited in the submitted report: the same results, with corrected wording in the README and the docs. Changes since the first version: `git log v1.0-paper..v1.3-submission`. |
 
 ## Documentation
 
