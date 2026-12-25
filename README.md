@@ -512,7 +512,8 @@ Followed from a fresh clone of this repository on 12 Dec 2026, on the machine of
 |---|---|---|
 | `pre-experiments` | `3331297` | State before the scale, write-cost and selection-time runs (after 11 Dec 2026 14:22, until 12 Dec 2026). Holds the SF 0.1 runs (10 Dec, and 11 Dec until 07:00). Files that existed then were not changed by the later runs. |
 | `v1-frozen` | `9926e5d` | Code and parameters (`config.yaml`) frozen before the scale, write-cost and selection-time runs. |
-| `v1.0-paper` | `a5e3c17` | State cited in the paper: the frozen code and results, plus this README, the notices, the tables and the figures. Documentation corrections after it: `git log v1.0-paper..main`. |
+| `v1.0-paper` | `a5e3c17` | First paper version: the frozen code and results, plus this README, the notices, the tables and the figures. |
+| `v1.1-submission` | see the tag | State cited in the submitted report: the same results, with corrected figures and the execution evidence. Changes since the first version: `git log v1.0-paper..v1.1-submission`. |
 
 ## Documentation
 
