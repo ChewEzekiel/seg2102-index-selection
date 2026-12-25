@@ -1,0 +1,48 @@
+﻿# 2026-12-26 04:18:23  repo HEAD b447e5b  Python 3.12.16  node v24.19.0  mongod db version v9.0.8
+# native commands run as: cmd /c "<command> 2>&1" (stderr merged); full output also logged to 15a_integrity_live.txt
+
+PS D:\sunway\bachelor\dbms\seg2102-index-selection> python security/integrity_check.py --design s2
+wrong_type      25 of  25 as expected (100.0 %), server reason as expected 25
+missing_field   25 of  25 as expected (100.0 %), server reason as expected 25
+out_of_range    25 of  25 as expected (100.0 %), server reason as expected 25
+duplicate_key   25 of  25 as expected (100.0 %), server reason as expected 25
+invalid (all)  100 of 100 as expected (100.0 %), server reason as expected 100
+valid          100 of 100 as expected (100.0 %), server reason as expected 100
+customer         before 15000  with valid 15020  after 15000
+lineitem         before 600572  with valid 600622  after 600572
+orders           before 150000  with valid 150030  after 150000
+[exit code 0, 1 s, finished 04:18:25]
+
+PS D:\sunway\bachelor\dbms\seg2102-index-selection> python security/integrity_check.py --design s3
+wrong_type      25 of  25 as expected (100.0 %), server reason as expected 25
+missing_field   25 of  25 as expected (100.0 %), server reason as expected 25
+out_of_range    25 of  25 as expected (100.0 %), server reason as expected 25
+duplicate_key   25 of  25 as expected (100.0 %), server reason as expected 25
+invalid (all)  100 of 100 as expected (100.0 %), server reason as expected 100
+valid          100 of 100 as expected (100.0 %), server reason as expected 100
+customer         before 15000  with valid 15020  after 15000
+orders-lineitem  before 150000  with valid 150080  after 150000
+[exit code 0, 1 s, finished 04:18:26]
+
+PS D:\sunway\bachelor\dbms\seg2102-index-selection> Import-Csv results\raw\security\integrity_totals.csv | Format-Table -AutoSize
+
+design category      cases as_expected percent reason_as_expected
+------ --------      ----- ----------- ------- ------------------
+s2     wrong_type    25    25          100.0   25                
+s2     missing_field 25    25          100.0   25                
+s2     out_of_range  25    25          100.0   25                
+s2     duplicate_key 25    25          100.0   25                
+s2     invalid (all) 100   100         100.0   100               
+s2     valid         100   100         100.0   100               
+s3     wrong_type    25    25          100.0   25                
+s3     missing_field 25    25          100.0   25                
+s3     out_of_range  25    25          100.0   25                
+s3     duplicate_key 25    25          100.0   25                
+s3     invalid (all) 100   100         100.0   100               
+s3     valid         100   100         100.0   100               
+
+
+[done 04:18:26]
+
+PS D:\sunway\bachelor\dbms\seg2102-index-selection> git status --short results
+[exit code 0, 0 s, finished 04:18:26]

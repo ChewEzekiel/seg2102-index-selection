@@ -1,4 +1,4 @@
-# Measurement method (points, not finished text)
+# Measurement method
 
 Tools: `harness/measure.py`, `benefit_matrix.py`, `write_cost.py`, `run_configuration.py`,
 `additivity.py`, `hidden_check.py`, `noise_check.py`. Parameters: `config.yaml`.
@@ -162,6 +162,12 @@ runs at SF 0.3 and SF 1 use `--root results/raw/scale`; the SF 1 pilot stays in
 - S3: "saving" +2.08 s, noise 1.53 s: a false alarm. q13 (4.12 s then 2.87 s) and q22 (2.11 s
   then 1.66 s) carry it. So the rule in section 4 can report a difference that is not there when
   one long query changes speed between its two blocks.
+
+### Order of the two blocks
+
+- The base block always comes first. The 252 per-query differences of the A/A runs of the measured
+  check (`config_aa_r*.csv`, all four sessions) average -0.1% of the query time, with a range of two
+  standard errors from -0.8% to +0.6%. An order effect below about 0.8% cannot be ruled out.
 
 ### Why the design changed (first design, 1 Dec)
 

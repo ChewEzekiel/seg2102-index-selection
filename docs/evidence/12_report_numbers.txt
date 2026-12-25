@@ -1,0 +1,30 @@
+﻿# 2026-12-26 04:13:59  repo HEAD b447e5b  Python 3.12.16  node v24.19.0  mongod db version v9.0.8
+# native commands run as: cmd /c "<command> 2>&1" (stderr merged); full output also logged to 12_report_numbers.txt
+
+PS D:\sunway\bachelor\dbms\seg2102-index-selection> python analysis/report_numbers.py
+Table XIII, saving per query (s): SF 0.1 and SF 1, each optimistic, harm-aware, all
+  q1v2        -0.94     0.03    -0.91   -10.12     0.13    -9.86   6 of 6 equal the report
+  q1           0.45     0.01     0.46     3.22    -0.01     3.18   6 of 6 equal the report
+  q6           0.33    -0.01     0.32     1.67     0.05     2.22   6 of 6 equal the report
+  q13         -0.17    -0.19    -0.23    -0.98    -1.42    -2.03   6 of 6 equal the report
+  q22         -0.18    -0.13    -0.23    -1.10    -1.03    -1.98   6 of 6 equal the report
+  Other 16     1.25     1.45     1.55     7.20     7.58     9.98   6 of 6 equal the report
+  All 21       0.74     1.15     0.95    -0.10     5.30     1.51   6 of 6 equal the report
+SF 1 saving without q1v2 (s)
+  optimistic sets                                              10.0155   report   10.02   ok
+  harm-aware sets                                               5.1675   report    5.17   ok
+  build-all                                                    11.3701   report   11.37   ok
+Exact selection when q1v2 is left out before the selection
+  SF 0.3: both models choose the same set: yes
+  SF 1: both models choose the same set: yes
+SF 0.1: rank correlation of predicted and measured saving, 21 selected sets
+  optimistic                                                    0.3909   report    0.39   ok
+  harm_aware                                                    0.9325   report    0.93   ok
+Harm-aware model: exact minus greedy in the same round (s)
+  SF 0.1: +0.283  +0.186  +0.119
+  SF 0.3: +1.723  +0.332  +2.314
+  SF 1: -7.607  +1.488  +1.455
+  exact ahead in 8 of 9 pairs   report 8 of 9
+
+all values equal the report
+[exit code 0, 1 s, finished 04:14:00]

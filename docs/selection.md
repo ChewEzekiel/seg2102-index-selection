@@ -1,4 +1,4 @@
-# Selection method (points, not finished text)
+# Selection method
 
 Tools: `selectors/selection.py` (model and selectors), `run_selection.py` (computed selections),
 `validate.py` (measured check), `visible_overhead.py` (diagnostic). Output:

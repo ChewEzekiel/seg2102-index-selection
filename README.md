@@ -21,30 +21,51 @@ indexes.
 
 ## Execution evidence
 
-Screenshots of real runs, taken on 19 Dec 2026 between 00:02 and 00:36 on the study machine
-([docs/setup.md](docs/setup.md)) at commit `df78d5e`. They are in [docs/evidence/](docs/evidence/).
+Screenshots of real runs on the study machine ([docs/setup.md](docs/setup.md)): 01 to 11 on
+19 Dec 2026 at commit `df78d5e`, 12 to 16 on 26 Dec 2026. They are in
+[docs/evidence/](docs/evidence/).
 
-- Each PNG is a capture of the console window that ran the commands.
+| Objective of the report | Evidence |
+|---|---|
+| O1 index selection quality | 04, 05, 08 to 12 |
+| O2 write cost | 14a (live), 14b (stored) |
+| O3 scalability | 13a (SF 1), 13b (SF 0.3), 12 |
+| O4 integrity and access control | 15a, 15b (live) |
+| Tables and graphs | 01, 02, 16 and [the figures below](#the-main-graphs) |
+
+- Each PNG is a capture of the window that ran the commands. 07a and 16 have no text output.
 - The first line in the window gives the date, time, commit and the Python, Node and MongoDB
-  versions. Each command ends with a line `[exit code N, seconds, finished time]`.
+  versions. Each command ends with a line `[exit code N, seconds, finished time]`, or `[done time]`
+  for a PowerShell command. In long windows the first lines have scrolled off the picture; the text
+  file has them. 14a is cut off below the last visible command, where the window left the screen.
 - The full output of each window is in the `.txt` file with the same name.
 
 ### Part 1: the numbers in the report, reproduced from the stored raw files
 
-These commands read the committed raw result files of the paper's runs. The values they print are
-the values in the report.
+These commands read the committed raw result files of the paper's runs. The last column names the
+part of the report that uses the values. Two differences to know:
+
+- `validate.py` prints "real" by its first rule (mean above the A/A band). The report marks results
+  by the stricter rule (12), which also takes off the SD ([docs/experiments.md](docs/experiments.md),
+  section 3).
+- The selection times in 04a and 04b are single calls. The report uses the 30 repeated calls in
+  `results/raw/selection_time/`.
 
 | Screenshot | Command | Result shown | In the report |
 |---|---|---|---|
-| [01](docs/evidence/01_check_tables.png) | `python analysis/check_tables.py` | `all 4488 values agree with the raw files` | All result tables |
+| [01](docs/evidence/01_check_tables.png) | `python analysis/check_tables.py` | `all 4488 values agree with the raw files` | The 11 tables in `results/tables/` |
 | [02](docs/evidence/02_build_tables_figures.png) | `build_tables.py`, `build_figures.py`, `git status --short` | 11 tables and 10 figures rebuilt; no file changed | All result tables and figures |
 | [03](docs/evidence/03_pytest_ruff.png) | `python -m pytest -q`, `ruff check`, `ruff format --check` | `57 passed`, `All checks passed!` | |
 | [04a](docs/evidence/04a_run_selection_s2.png), [04b](docs/evidence/04b_run_selection_s3.png) | `python selectors/run_selection.py --design s2/s3 --sf 0.1` | CP-SAT `OPTIMAL in 44 of 44`; exact equals the best of all 131,072 (S2) and 262,144 (S3) subsets in 44 of 44 cases | Selection method; selection time |
 | [05a](docs/evidence/05a_validate_s2_no_run_top.png) ([end](docs/evidence/05a_validate_s2_no_run.png)) | `python selectors/validate.py --design s2 --sf 0.1 --no-run` | Build-all saving 0.949788 s; best selected set 1.277483 s; largest A/A 0.167180 s; 72 runs | Table "Measured Saving of the Selected Sets, S2 (Linked), SF 0.1" |
 | [05b](docs/evidence/05b_validate_s3_no_run_top.png) ([end](docs/evidence/05b_validate_s3_no_run.png)) | `python selectors/validate.py --design s3 --sf 0.1 --no-run` | Build-all saving -2.984134 s; best selected set 0.231077 s; 27 runs | Table "Measured Saving of the Selected Sets, S3 (Embedded), SF 0.1" |
-| [06a](docs/evidence/06a_generator_table2.png), [06b](docs/evidence/06b_generator_candidates_compare.png), [06c](docs/evidence/06c_generator_git_line_endings.png) | `node generator/reproduce_table2.js`, `candidates.js`, `compare_fixed.js` | `All sets match Table 2.`; 19 candidates per design (17 selectable in S2, 18 in S3); `SAME` on every line | Candidate indexes; reproduction of the base paper |
+| [06a](docs/evidence/06a_generator_table2.png), [06b](docs/evidence/06b_generator_candidates_compare.png), [06c](docs/evidence/06c_generator_git_line_endings.png) | `node generator/reproduce_table2.js`, `candidates.js`, `compare_fixed.js` | `All sets match Table 2.`; 19 candidates per design (17 selectable in S2, 18 in S3); `SAME` for each of the 4 sets | Candidate indexes; reproduction of the base paper |
+| [12](docs/evidence/12_report_numbers.png) | `python analysis/report_numbers.py` | `all values equal the report` | Table XIII, rank correlations, savings without q1v2, exact against greedy per round |
+| [13a](docs/evidence/13a_scale_sf1_stored.png) | `python selectors/validate.py --design s2 --sf 1 --root results/raw/scale --shares 50 --weights even --no-minimize --no-run` | SF 1: harm-aware sets 4.774 to 6.329 s, build-all 1.510 s; 24 runs, 11.2 hours | Table XV, SF 1 |
+| [13b](docs/evidence/13b_scale_sf0_3_stored.png) | the same with `--sf 0.3` and without `--no-minimize` | SF 0.3: harm-aware sets 1.838 to 3.295 s | Table XV, SF 0.3 |
+| [14b](docs/evidence/14b_write_cost_stored.png) | `Import-Csv results/tables/o2_write_cost.csv` | Insert slowdown of every set, S2 and S3 | Table XIV |
 
-### Part 2: a new live run on MongoDB
+### Part 2: a new live run on MongoDB, 19 Dec 2026 (O1)
 
 MongoDB 9.0.8 with the loaded TPC-H databases, S2 at SF 0.1. Everything was written to a new folder
 outside the repository and then copied to
@@ -62,7 +83,8 @@ were not changed.
 
 How the live run compares with the paper's runs:
 
-- Times differ, as expected on a new session. Example: baseline sum of medians 13.401 s; 159 s per
+- Times differ, as expected on a new session. This run also used the laptop's Performance mode; the
+  paper's runs used Turbo mode. Example: baseline sum of medians 13.401 s; 159 s per
   configuration run against 210 s in the paper's runs.
 - New measurements also give a new benefit matrix, so the set labels differ.
 - One round only, so it has no SD and does not replace the paper's three rounds.
@@ -71,6 +93,39 @@ How the live run compares with the paper's runs:
   - build-all saved 0.580 s with all 17 candidates
   - the largest A/A difference was 0.100 s
 - In the paper's runs: 1.082 and 1.277 s against 0.950 s for build-all.
+- The sizes of all 17 candidate indexes are the same as in the paper's runs.
+
+### Part 3: new live runs on MongoDB, 26 Dec 2026 (O2 and O4)
+
+The databases were the ones of the paper's runs, on the charger in Turbo mode. No committed result
+file changed. The raw files of 14a are in
+[docs/evidence/live_run_2026-12-26/](docs/evidence/live_run_2026-12-26/).
+
+| Screenshot | Command | Result shown | In the report |
+|---|---|---|---|
+| [14a](docs/evidence/14a_write_cost_live_s2.png) ([end](docs/evidence/14a_write_cost_live_s2_end.png)) | `python harness/write_cost_sets.py --design s2 --sf 0.1 --weights even --root ..\rerun_1226` | Three rounds of inserts for the 50% sets, build-all and the control; 186 s | New times for Table XIV, see below |
+| [15a](docs/evidence/15a_integrity_live.png) | `python security/integrity_check.py --design s2` and `s3` | 100 of 100 invalid documents rejected and 100 of 100 valid documents accepted per design | Table XVI, same counts |
+| [15b](docs/evidence/15b_access_control_live.png) | `mongod --config ... --auth`, then `python security/access_check.py` | 25 of 25 operations as expected: 13 completed, 12 denied with code 13 | Table XVI, same counts |
+
+How the insert run compares with the paper's run (S2, SF 0.1):
+
+- Same pattern: every selected set is slower than no extra index, and build-all is the slowest.
+- The values differ. Selected sets 64% to 87% slower here, 54% to 71% in the paper; build-all 129%
+  here, 158% in the paper.
+- This run was noisier: the control differed by up to 26.6% (15.7% in the paper), because the first
+  timing of round 1 was slow and the laptop was in use. It does not replace the paper's run.
+
+### The main graphs
+
+[16](docs/evidence/16_figures_window.png) shows these files opened after `build_figures.py`.
+
+| Measured saving by memory used (S2, SF 0.1) | Insert throughput (O2) |
+|---|---|
+| ![Measured saving by memory used](figures/saving_vs_memory_s2.png) | ![Insert throughput](figures/insert_throughput.png) |
+
+| Scale factors 0.1, 0.3 and 1 (O3) | Selection time by number of candidates (O3) |
+|---|---|
+| ![Scale factors](figures/scale_factor_s2.png) | ![Selection time](figures/selection_time.png) |
 
 ## Prerequisites
 
@@ -165,6 +220,15 @@ environment active.
 
    Last line: `all 4488 values agree with the raw files`.
 
+   Numbers of the report that are in none of these tables (Table XIII, rank correlations, savings
+   without q1v2):
+
+   ```
+   python analysis/report_numbers.py
+   ```
+
+   Last line: `all values equal the report`.
+
 2. Rebuild tables (2 s) and figures (7 s), then check that nothing changed.
 
    ```
@@ -218,7 +282,7 @@ environment active.
    - `reproduce_table2.js` ends with `All sets match Table 2.`
    - `candidates.js` prints `s2: 19 indexes, 2 base, 17 selectable, 15 with minimize=true` and
      `s3: 19 indexes, 1 base, 18 selectable, 15 with minimize=true`.
-   - `compare_fixed.js` prints `SAME` on every line.
+   - `compare_fixed.js` prints `SAME` for each of the 4 sets, between lines of the generator.
    - With `core.autocrlf=true`, `git status` lists the 12 rewritten files under
      `results/raw/a5_generator` and `results/raw/b2_workload` as modified. `git diff` shows no
      difference (line endings only).
@@ -486,7 +550,7 @@ python selectors/validate.py --design s2 --sf 0.1 --root ..\rerun --shares 50 --
 | `scale/measurement/` | Baseline and benefit matrix at SF 0.3 and SF 1 (S2) | `harness/run_scale.py` with `--root results/raw/scale` |
 | `scale/selection/` | Selections and measured check at SF 0.3 and SF 1 (S2) | `harness/run_scale.py` |
 | `scale/write_cost/` | Write cost of sets at SF 1 (S2) | `harness/write_cost_sets.py` |
-| `scale/events*.txt` | Two hand-written event records | by hand |
+| `scale/events*.txt` | Two notes on events during the runs, not tool output. The wording was made neutral on 12 Dec 2026 (commit `1c21091`); times, values and decisions are unchanged | by hand |
 | `security/` | Validator conformance, integrity test, access-control test | `security/*.py` |
 | `write_cost/` | Write cost of whole sets at SF 0.1 | `harness/write_cost_sets.py` |
 
@@ -511,9 +575,10 @@ Followed from a fresh clone of this repository on 12 Dec 2026, on the machine of
 | Tag | Commit | Meaning |
 |---|---|---|
 | `pre-experiments` | `3331297` | State before the scale, write-cost and selection-time runs (after 11 Dec 2026 14:22, until 12 Dec 2026). Holds the SF 0.1 runs (10 Dec, and 11 Dec until 07:00). Files that existed then were not changed by the later runs. |
-| `v1-frozen` | `9926e5d` | Code and parameters (`config.yaml`) frozen before the scale, write-cost and selection-time runs. |
+| `v1-frozen` | `9926e5d` | Measurement and selection code and the parameters (`config.yaml`), frozen before the scale and write-cost runs. `selectors/selection_time.py` and `analysis/` were added later. |
 | `v1.0-paper` | `a5e3c17` | First paper version: the frozen code and results, plus this README, the notices, the tables and the figures. |
-| `v1.1-submission` | see the tag | State cited in the submitted report: the same results, with corrected figures and the execution evidence. Changes since the first version: `git log v1.0-paper..v1.1-submission`. |
+| `v1.1-submission` | see the tag | The same results, with corrected figures and the first execution evidence. |
+| `v1.2-submission` | see the tag | State cited in the submitted report: the same results, with evidence for all four objectives and `analysis/report_numbers.py`. Changes since the first version: `git log v1.0-paper..v1.2-submission`. |
 
 ## Documentation
 
